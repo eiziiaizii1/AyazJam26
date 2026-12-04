@@ -58,7 +58,7 @@ func _land() -> void:
 	if catch_radius <= 0.0:
 		return
 	var target := enemy.target.get_target()
-	if target == null or not target.has_method(&"try_catch"):
+	if target == null:
 		return
 	if enemy.global_position.distance_to(target.global_position) <= catch_radius:
-		target.call(&"try_catch", enemy)
+		enemy.try_catch_target(target)

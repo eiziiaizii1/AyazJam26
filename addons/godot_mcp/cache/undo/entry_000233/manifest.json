@@ -1,0 +1,12 @@
+{
+  "args_summary": "write_file(path=res://enemies/hallucination/hallucination_chaser.tscn)",
+  "files": [
+    {
+      "kind": "created",
+      "path": "res://enemies/hallucination/hallucination_chaser.tscn"
+    }
+  ],
+  "id": "000233",
+  "timestamp": 1796424065.0,
+  "tool": "write_file"
+}

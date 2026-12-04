@@ -5,7 +5,7 @@
 [ext_resource type="Script" uid="uid://2id1dxx4md1" path="res://components/movement_component.gd" id="3_r"]
 [ext_resource type="Script" uid="uid://dj5j4xobfgv63" path="res://components/animation_component.gd" id="4_r"]
 [ext_resource type="Script" uid="uid://bev5lbhnifwq6" path="res://state_machine/state_machine.gd" id="5_r"]
-[ext_resource type="SpriteFrames" path="res://enemies/drone/drone_placeholder_frames.tres" id="6_r"]
+[ext_resource type="SpriteFrames" path="res://enemies/drone/drone_frames.tres" id="6_r"]
 [ext_resource type="Shape2D" path="res://enemies/drone/drone_shape.tres" id="7_r"]
 [ext_resource type="Script" uid="uid://c43fkxvhdqtyx" path="res://enemies/feedback/telegraph.gd" id="8_r"]
 [ext_resource type="Script" uid="uid://b4jme2upih1rr" path="res://enemies/states/windup_state.gd" id="9_r"]
@@ -18,6 +18,8 @@ motion_mode = 1
 script = ExtResource("1_r")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1547137448]
+texture_filter = 1
+scale = Vector2(0.5, 0.5)
 sprite_frames = ExtResource("6_r")
 animation = &"charge"
 

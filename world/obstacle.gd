@@ -10,6 +10,20 @@ extends StaticBody2D
 		size = value
 		_apply_size()
 @export var color: Color = Color(0.35, 0.3, 0.28)
+## If set, drawn instead of the placeholder box. `size` stays the collision box.
+@export var texture: Texture2D:
+	set(value):
+		texture = value
+		queue_redraw()
+@export var texture_scale: float = 0.5:
+	set(value):
+		texture_scale = value
+		queue_redraw()
+## Moves the picture relative to the collision box (e.g. a tree's crown above its trunk).
+@export var texture_offset: Vector2 = Vector2.ZERO:
+	set(value):
+		texture_offset = value
+		queue_redraw()
 
 var _shape_node: CollisionShape2D
 
@@ -37,6 +51,10 @@ func _apply_size() -> void:
 
 
 func _draw() -> void:
+	if texture:
+		var s := texture.get_size() * texture_scale
+		draw_texture_rect(texture, Rect2(texture_offset - s * 0.5, s), false)
+		return
 	# PLACEHOLDER look: filled box with a darker border and a lighter top edge.
 	var r := Rect2(-size * 0.5, size)
 	draw_rect(r, color)

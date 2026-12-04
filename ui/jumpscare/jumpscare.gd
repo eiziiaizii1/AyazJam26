@@ -4,6 +4,8 @@ extends CanvasLayer
 ## Swap `image` and `sound` in the Inspector for the real assets.
 ## Anything can trigger it by calling play() on the node in group "jumpscare".
 
+signal played
+
 @export var image: Texture2D
 @export var sound: AudioStream
 @export var hold_time: float = 0.6
@@ -30,6 +32,7 @@ func play() -> void:
 	if now < _busy_until_ms:
 		return
 	_busy_until_ms = now + int(cooldown * 1000.0)
+	played.emit()
 	if image:
 		picture.texture = image
 	if sound:

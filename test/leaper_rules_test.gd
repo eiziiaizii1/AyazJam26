@@ -26,8 +26,8 @@ func _ready() -> void:
 
 
 func _run() -> void:
-	# 1) Push does not affect the Leaper
-	_freeze_leaper(Vector2(15, 0))
+	# 1) Push does not affect the Leaper (inside push range, but not touching the player)
+	_freeze_leaper(Vector2(20, 0))
 	await _frames(3)
 	var before := leaper.global_position
 	player.push.cooldown_timer.stop()
@@ -41,7 +41,10 @@ func _run() -> void:
 	player.push.cooldown_timer.stop()
 	player.push.try_push(Vector2.LEFT)
 	await _frames(2)
-	_check("push works on chaser", chaser.state_machine.get_current_name() == &"Knockback")
+	_check("push works on chaser (state %s, player %s, chaser %s, in danger %s, caught %s)" % [
+		chaser.state_machine.get_current_name(), player.global_position, chaser.global_position,
+		player.push.is_in_danger(), player.capture.is_caught],
+		chaser.state_machine.get_current_name() == &"Knockback")
 	chaser.global_position = Vector2(500, 500)
 
 	# 3) Touching the Leaper does not catch

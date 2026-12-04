@@ -1,6 +1,0 @@
-[gd_scene format=3 uid="uid://dajtgsst67rtq"]
-
-[ext_resource type="Script" uid="uid://bpn66h4rlhg3y" path="res://test/diag.gd" id="1_x2f66"]
-
-[node name="Diag" type="Node" unique_id=626518511]
-script = ExtResource("1_x2f66")

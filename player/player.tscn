@@ -11,7 +11,7 @@
 [ext_resource type="Script" uid="uid://bwm8qkmtqopce" path="res://player/states/run_state.gd" id="9_c35mf"]
 [ext_resource type="Script" uid="uid://2vfbq1k5t7jx" path="res://player/states/push_state.gd" id="10_65viv"]
 [ext_resource type="Script" uid="uid://b3n7eao3qhnmt" path="res://player/states/caught_state.gd" id="11_x7c3f"]
-[ext_resource type="SpriteFrames" uid="uid://d3l1la6xx5on0" path="res://player/player_placeholder_frames.tres" id="12_frames"]
+[ext_resource type="SpriteFrames" path="res://player/player_frames.tres" id="12_frames"]
 [ext_resource type="Shape2D" uid="uid://d37n15xybnk44" path="res://player/shapes/body_shape.tres" id="13_body"]
 [ext_resource type="Shape2D" path="res://player/shapes/danger_zone_shape.tres" id="14_danger"]
 [ext_resource type="Shape2D" path="res://player/shapes/hurtbox_shape.tres" id="15_hurt"]
@@ -40,8 +40,9 @@ script = ExtResource("1_2ieo8")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1843109363]
 texture_filter = 1
+scale = Vector2(0.5, 0.5)
 sprite_frames = ExtResource("12_frames")
-animation = &"idle_down"
+animation = &"idle"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=207562109]
 shape = ExtResource("13_body")
@@ -178,15 +179,15 @@ script = ExtResource("22_trail")
 script = ExtResource("17_65viv")
 
 [node name="CooldownBar" type="Node2D" parent="Feedback" unique_id=2113603132]
-position = Vector2(0, -12)
+position = Vector2(0, -16)
 script = ExtResource("18_x7c3f")
 
 [node name="DashCooldownBar" type="Node2D" parent="Feedback" unique_id=579108284]
-position = Vector2(0, -15)
+position = Vector2(0, -19)
 script = ExtResource("18_x7c3f")
 component_path = NodePath("../../Components/DashComponent")
 ready_color = Color(0.4, 0.75, 1, 1)
 
 [node name="CaughtMarker" type="Node2D" parent="Feedback" unique_id=1687005034]
-position = Vector2(0, -21)
+position = Vector2(0, -25)
 script = ExtResource("19_bjvpn")

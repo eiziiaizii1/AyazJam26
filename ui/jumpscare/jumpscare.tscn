@@ -1,7 +1,7 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://ui/jumpscare/jumpscare.gd" id="1_js"]
-[ext_resource type="Texture2D" path="res://ui/jumpscare/placeholder_scare.png" id="2_img"]
+[ext_resource type="Texture2D" path="res://sprites/Fok_Jumpscare.png" id="2_img"]
 [ext_resource type="AudioStream" path="res://ui/jumpscare/placeholder_scare.wav" id="3_snd"]
 
 [node name="Jumpscare" type="CanvasLayer"]
@@ -21,7 +21,7 @@ mouse_filter = 2
 color = Color(0, 0, 0, 1)
 
 [node name="Picture" type="TextureRect" parent="."]
-texture_filter = 1
+texture_filter = 2
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0

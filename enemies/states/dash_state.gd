@@ -43,3 +43,5 @@ func _point_sprite() -> void:
 	var sprite := enemy.animation.sprite
 	sprite.flip_h = false
 	sprite.rotation = _direction.angle()
+	# Art points right; when flying left, flip vertically so it isn't upside down.
+	sprite.flip_v = _direction.x < 0.0

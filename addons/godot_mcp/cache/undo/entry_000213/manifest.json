@@ -1,0 +1,13 @@
+{
+  "args_summary": "instance_scene(scene_path=res://test/test_arena.tscn, node_name=AgacBuyuk)",
+  "files": [
+    {
+      "backup": "res://addons/godot_mcp/cache/undo/entry_000213/files/test/test_arena.tscn",
+      "kind": "snapshot",
+      "path": "res://test/test_arena.tscn"
+    }
+  ],
+  "id": "000213",
+  "timestamp": 1796422697.0,
+  "tool": "instance_scene"
+}

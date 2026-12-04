@@ -1,0 +1,13 @@
+{
+  "args_summary": "write_file(path=res://player/player.tscn)",
+  "files": [
+    {
+      "backup": "res://addons/godot_mcp/cache/undo/entry_000205/files/player/player.tscn",
+      "kind": "snapshot",
+      "path": "res://player/player.tscn"
+    }
+  ],
+  "id": "000205",
+  "timestamp": 1796422612.0,
+  "tool": "write_file"
+}

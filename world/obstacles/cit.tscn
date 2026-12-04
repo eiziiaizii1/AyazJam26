@@ -1,0 +1,9 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://world/obstacle.tscn" id="1_base"]
+[ext_resource type="Texture2D" path="res://sprites/sliced/B05_cit.png" id="2_tex"]
+
+[node name="Cit" instance=ExtResource("1_base")]
+size = Vector2(16, 11)
+texture = ExtResource("2_tex")
+texture_offset = Vector2(0, -2.25)

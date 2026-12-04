@@ -1,0 +1,9 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://world/obstacle.tscn" id="1_base"]
+[ext_resource type="Texture2D" path="res://sprites/sliced/A06_agac_buyuk.png" id="2_tex"]
+
+[node name="AgacBuyuk" instance=ExtResource("1_base")]
+size = Vector2(8, 6)
+texture = ExtResource("2_tex")
+texture_offset = Vector2(0, -10.5)

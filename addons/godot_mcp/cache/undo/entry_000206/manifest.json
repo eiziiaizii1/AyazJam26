@@ -1,0 +1,13 @@
+{
+  "args_summary": "write_file(path=res://enemies/leaper/leaper.tscn)",
+  "files": [
+    {
+      "backup": "res://addons/godot_mcp/cache/undo/entry_000206/files/enemies/leaper/leaper.tscn",
+      "kind": "snapshot",
+      "path": "res://enemies/leaper/leaper.tscn"
+    }
+  ],
+  "id": "000206",
+  "timestamp": 1796422646.0,
+  "tool": "write_file"
+}

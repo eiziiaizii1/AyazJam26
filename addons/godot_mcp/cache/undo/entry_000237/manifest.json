@@ -1,0 +1,13 @@
+{
+  "args_summary": "delete_file(path=res://enemies/hallucination/hallucination.tscn)",
+  "files": [
+    {
+      "backup": "res://addons/godot_mcp/cache/undo/entry_000237/files/enemies/hallucination/hallucination.tscn",
+      "kind": "deleted",
+      "path": "res://enemies/hallucination/hallucination.tscn"
+    }
+  ],
+  "id": "000237",
+  "timestamp": 1796424080.0,
+  "tool": "delete_file"
+}

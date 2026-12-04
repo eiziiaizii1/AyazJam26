@@ -5,7 +5,7 @@
 [ext_resource type="Script" path="res://components/movement_component.gd" id="3_r"]
 [ext_resource type="Script" path="res://components/animation_component.gd" id="4_r"]
 [ext_resource type="Script" path="res://state_machine/state_machine.gd" id="5_r"]
-[ext_resource type="SpriteFrames" path="res://enemies/chaser/chaser_placeholder_frames.tres" id="6_r"]
+[ext_resource type="SpriteFrames" path="res://enemies/chaser/chaser_frames.tres" id="6_r"]
 [ext_resource type="Shape2D" path="res://enemies/chaser/chaser_shape.tres" id="7_r"]
 [ext_resource type="Script" path="res://enemies/states/chase_state.gd" id="8_r"]
 [ext_resource type="Script" path="res://enemies/states/knockback_state.gd" id="9_r"]
@@ -19,6 +19,8 @@ motion_mode = 1
 script = ExtResource("1_r")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+texture_filter = 1
+scale = Vector2(0.5, 0.5)
 sprite_frames = ExtResource("6_r")
 animation = &"walk"
 

@@ -39,8 +39,11 @@ func _spawn_ghost() -> void:
 	var ghost := Sprite2D.new()
 	ghost.texture = sprite.sprite_frames.get_frame_texture(sprite.animation, sprite.frame)
 	ghost.flip_h = sprite.flip_h
+	ghost.offset = sprite.offset
 	ghost.top_level = true
 	ghost.global_position = sprite.global_position
+	ghost.global_scale = sprite.global_scale
+	ghost.global_rotation = sprite.global_rotation
 	ghost.modulate = color
 	ghost.z_index = -1
 	add_child(ghost)

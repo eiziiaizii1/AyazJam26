@@ -43,6 +43,17 @@ func direction_to_target() -> Vector2:
 	return target.direction_to_target()
 
 
+## For enemies that catch with a special move (Leaper landing). A real enemy catches;
+## a hallucination (has Components/Hallucination) shows the jumpscare instead.
+func try_catch_target(t: Node) -> void:
+	var fake := get_node_or_null(^"Components/Hallucination")
+	if fake:
+		fake.call(&"scare")
+		return
+	if t.has_method(&"try_catch"):
+		t.call(&"try_catch", self)
+
+
 ## The target was caught (by any enemy): everyone stops where they are.
 func _on_target_caught(_by: Node2D) -> void:
 	if state_machine.has_state(&"Stop"):

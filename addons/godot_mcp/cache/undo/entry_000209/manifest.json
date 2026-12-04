@@ -1,0 +1,13 @@
+{
+  "args_summary": "write_file(path=res://enemies/chaser/chaser.tscn)",
+  "files": [
+    {
+      "backup": "res://addons/godot_mcp/cache/undo/entry_000209/files/enemies/chaser/chaser.tscn",
+      "kind": "snapshot",
+      "path": "res://enemies/chaser/chaser.tscn"
+    }
+  ],
+  "id": "000209",
+  "timestamp": 1796422648.0,
+  "tool": "write_file"
+}

@@ -9,6 +9,9 @@ signal collected(by: Node2D)
 @export var collector_group: StringName = &"player"
 @export var pickup_radius: float = 6.0
 @export var color: Color = Color(1.0, 0.82, 0.25)
+## If set, drawn instead of the placeholder gem.
+@export var texture: Texture2D
+@export var texture_scale: float = 0.5
 
 var _time: float = 0.0
 var _taken: bool = false
@@ -37,6 +40,10 @@ func _draw() -> void:
 	# PLACEHOLDER look: a bobbing gem with a soft glow.
 	var y := sin(_time * 3.0) * 1.5
 	draw_circle(Vector2(0, y), 6.0, Color(color, 0.2))
+	if texture:
+		var s := texture.get_size() * texture_scale
+		draw_texture_rect(texture, Rect2(Vector2(-s.x * 0.5, y - s.y * 0.5), s), false)
+		return
 	var gem := PackedVector2Array([Vector2(0, y - 5), Vector2(4, y), Vector2(0, y + 5), Vector2(-4, y)])
 	draw_colored_polygon(gem, color)
 	draw_polyline(gem + PackedVector2Array([gem[0]]), color.darkened(0.4), 1.0)

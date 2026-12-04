@@ -1,0 +1,31 @@
+[gd_resource type="SpriteFrames" format=3]
+
+[ext_resource type="Texture2D" path="res://sprites/sliced/A15_drone_1.png" id="1_t"]
+[ext_resource type="Texture2D" path="res://sprites/sliced/A16_drone_2.png" id="2_t"]
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_t")
+}],
+"loop": true,
+"name": &"charge",
+"speed": 1.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_t")
+}],
+"loop": true,
+"name": &"dash",
+"speed": 1.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_t")
+}],
+"loop": false,
+"name": &"idle",
+"speed": 1.0
+}]

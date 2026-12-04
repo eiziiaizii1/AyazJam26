@@ -1,0 +1,12 @@
+{
+  "args_summary": "write_file(path=res://enemies/hallucination/hallucination_leaper.tscn)",
+  "files": [
+    {
+      "kind": "created",
+      "path": "res://enemies/hallucination/hallucination_leaper.tscn"
+    }
+  ],
+  "id": "000235",
+  "timestamp": 1796424066.0,
+  "tool": "write_file"
+}

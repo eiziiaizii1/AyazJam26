@@ -1,0 +1,12 @@
+{
+  "args_summary": "create_script(path=res://test/showcase_tmp.gd)",
+  "files": [
+    {
+      "kind": "created",
+      "path": "res://test/showcase_tmp.gd"
+    }
+  ],
+  "id": "000225",
+  "timestamp": 1796423231.0,
+  "tool": "create_script"
+}

@@ -4,6 +4,9 @@ extends Node2D
 const PLAYER := preload("res://player/player.tscn")
 const WHEEL := preload("res://ui/debuff_wheel/debuff_wheel.tscn")
 const JUMPSCARE := preload("res://ui/jumpscare/jumpscare.tscn")
+const FAKE_CHASER := preload("res://enemies/hallucination/hallucination_chaser.tscn")
+const FAKE_DRONE := preload("res://enemies/hallucination/hallucination_drone.tscn")
+const FAKE_LEAPER := preload("res://enemies/hallucination/hallucination_leaper.tscn")
 const RESULT := "res://test/debuff_test_result.txt"
 
 
@@ -231,7 +234,7 @@ func _run_schizophrenia() -> void:
 			dark = (c.get_child(0) as ColorRect).color.a
 	_check("Şizofren: screen darker (alpha %.2f)" % dark, dark > 0.15)
 
-	var h: Node2D = schizo.call(&"spawn_one")
+	var h: Node2D = schizo.call(&"spawn_one", FAKE_CHASER)
 	await _frames(2)
 	var dist0 := h.global_position.distance_to(player.global_position)
 	_check("Şizofren: fake enemy spawned %.0f px away" % dist0, dist0 >= 85.0 and dist0 <= 135.0)
@@ -251,13 +254,45 @@ func _run_schizophrenia() -> void:
 
 	# A push makes a fake enemy vanish.
 	await get_tree().create_timer(1.2).timeout
-	var h2: Node2D = schizo.call(&"spawn_one")
+	var h2: Node2D = schizo.call(&"spawn_one", FAKE_CHASER)
 	h2.global_position = player.global_position + Vector2(15, 0)
 	await _frames(2)
 	player.push.cooldown_timer.stop()
 	player.push.try_push(Vector2.RIGHT)
 	await get_tree().create_timer(0.4).timeout
 	_check("Şizofren: push makes it vanish", not is_instance_valid(h2))
+
+	# Random type per spawn: all three show up, chaser most often (weights 0.5/0.3/0.2).
+	var counts := {}
+	for i in 600:
+		var s: PackedScene = schizo.call(&"pick_scene")
+		counts[s.resource_path.get_file()] = counts.get(s.resource_path.get_file(), 0) + 1
+	_check("Şizofren: random types %s" % counts,
+		counts.size() == 3 and counts.get("hallucination_chaser.tscn", 0) > counts.get("hallucination_leaper.tscn", 0))
+
+	var plays := [0]
+	scare.played.connect(func(): plays[0] += 1)
+
+	# Fake drone: charges, flies at you, jumpscare instead of a catch.
+	await get_tree().create_timer(1.1).timeout
+	var fd: Node2D = schizo.call(&"spawn_one", FAKE_DRONE)
+	t = 0.0
+	while is_instance_valid(fd) and t < 5.0:
+		await get_tree().physics_frame
+		t += get_physics_process_delta_time()
+	_check("Şizofren: fake drone -> jumpscare (%d), no catch" % plays[0],
+		plays[0] == 1 and not player.capture.is_caught and not is_instance_valid(fd))
+
+	# Fake leaper: doesn't block you, and its landing scares instead of catching.
+	await get_tree().create_timer(1.1).timeout
+	var fl: Enemy = schizo.call(&"spawn_one", FAKE_LEAPER)
+	_check("Şizofren: fake leaper is not solid", fl.collision_layer == 0)
+	fl.global_position = player.global_position + Vector2(50, 0)
+	fl.aim_point = player.global_position
+	fl.state_machine.change_to(&"Leap")
+	await get_tree().create_timer(0.8).timeout
+	_check("Şizofren: fake leaper landing -> jumpscare (%d), no catch" % plays[0],
+		plays[0] == 2 and not player.capture.is_caught and not is_instance_valid(fl))
 
 	var h3: Node2D = schizo.call(&"spawn_one")
 	d.remove(&"schizophrenia")

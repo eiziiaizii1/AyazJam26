@@ -1,11 +1,15 @@
 class_name HallucinationComponent
 extends Node
-## Makes an Enemy "not real". It walks and chases like a normal enemy, but:
+## Makes an Enemy "not real". It moves and attacks like the real enemy, but:
 ##  - it can't catch (the enemy scene has catches_on_contact = false),
-##  - touching the target shows the jumpscare instead, then it vanishes,
+##  - reaching the target shows the jumpscare instead, then it vanishes,
 ##  - a push makes it vanish (there was nothing there),
 ##  - it vanishes by itself after `lifetime` seconds.
+## Enemies that catch in a special way (Leaper landing) call scare() via
+## Enemy.try_catch_target() instead of catching.
 
+## Scare when it gets this close. Turn off for enemies that only "catch" on a special move.
+@export var scare_on_touch: bool = true
 @export var touch_distance: float = 9.0
 @export var lifetime: float = 14.0
 @export var jumpscare_group: StringName = &"jumpscare"
@@ -34,14 +38,25 @@ func _physics_process(delta: float) -> void:
 		return
 	var sprite := enemy.animation.sprite
 	sprite.modulate.a = 0.55 if randf() < flicker_chance else 1.0
-	if enemy.state_machine.get_current_name() == &"Stop":
-		return  # target is already caught by a real enemy
+	if not scare_on_touch or enemy.state_machine.get_current_name() == &"Stop":
+		return  # Stop = the target is already caught by a real enemy
 	var target := enemy.target.get_target()
 	if target and enemy.global_position.distance_to(target.global_position) <= touch_distance:
-		var scare := get_tree().get_first_node_in_group(jumpscare_group)
-		if scare:
-			scare.call(&"play")
-		vanish(0.05)
+		scare()
+
+
+## Show the jumpscare and disappear (the "catch" of a fake enemy).
+func scare() -> void:
+	if _gone:
+		return
+	var screen := get_tree().get_first_node_in_group(jumpscare_group)
+	if screen:
+		screen.call(&"play")
+	vanish(0.05)
+
+
+func is_gone() -> bool:
+	return _gone
 
 
 func vanish(fade: float = 0.25) -> void:

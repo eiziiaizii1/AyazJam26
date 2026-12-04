@@ -2,8 +2,11 @@
 
 [ext_resource type="Texture2D" uid="uid://bkdsjkift1xkr" path="res://icon.svg" id="1_xqpd7"]
 [ext_resource type="PackedScene" uid="uid://d2l1xj275md61" path="res://player/player.tscn" id="2_62bl4"]
+[ext_resource type="PackedScene" path="res://world/obstacles/kaya.tscn" id="4_fw2el"]
+[ext_resource type="PackedScene" path="res://world/obstacles/agac_buyuk.tscn" id="5_f2tyu"]
 [ext_resource type="Script" uid="uid://cgmjkhpy2cy3f" path="res://test/debug_hud.gd" id="5_xb3ku"]
 [ext_resource type="PackedScene" uid="uid://bjeyt08pwc44m" path="res://enemies/chaser/chaser.tscn" id="6_chaser"]
+[ext_resource type="PackedScene" path="res://world/obstacles/sandik_tahta.tscn" id="6_hlrgp"]
 [ext_resource type="PackedScene" uid="uid://b4wyeldo53vtx" path="res://enemies/leaper/leaper.tscn" id="7_leaper"]
 [ext_resource type="PackedScene" uid="uid://c2kb3wgwpin27" path="res://enemies/drone/drone.tscn" id="8_drone"]
 [ext_resource type="Script" uid="uid://lyj50dtvi7nm" path="res://world/nav_baker.gd" id="8_qovsk"]
@@ -52,6 +55,15 @@ size = Vector2(24, 24)
 position = Vector2(-81, -21)
 collision_layer = 16
 collision_mask = 0
+
+[node name="Kaya" parent="Navigation" unique_id=662310001 instance=ExtResource("4_fw2el")]
+position = Vector2(70, 0)
+
+[node name="AgacBuyuk" parent="Navigation" unique_id=110945505 instance=ExtResource("5_f2tyu")]
+position = Vector2(-40, -95)
+
+[node name="SandikTahta" parent="Navigation" unique_id=170124906 instance=ExtResource("6_hlrgp")]
+position = Vector2(-10, 40)
 
 [node name="Collectibles" type="Node2D" parent="." unique_id=386175357]
 

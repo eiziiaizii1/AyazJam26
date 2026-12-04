@@ -1,0 +1,13 @@
+{
+  "args_summary": "write_file(path=res://enemies/drone/drone_shape.tres)",
+  "files": [
+    {
+      "backup": "res://addons/godot_mcp/cache/undo/entry_000208/files/enemies/drone/drone_shape.tres",
+      "kind": "snapshot",
+      "path": "res://enemies/drone/drone_shape.tres"
+    }
+  ],
+  "id": "000208",
+  "timestamp": 1796422647.0,
+  "tool": "write_file"
+}

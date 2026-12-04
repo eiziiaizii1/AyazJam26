@@ -1,9 +1,11 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://world/collectible.gd" id="1_coll"]
+[ext_resource type="Texture2D" path="res://sprites/sliced/B01_parsomen.png" id="2_tex"]
 
 [node name="Collectible" type="Area2D"]
 collision_layer = 0
 collision_mask = 2
 monitorable = false
 script = ExtResource("1_coll")
+texture = ExtResource("2_tex")
