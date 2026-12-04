@@ -1,0 +1,12 @@
+{
+  "args_summary": "create_scene(scene_path=res://test/obstacle_rules_test.tscn)",
+  "files": [
+    {
+      "kind": "created",
+      "path": "res://test/obstacle_rules_test.tscn"
+    }
+  ],
+  "id": "000089",
+  "timestamp": 1796398007.0,
+  "tool": "create_scene"
+}

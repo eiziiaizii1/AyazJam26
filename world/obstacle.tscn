@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://nb3c62y8vn8i"]
+
+[ext_resource type="Script" uid="uid://pi38t5ctdu45" path="res://world/obstacle.gd" id="1_d2wqd"]
+
+[node name="Obstacle" type="StaticBody2D" unique_id=1734041627]
+script = ExtResource("1_d2wqd")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1703264331]

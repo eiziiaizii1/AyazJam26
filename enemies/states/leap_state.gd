@@ -16,14 +16,18 @@ extends EnemyState
 var _time: float = 0.0
 var _velocity: Vector2 = Vector2.ZERO
 var _saved_layer: int = 0
+var _saved_mask: int = 0
 
 
 func enter(_previous: StringName) -> void:
 	_time = 0.0
 	_velocity = (enemy.aim_point - enemy.global_position) / duration
 	if disable_collision_in_air:
+		# Layer off: nothing bumps into it. Mask off: it flies over obstacles.
 		_saved_layer = enemy.collision_layer
+		_saved_mask = enemy.collision_mask
 		enemy.collision_layer = 0
+		enemy.collision_mask = 0
 	enemy.animation.play(animation_name, enemy.movement.facing)
 
 
@@ -32,6 +36,7 @@ func exit() -> void:
 	enemy.velocity = Vector2.ZERO
 	if disable_collision_in_air:
 		enemy.collision_layer = _saved_layer
+		enemy.collision_mask = _saved_mask
 
 
 func physics_update(delta: float) -> void:

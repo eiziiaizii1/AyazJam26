@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://cvld8aepoaaw8"]
+
+[ext_resource type="Script" uid="uid://dp378knq2m78t" path="res://test/obstacle_rules_test.gd" id="1_gfvir"]
+
+[node name="ObstacleRulesTest" type="Node2D" unique_id=380404290]
+script = ExtResource("1_gfvir")

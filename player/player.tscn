@@ -22,7 +22,7 @@
 
 [node name="Player" type="CharacterBody2D" unique_id=1686079670 groups=["player"]]
 collision_layer = 2
-collision_mask = 9
+collision_mask = 25
 motion_mode = 1
 script = ExtResource("1_2ieo8")
 

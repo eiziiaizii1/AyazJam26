@@ -1,0 +1,13 @@
+{
+  "args_summary": "move_node(scene_path=res://test/test_arena.tscn, node_path=Navigation)",
+  "files": [
+    {
+      "backup": "res://addons/godot_mcp/cache/undo/entry_000087/files/test/test_arena.tscn",
+      "kind": "snapshot",
+      "path": "res://test/test_arena.tscn"
+    }
+  ],
+  "id": "000087",
+  "timestamp": 1796397980.0,
+  "tool": "move_node"
+}

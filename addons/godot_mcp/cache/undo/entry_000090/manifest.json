@@ -1,0 +1,13 @@
+{
+  "args_summary": "add_node(scene_path=res://enemies/chaser/chaser.tscn, node_name=Pathfinding, node_type=NavigationAgent2D)",
+  "files": [
+    {
+      "backup": "res://addons/godot_mcp/cache/undo/entry_000090/files/enemies/chaser/chaser.tscn",
+      "kind": "snapshot",
+      "path": "res://enemies/chaser/chaser.tscn"
+    }
+  ],
+  "id": "000090",
+  "timestamp": 1796398041.0,
+  "tool": "add_node"
+}

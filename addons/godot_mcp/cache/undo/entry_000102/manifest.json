@@ -1,0 +1,13 @@
+{
+  "args_summary": "delete_file(path=res://test/leaper_test_result.txt)",
+  "files": [
+    {
+      "backup": "res://addons/godot_mcp/cache/undo/entry_000102/files/test/leaper_test_result.txt",
+      "kind": "deleted",
+      "path": "res://test/leaper_test_result.txt"
+    }
+  ],
+  "id": "000102",
+  "timestamp": 1796398189.0,
+  "tool": "delete_file"
+}

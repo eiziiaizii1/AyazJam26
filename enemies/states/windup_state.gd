@@ -14,6 +14,8 @@ extends EnemyState
 @export var marker_radius: float = 5.0
 @export var telegraph_color: Color = Color(1.0, 0.9, 0.2, 0.8)
 @export var blink: bool = false
+## Move the aim point to the closest walkable spot (so a jump never lands inside an obstacle).
+@export var snap_to_navigation: bool = false
 
 var _time_left: float = 0.0
 
@@ -49,6 +51,8 @@ func _aim() -> void:
 	var point := enemy.target.get_target_position()
 	if max_distance > 0.0 and origin.distance_to(point) > max_distance:
 		point = origin + origin.direction_to(point) * max_distance
+	if snap_to_navigation and enemy.pathfinding:
+		point = enemy.pathfinding.closest_walkable(point)
 	enemy.aim_point = point
 	var dir := origin.direction_to(point)
 	if not dir.is_zero_approx():

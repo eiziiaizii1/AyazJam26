@@ -23,5 +23,5 @@ func physics_update(delta: float) -> void:
 	if exit_state != &"" and _time >= exit_min_time and enemy.target.distance_to_target() <= exit_range:
 		machine.change_to(exit_state)
 		return
-	enemy.movement.move(enemy.target.direction_to_target(), delta)
+	enemy.movement.move(enemy.direction_to_target(), delta)
 	enemy.animation.play(animation_name, enemy.movement.facing)

@@ -1,0 +1,13 @@
+{
+  "args_summary": "instance_scene(scene_path=res://test/test_arena.tscn, node_name=WallTop)",
+  "files": [
+    {
+      "backup": "res://addons/godot_mcp/cache/undo/entry_000084/files/test/test_arena.tscn",
+      "kind": "snapshot",
+      "path": "res://test/test_arena.tscn"
+    }
+  ],
+  "id": "000084",
+  "timestamp": 1796397974.0,
+  "tool": "instance_scene"
+}

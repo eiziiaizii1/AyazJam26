@@ -1,0 +1,28 @@
+class_name MovementComponent
+extends Node
+## Moves the owning CharacterBody2D and remembers which way it faces.
+
+signal facing_changed(facing: Vector2)
+
+@export var max_speed: float = 80.0
+@export var acceleration: float = 1000.0
+@export var friction: float = 1400.0
+
+var facing: Vector2 = Vector2.DOWN
+
+@onready var body: CharacterBody2D = owner as CharacterBody2D
+
+
+func move(direction: Vector2, delta: float) -> void:
+	if direction != Vector2.ZERO:
+		if direction != facing:
+			facing = direction
+			facing_changed.emit(facing)
+		body.velocity = body.velocity.move_toward(direction * max_speed, acceleration * delta)
+	else:
+		body.velocity = body.velocity.move_toward(Vector2.ZERO, friction * delta)
+	body.move_and_slide()
+
+
+func stop() -> void:
+	body.velocity = Vector2.ZERO

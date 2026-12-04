@@ -1,0 +1,13 @@
+{
+  "args_summary": "edit_script",
+  "files": [
+    {
+      "backup": "res://addons/godot_mcp/cache/undo/entry_000104/files/components/movement_component.gd",
+      "kind": "snapshot",
+      "path": "res://components/movement_component.gd"
+    }
+  ],
+  "id": "000104",
+  "timestamp": 1796398535.0,
+  "tool": "edit_script"
+}

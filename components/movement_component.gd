@@ -15,8 +15,9 @@ var facing: Vector2 = Vector2.DOWN
 
 func move(direction: Vector2, delta: float) -> void:
 	if direction != Vector2.ZERO:
-		if direction != facing:
-			facing = direction
+		var new_facing := _four_way_facing(direction)
+		if new_facing != facing:
+			facing = new_facing
 			facing_changed.emit(facing)
 		body.velocity = body.velocity.move_toward(direction * max_speed, acceleration * delta)
 	else:
@@ -26,3 +27,18 @@ func move(direction: Vector2, delta: float) -> void:
 
 func stop() -> void:
 	body.velocity = Vector2.ZERO
+
+
+## Facing is always one of 4 directions (for 4-way sprites).
+## Moving diagonally keeps the current facing if it is one of the two keys held,
+## so the sprite doesn't flicker; otherwise the stronger axis wins.
+func _four_way_facing(direction: Vector2) -> Vector2:
+	var diagonal := absf(direction.x) > 0.01 and absf(direction.y) > 0.01
+	if diagonal:
+		var keeps_x := facing.x != 0.0 and signf(facing.x) == signf(direction.x)
+		var keeps_y := facing.y != 0.0 and signf(facing.y) == signf(direction.y)
+		if keeps_x or keeps_y:
+			return facing
+	if absf(direction.x) >= absf(direction.y):
+		return Vector2(signf(direction.x), 0.0)
+	return Vector2(0.0, signf(direction.y))

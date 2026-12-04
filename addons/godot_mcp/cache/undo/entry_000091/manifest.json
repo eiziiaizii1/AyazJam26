@@ -1,0 +1,13 @@
+{
+  "args_summary": "add_node(scene_path=res://enemies/leaper/leaper.tscn, node_name=Pathfinding, node_type=NavigationAgent2D)",
+  "files": [
+    {
+      "backup": "res://addons/godot_mcp/cache/undo/entry_000091/files/enemies/leaper/leaper.tscn",
+      "kind": "snapshot",
+      "path": "res://enemies/leaper/leaper.tscn"
+    }
+  ],
+  "id": "000091",
+  "timestamp": 1796398044.0,
+  "tool": "add_node"
+}

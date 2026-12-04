@@ -6,6 +6,8 @@
 [ext_resource type="PackedScene" uid="uid://bjeyt08pwc44m" path="res://enemies/chaser/chaser.tscn" id="6_chaser"]
 [ext_resource type="PackedScene" uid="uid://b4wyeldo53vtx" path="res://enemies/leaper/leaper.tscn" id="7_leaper"]
 [ext_resource type="PackedScene" uid="uid://c2kb3wgwpin27" path="res://enemies/drone/drone.tscn" id="8_drone"]
+[ext_resource type="Script" uid="uid://lyj50dtvi7nm" path="res://world/nav_baker.gd" id="8_qovsk"]
+[ext_resource type="PackedScene" uid="uid://nb3c62y8vn8i" path="res://world/obstacle.tscn" id="9_5s18l"]
 [ext_resource type="Script" uid="uid://d0j18ghnuqjc1" path="res://enemies/enemy_spawner.gd" id="9_spawner"]
 
 [node name="TestArena" type="Node2D" unique_id=140000615]
@@ -16,13 +18,30 @@ position = Vector2(-15.5, -3)
 scale = Vector2(3.6953125, 1.984375)
 texture = ExtResource("1_xqpd7")
 
+[node name="Navigation" type="NavigationRegion2D" parent="." unique_id=137973058]
+script = ExtResource("8_qovsk")
+
+[node name="WallRight" parent="Navigation" unique_id=1734041627 instance=ExtResource("9_5s18l")]
+position = Vector2(40, -20)
+size = Vector2(12, 64)
+
+[node name="BlockLeft" parent="Navigation" unique_id=1135091650 instance=ExtResource("9_5s18l")]
+position = Vector2(-48, 28)
+size = Vector2(40, 20)
+
+[node name="WallTop" parent="Navigation" unique_id=1113442416 instance=ExtResource("9_5s18l")]
+position = Vector2(-10, -60)
+size = Vector2(80, 12)
+
+[node name="Pillar" parent="Navigation" unique_id=850105136 instance=ExtResource("9_5s18l")]
+position = Vector2(30, 55)
+size = Vector2(24, 24)
+
 [node name="Chaser" parent="." unique_id=1864445223 instance=ExtResource("6_chaser")]
 position = Vector2(80, -40)
 
 [node name="Leaper" parent="." unique_id=487803976 instance=ExtResource("7_leaper")]
 position = Vector2(-90, 50)
-pushable = true
-catches_on_contact = true
 
 [node name="DroneSpawner" type="Node2D" parent="." unique_id=1094440584]
 script = ExtResource("9_spawner")

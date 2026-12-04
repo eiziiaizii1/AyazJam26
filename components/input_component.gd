@@ -3,13 +3,15 @@ extends Node
 ## Reads player input only. It never moves anything itself; states ask it.
 
 @export var enabled: bool = true
+## true: 8-way movement (W+A goes up-left). false: snaps to 4 directions.
+@export var allow_diagonal: bool = true
 
 
 func get_direction() -> Vector2:
 	if not enabled:
 		return Vector2.ZERO
 	var raw := Input.get_vector(&"move_left", &"move_right", &"move_up", &"move_down")
-	return to_four_way(raw)
+	return raw if allow_diagonal else to_four_way(raw)
 
 
 func is_push_just_pressed() -> bool:

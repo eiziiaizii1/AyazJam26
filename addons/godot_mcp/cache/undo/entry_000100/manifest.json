@@ -1,0 +1,13 @@
+{
+  "args_summary": "write_file(path=res://enemies/leaper/leaper_placeholder_frames.tres)",
+  "files": [
+    {
+      "backup": "res://addons/godot_mcp/cache/undo/entry_000100/files/enemies/leaper/leaper_placeholder_frames.tres",
+      "kind": "snapshot",
+      "path": "res://enemies/leaper/leaper_placeholder_frames.tres"
+    }
+  ],
+  "id": "000100",
+  "timestamp": 1796398177.0,
+  "tool": "write_file"
+}

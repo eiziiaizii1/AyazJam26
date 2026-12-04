@@ -1,0 +1,13 @@
+{
+  "args_summary": "set_node_properties(scene_path=res://enemies/leaper/leaper.tscn, node_path=StateMachine/Windup)",
+  "files": [
+    {
+      "backup": "res://addons/godot_mcp/cache/undo/entry_000079/files/enemies/leaper/leaper.tscn",
+      "kind": "snapshot",
+      "path": "res://enemies/leaper/leaper.tscn"
+    }
+  ],
+  "id": "000079",
+  "timestamp": 1796397958.0,
+  "tool": "set_node_properties"
+}

@@ -1,0 +1,12 @@
+{
+  "args_summary": "create_script(path=res://world/obstacle.gd)",
+  "files": [
+    {
+      "kind": "created",
+      "path": "res://world/obstacle.gd"
+    }
+  ],
+  "id": "000065",
+  "timestamp": 1796397924.0,
+  "tool": "create_script"
+}

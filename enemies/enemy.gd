@@ -23,6 +23,8 @@ var last_push: Vector2 = Vector2.ZERO
 @onready var animation: AnimationComponent = $Components/AnimationComponent
 @onready var state_machine: StateMachine = $StateMachine
 @onready var telegraph: Telegraph = get_node_or_null(^"Feedback/Telegraph") as Telegraph
+## Optional: enemies without it (Drone) move in straight lines.
+@onready var pathfinding: PathfindingComponent = get_node_or_null(^"Components/Pathfinding") as PathfindingComponent
 
 
 func _ready() -> void:
@@ -32,6 +34,13 @@ func _ready() -> void:
 		add_to_group(&"pushable")
 	target.target_caught.connect(_on_target_caught)
 	target.target_revived.connect(_on_target_revived)
+
+
+## Direction to walk toward the target: around obstacles if this enemy has Pathfinding.
+func direction_to_target() -> Vector2:
+	if pathfinding:
+		return pathfinding.direction_to(target.get_target_position())
+	return target.direction_to_target()
 
 
 ## The target was caught (by any enemy): everyone stops where they are.
