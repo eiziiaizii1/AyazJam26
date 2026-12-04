@@ -1,0 +1,12 @@
+{
+  "args_summary": "create_script(path=res://world/collectible.gd)",
+  "files": [
+    {
+      "kind": "created",
+      "path": "res://world/collectible.gd"
+    }
+  ],
+  "id": "000144",
+  "timestamp": 1796415127.0,
+  "tool": "create_script"
+}

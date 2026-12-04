@@ -1,0 +1,12 @@
+{
+  "args_summary": "write_file(path=res://debuffs/blind_vignette.gdshader)",
+  "files": [
+    {
+      "kind": "created",
+      "path": "res://debuffs/blind_vignette.gdshader"
+    }
+  ],
+  "id": "000140",
+  "timestamp": 1796415108.0,
+  "tool": "write_file"
+}

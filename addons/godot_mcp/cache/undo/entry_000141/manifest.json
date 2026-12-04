@@ -1,0 +1,12 @@
+{
+  "args_summary": "create_script(path=res://debuffs/blind_debuff.gd)",
+  "files": [
+    {
+      "kind": "created",
+      "path": "res://debuffs/blind_debuff.gd"
+    }
+  ],
+  "id": "000141",
+  "timestamp": 1796415109.0,
+  "tool": "create_script"
+}

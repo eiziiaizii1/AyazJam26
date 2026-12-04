@@ -5,6 +5,8 @@ extends CharacterBody2D
 
 signal caught(by: Node2D)
 signal revived
+## A collectible was picked up (InheritanceRoulette listens to this).
+signal collected(item: Node)
 
 ## Seconds the player can't be caught right after revive() (enemies may still be on top).
 @export var revive_grace: float = 1.5
@@ -14,12 +16,20 @@ signal revived
 @onready var animation: AnimationComponent = $Components/AnimationComponent
 @onready var push: PushComponent = $Components/PushComponent
 @onready var dash: DashComponent = $Components/DashComponent
+@onready var debuffs: DebuffComponent = $Components/DebuffComponent
 @onready var capture: CaptureComponent = $Components/CaptureComponent
 @onready var state_machine: StateMachine = $StateMachine
 
 
 func _ready() -> void:
 	capture.caught.connect(_on_caught)
+
+
+## Called by Collectible when the player picks it up.
+func collect(item: Node) -> void:
+	if capture.is_caught:
+		return
+	collected.emit(item)
 
 
 ## Public entry point for enemies that catch in a special way (e.g. Leaper landing).

@@ -1,0 +1,54 @@
+class_name MovementComponent
+extends Node
+## Moves the owning CharacterBody2D and remembers which way it faces.
+
+signal facing_changed(facing: Vector2)
+
+@export var max_speed: float = 80.0
+@export var acceleration: float = 1000.0
+@export var friction: float = 1400.0
+
+var facing: Vector2 = Vector2.DOWN
+
+@onready var body: CharacterBody2D = owner as CharacterBody2D
+
+
+func move(direction: Vector2, delta: float) -> void:
+	if direction != Vector2.ZERO:
+		var new_facing := _four_way_facing(direction)
+		if new_facing != facing:
+			facing = new_facing
+			facing_changed.emit(facing)
+		body.velocity = body.velocity.move_toward(direction * max_speed, acceleration * delta)
+	else:
+		body.velocity = body.velocity.move_toward(Vector2.ZERO, friction * delta)
+	body.move_and_slide()
+
+
+func stop() -> void:
+	body.velocity = Vector2.ZERO
+
+
+## Turn toward a direction without moving (e.g. at the start of a dash).
+func face(direction: Vector2) -> void:
+	if direction.is_zero_approx():
+		return
+	var new_facing := _four_way_facing(direction)
+	if new_facing != facing:
+		facing = new_facing
+		facing_changed.emit(facing)
+
+
+## Facing is always one of 4 directions (for 4-way sprites).
+## Moving diagonally keeps the current facing if it is one of the two keys held,
+## so the sprite doesn't flicker; otherwise the stronger axis wins.
+func _four_way_facing(direction: Vector2) -> Vector2:
+	var diagonal := absf(direction.x) > 0.01 and absf(direction.y) > 0.01
+	if diagonal:
+		var keeps_x := facing.x != 0.0 and signf(facing.x) == signf(direction.x)
+		var keeps_y := facing.y != 0.0 and signf(facing.y) == signf(direction.y)
+		if keeps_x or keeps_y:
+			return facing
+	if absf(direction.x) >= absf(direction.y):
+		return Vector2(signf(direction.x), 0.0)
+	return Vector2(0.0, signf(direction.y))

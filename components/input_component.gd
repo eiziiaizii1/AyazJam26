@@ -6,12 +6,29 @@ extends Node
 ## true: 8-way movement (W+A goes up-left). false: snaps to 4 directions.
 @export var allow_diagonal: bool = true
 
+## Functions that change the direction after it is read (used by debuffs).
+## key -> Callable(Vector2) -> Vector2
+var _direction_modifiers: Dictionary = {}
+
 
 func get_direction() -> Vector2:
 	if not enabled:
 		return Vector2.ZERO
 	var raw := Input.get_vector(&"move_left", &"move_right", &"move_up", &"move_down")
-	return raw if allow_diagonal else to_four_way(raw)
+	var direction := raw if allow_diagonal else to_four_way(raw)
+	if direction == Vector2.ZERO:
+		return direction
+	for modifier: Callable in _direction_modifiers.values():
+		direction = modifier.call(direction)
+	return direction
+
+
+func add_direction_modifier(key: StringName, modifier: Callable) -> void:
+	_direction_modifiers[key] = modifier
+
+
+func remove_direction_modifier(key: StringName) -> void:
+	_direction_modifiers.erase(key)
 
 
 func is_push_just_pressed() -> bool:

@@ -1,0 +1,12 @@
+{
+  "args_summary": "create_script(path=res://debuffs/lame_debuff.gd)",
+  "files": [
+    {
+      "kind": "created",
+      "path": "res://debuffs/lame_debuff.gd"
+    }
+  ],
+  "id": "000136",
+  "timestamp": 1796415106.0,
+  "tool": "create_script"
+}

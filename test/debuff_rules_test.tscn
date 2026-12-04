@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://b0gb63lfwdwie"]
+
+[ext_resource type="Script" uid="uid://dy1yq2tubjsh0" path="res://test/debuff_rules_test.gd" id="1_o47hl"]
+
+[node name="DebuffRulesTest" type="Node2D" unique_id=1657537803]
+script = ExtResource("1_o47hl")

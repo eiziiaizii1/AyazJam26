@@ -1,0 +1,23 @@
+PASS: pick 1: game paused while spinning
+PASS: pick 1: unpaused, pool 5 -> 4, active 1
+PASS: pick 2: game paused while spinning
+PASS: pick 2: unpaused, pool 4 -> 3, active 2
+PASS: pick 3: game paused while spinning
+PASS: pick 3: unpaused, pool 3 -> 2, active 3
+PASS: pick 4: game paused while spinning
+PASS: pick 4: unpaused, pool 2 -> 1, active 4
+PASS: pick 5: game paused while spinning
+PASS: pick 5: unpaused, pool 1 -> 0, active 5
+PASS: all 5 debuffs received, none twice
+PASS: wheel always stopped on the applied debuff
+PASS: pool is empty
+PASS: 6th pickup: no spin, no pause
+PASS: 6th pickup: shows 'nothing left' message
+PASS: Sarhoş: right becomes left ((-1.0, 0.0))
+PASS: Sarhoş removed: back to normal, still out of pool
+PASS: Topal: walking right veers 22 deg
+PASS: Şişman: speed 80 -> 48
+PASS: Kör: dark overlay on screen
+PASS: Parkinson: camera shakes while moving
+PASS: Parkinson: shake settles when standing still (0.00)
+PASS: re-applying a received debuff is refused

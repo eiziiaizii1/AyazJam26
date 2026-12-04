@@ -1,0 +1,12 @@
+{
+  "args_summary": "create_script(path=res://debuffs/debuff_component.gd)",
+  "files": [
+    {
+      "kind": "created",
+      "path": "res://debuffs/debuff_component.gd"
+    }
+  ],
+  "id": "000135",
+  "timestamp": 1796415105.0,
+  "tool": "create_script"
+}

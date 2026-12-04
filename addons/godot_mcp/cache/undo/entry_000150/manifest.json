@@ -1,0 +1,12 @@
+{
+  "args_summary": "create_script(path=res://ui/debuff_wheel/wheel_pointer.gd)",
+  "files": [
+    {
+      "kind": "created",
+      "path": "res://ui/debuff_wheel/wheel_pointer.gd"
+    }
+  ],
+  "id": "000150",
+  "timestamp": 1796415165.0,
+  "tool": "create_script"
+}

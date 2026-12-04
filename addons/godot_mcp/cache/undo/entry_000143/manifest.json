@@ -1,0 +1,12 @@
+{
+  "args_summary": "create_script(path=res://debuffs/inheritance_roulette.gd)",
+  "files": [
+    {
+      "kind": "created",
+      "path": "res://debuffs/inheritance_roulette.gd"
+    }
+  ],
+  "id": "000143",
+  "timestamp": 1796415127.0,
+  "tool": "create_script"
+}

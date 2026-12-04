@@ -21,5 +21,5 @@ func physics_update(delta: float) -> void:
 	if _time_left > 0.0:
 		return
 	# Leave at normal speed so the dash doesn't stop dead.
-	player.velocity = player.dash.last_direction * player.movement.max_speed
+	player.velocity = player.dash.last_direction * player.movement.get_max_speed()
 	machine.change_to(&"Run" if player.input.get_direction() != Vector2.ZERO else &"Idle")

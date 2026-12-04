@@ -9,8 +9,26 @@ signal facing_changed(facing: Vector2)
 @export var friction: float = 1400.0
 
 var facing: Vector2 = Vector2.DOWN
+## key -> multiplier applied to max_speed (used by debuffs, e.g. Fat).
+var _speed_multipliers: Dictionary = {}
 
 @onready var body: CharacterBody2D = owner as CharacterBody2D
+
+
+## max_speed after all multipliers.
+func get_max_speed() -> float:
+	var speed := max_speed
+	for m: float in _speed_multipliers.values():
+		speed *= m
+	return speed
+
+
+func set_speed_multiplier(key: StringName, multiplier: float) -> void:
+	_speed_multipliers[key] = multiplier
+
+
+func remove_speed_multiplier(key: StringName) -> void:
+	_speed_multipliers.erase(key)
 
 
 func move(direction: Vector2, delta: float) -> void:
@@ -19,7 +37,7 @@ func move(direction: Vector2, delta: float) -> void:
 		if new_facing != facing:
 			facing = new_facing
 			facing_changed.emit(facing)
-		body.velocity = body.velocity.move_toward(direction * max_speed, acceleration * delta)
+		body.velocity = body.velocity.move_toward(direction * get_max_speed(), acceleration * delta)
 	else:
 		body.velocity = body.velocity.move_toward(Vector2.ZERO, friction * delta)
 	body.move_and_slide()

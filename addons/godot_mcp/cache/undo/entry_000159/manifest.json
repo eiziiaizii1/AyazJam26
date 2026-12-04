@@ -1,0 +1,12 @@
+{
+  "args_summary": "create_scene(scene_path=res://test/debuff_rules_test.tscn)",
+  "files": [
+    {
+      "kind": "created",
+      "path": "res://test/debuff_rules_test.tscn"
+    }
+  ],
+  "id": "000159",
+  "timestamp": 1796415260.0,
+  "tool": "create_scene"
+}

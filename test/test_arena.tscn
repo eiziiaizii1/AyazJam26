@@ -9,6 +9,8 @@
 [ext_resource type="Script" uid="uid://lyj50dtvi7nm" path="res://world/nav_baker.gd" id="8_qovsk"]
 [ext_resource type="PackedScene" uid="uid://nb3c62y8vn8i" path="res://world/obstacle.tscn" id="9_5s18l"]
 [ext_resource type="Script" uid="uid://d0j18ghnuqjc1" path="res://enemies/enemy_spawner.gd" id="9_spawner"]
+[ext_resource type="PackedScene" path="res://world/collectible.tscn" id="10_coll"]
+[ext_resource type="PackedScene" path="res://ui/debuff_wheel/debuff_wheel.tscn" id="11_wheel"]
 
 [node name="TestArena" type="Node2D" unique_id=140000615]
 
@@ -46,9 +48,29 @@ collision_mask = 0
 size = Vector2(24, 24)
 
 [node name="Obstacle" parent="Navigation" unique_id=2029991711 instance=ExtResource("9_5s18l")]
-position = Vector2(-69, -13)
+position = Vector2(-81, -21)
 collision_layer = 16
 collision_mask = 0
+
+[node name="Collectibles" type="Node2D" parent="." unique_id=386175357]
+
+[node name="Collectible1" parent="Collectibles" unique_id=2020329319 instance=ExtResource("10_coll")]
+position = Vector2(-20, -30)
+
+[node name="Collectible2" parent="Collectibles" unique_id=2089715863 instance=ExtResource("10_coll")]
+position = Vector2(60, 30)
+
+[node name="Collectible3" parent="Collectibles" unique_id=1596913352 instance=ExtResource("10_coll")]
+position = Vector2(-110, -40)
+
+[node name="Collectible4" parent="Collectibles" unique_id=148113578 instance=ExtResource("10_coll")]
+position = Vector2(100, 60)
+
+[node name="Collectible5" parent="Collectibles" unique_id=545422229 instance=ExtResource("10_coll")]
+position = Vector2(-20, 70)
+
+[node name="Collectible6" parent="Collectibles" unique_id=2133097443 instance=ExtResource("10_coll")]
+position = Vector2(90, -80)
 
 [node name="Chaser" parent="." unique_id=1864445223 instance=ExtResource("6_chaser")]
 position = Vector2(80, -40)
@@ -75,3 +97,5 @@ offset_left = 12.0
 offset_top = 10.0
 offset_right = 12.0
 offset_bottom = 10.0
+
+[node name="DebuffWheel" parent="." unique_id=2141819773 instance=ExtResource("11_wheel")]

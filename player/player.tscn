@@ -22,6 +22,13 @@
 [ext_resource type="Script" uid="uid://dbq7l102le6s4" path="res://components/dash_component.gd" id="20_dash"]
 [ext_resource type="Script" uid="uid://cvmjoo22hb1fd" path="res://player/states/dash_state.gd" id="21_dashstate"]
 [ext_resource type="Script" uid="uid://bwsc2w0yqftd1" path="res://feedback/dash_trail.gd" id="22_trail"]
+[ext_resource type="Script" path="res://debuffs/debuff_component.gd" id="23_debuffs"]
+[ext_resource type="Script" path="res://debuffs/lame_debuff.gd" id="24_lame"]
+[ext_resource type="Script" path="res://debuffs/blind_debuff.gd" id="25_blind"]
+[ext_resource type="Script" path="res://debuffs/fat_debuff.gd" id="26_fat"]
+[ext_resource type="Script" path="res://debuffs/drunk_debuff.gd" id="27_drunk"]
+[ext_resource type="Script" path="res://debuffs/parkinson_debuff.gd" id="28_parkinson"]
+[ext_resource type="Script" path="res://debuffs/inheritance_roulette.gd" id="29_roulette"]
 
 [node name="Player" type="CharacterBody2D" unique_id=1686079670 groups=["player"]]
 collision_layer = 2
@@ -76,6 +83,52 @@ monitorable = false
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Components/CaptureComponent/Hurtbox" unique_id=1758122970]
 position = Vector2(0, 2)
 shape = ExtResource("15_hurt")
+
+[node name="DebuffComponent" type="Node" parent="Components"]
+script = ExtResource("23_debuffs")
+
+[node name="Lame" type="Node" parent="Components/DebuffComponent"]
+script = ExtResource("24_lame")
+id = &"lame"
+display_name = "Topal"
+message = "Baban topaldı ve onun bu mirasını aldın."
+hint = "Düz yürüyemiyorsun, hep bir yana çekiyorsun."
+color = Color(0.85, 0.55, 0.3, 1)
+
+[node name="Blind" type="Node" parent="Components/DebuffComponent"]
+script = ExtResource("25_blind")
+id = &"blind"
+display_name = "Kör"
+message = "Baban kördü ve onun bu mirasını aldın."
+hint = "Etrafını zar zor görüyorsun."
+color = Color(0.45, 0.5, 0.75, 1)
+
+[node name="Fat" type="Node" parent="Components/DebuffComponent"]
+script = ExtResource("26_fat")
+id = &"fat"
+display_name = "Şişman"
+message = "Baban çok şişmandı ve onun bu mirasını aldın."
+hint = "Artık daha yavaş yürüyorsun."
+color = Color(0.9, 0.75, 0.45, 1)
+
+[node name="Drunk" type="Node" parent="Components/DebuffComponent"]
+script = ExtResource("27_drunk")
+id = &"drunk"
+display_name = "Sarhoş"
+message = "Baban çok içerdi ve onun bu mirasını aldın."
+hint = "Yönler ters döndü."
+color = Color(0.6, 0.8, 0.4, 1)
+
+[node name="Parkinson" type="Node" parent="Components/DebuffComponent"]
+script = ExtResource("28_parkinson")
+id = &"parkinson"
+display_name = "Parkinson"
+message = "Babanın elleri hep titrerdi ve onun bu mirasını aldın."
+hint = "Hareket ettikçe her şey titriyor."
+color = Color(0.8, 0.45, 0.6, 1)
+
+[node name="InheritanceRoulette" type="Node" parent="Components"]
+script = ExtResource("29_roulette")
 
 [node name="StateMachine" type="Node" parent="." unique_id=554302838]
 script = ExtResource("7_tqiix")

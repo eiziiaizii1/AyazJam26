@@ -1,0 +1,121 @@
+[gd_scene format=3 uid="uid://d2l1xj275md61"]
+
+[ext_resource type="Script" uid="uid://b3rnp765a0ky5" path="res://player/player.gd" id="1_2ieo8"]
+[ext_resource type="Script" uid="uid://dkv0wobbnuoxe" path="res://components/input_component.gd" id="2_ebec5"]
+[ext_resource type="Script" uid="uid://2id1dxx4md1" path="res://components/movement_component.gd" id="3_yllr7"]
+[ext_resource type="Script" uid="uid://dj5j4xobfgv63" path="res://components/animation_component.gd" id="4_kb6p2"]
+[ext_resource type="Script" uid="uid://dfwbepvrcdkdg" path="res://components/push_component.gd" id="5_wodsf"]
+[ext_resource type="Script" uid="uid://chgiv38bia0a2" path="res://components/capture_component.gd" id="6_32hag"]
+[ext_resource type="Script" uid="uid://bev5lbhnifwq6" path="res://state_machine/state_machine.gd" id="7_tqiix"]
+[ext_resource type="Script" uid="uid://6fliu5pam22m" path="res://player/states/idle_state.gd" id="8_e7oew"]
+[ext_resource type="Script" uid="uid://bwm8qkmtqopce" path="res://player/states/run_state.gd" id="9_c35mf"]
+[ext_resource type="Script" uid="uid://2vfbq1k5t7jx" path="res://player/states/push_state.gd" id="10_65viv"]
+[ext_resource type="Script" uid="uid://b3n7eao3qhnmt" path="res://player/states/caught_state.gd" id="11_x7c3f"]
+[ext_resource type="SpriteFrames" uid="uid://d3l1la6xx5on0" path="res://player/player_placeholder_frames.tres" id="12_frames"]
+[ext_resource type="Shape2D" path="res://player/shapes/body_shape.tres" id="13_body"]
+[ext_resource type="Shape2D" path="res://player/shapes/danger_zone_shape.tres" id="14_danger"]
+[ext_resource type="Shape2D" path="res://player/shapes/hurtbox_shape.tres" id="15_hurt"]
+[ext_resource type="Script" uid="uid://6ktnv2tgxf5c" path="res://feedback/danger_zone_indicator.gd" id="16_c35mf"]
+[ext_resource type="Script" uid="uid://djswy48xm812p" path="res://feedback/push_ring.gd" id="17_65viv"]
+[ext_resource type="Script" uid="uid://cnd0dkghhmpr" path="res://feedback/cooldown_bar.gd" id="18_x7c3f"]
+[ext_resource type="Script" uid="uid://d0bpg20uyw8el" path="res://feedback/caught_marker.gd" id="19_bjvpn"]
+[ext_resource type="Script" uid="uid://dbq7l102le6s4" path="res://components/dash_component.gd" id="20_dash"]
+[ext_resource type="Script" uid="uid://cvmjoo22hb1fd" path="res://player/states/dash_state.gd" id="21_dashstate"]
+[ext_resource type="Script" uid="uid://bwsc2w0yqftd1" path="res://feedback/dash_trail.gd" id="22_trail"]
+
+[node name="Player" type="CharacterBody2D" unique_id=1686079670 groups=["player"]]
+collision_layer = 2
+collision_mask = 25
+motion_mode = 1
+script = ExtResource("1_2ieo8")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1843109363]
+texture_filter = 1
+sprite_frames = ExtResource("12_frames")
+animation = &"idle_down"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=207562109]
+shape = ExtResource("13_body")
+
+[node name="Components" type="Node2D" parent="." unique_id=818013738]
+
+[node name="InputComponent" type="Node" parent="Components" unique_id=787203793]
+script = ExtResource("2_ebec5")
+
+[node name="MovementComponent" type="Node" parent="Components" unique_id=502337180]
+script = ExtResource("3_yllr7")
+
+[node name="AnimationComponent" type="Node" parent="Components" unique_id=1926650895]
+script = ExtResource("4_kb6p2")
+
+[node name="PushComponent" type="Node2D" parent="Components" unique_id=597851954]
+script = ExtResource("5_wodsf")
+
+[node name="DangerZone" type="Area2D" parent="Components/PushComponent" unique_id=892044593]
+collision_layer = 0
+collision_mask = 4
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Components/PushComponent/DangerZone" unique_id=1464607099]
+shape = ExtResource("14_danger")
+
+[node name="CooldownTimer" type="Timer" parent="Components/PushComponent" unique_id=2101121472]
+one_shot = true
+
+[node name="DashComponent" type="Node" parent="Components" unique_id=1303898896]
+script = ExtResource("20_dash")
+
+[node name="CaptureComponent" type="Node2D" parent="Components" unique_id=913812348]
+script = ExtResource("6_32hag")
+
+[node name="Hurtbox" type="Area2D" parent="Components/CaptureComponent" unique_id=396435931]
+collision_layer = 0
+collision_mask = 4
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Components/CaptureComponent/Hurtbox" unique_id=1758122970]
+position = Vector2(0, 2)
+shape = ExtResource("15_hurt")
+
+[node name="StateMachine" type="Node" parent="." unique_id=554302838]
+script = ExtResource("7_tqiix")
+
+[node name="Idle" type="Node" parent="StateMachine" unique_id=2003353843]
+script = ExtResource("8_e7oew")
+
+[node name="Run" type="Node" parent="StateMachine" unique_id=67780326]
+script = ExtResource("9_c35mf")
+
+[node name="Push" type="Node" parent="StateMachine" unique_id=543241113]
+script = ExtResource("10_65viv")
+
+[node name="Dash" type="Node" parent="StateMachine" unique_id=1062041040]
+script = ExtResource("21_dashstate")
+
+[node name="Caught" type="Node" parent="StateMachine" unique_id=2011163568]
+script = ExtResource("11_x7c3f")
+
+[node name="Feedback" type="Node2D" parent="." unique_id=1242447902]
+
+[node name="DangerZoneIndicator" type="Node2D" parent="Feedback" unique_id=1237062204]
+script = ExtResource("16_c35mf")
+
+[node name="DashTrail" type="Node2D" parent="Feedback" unique_id=867777941]
+script = ExtResource("22_trail")
+
+[node name="PushRing" type="Node2D" parent="Feedback" unique_id=1673503504]
+script = ExtResource("17_65viv")
+
+[node name="CooldownBar" type="Node2D" parent="Feedback" unique_id=2113603132]
+position = Vector2(0, -12)
+script = ExtResource("18_x7c3f")
+
+[node name="DashCooldownBar" type="Node2D" parent="Feedback" unique_id=579108284]
+position = Vector2(0, -15)
+script = ExtResource("18_x7c3f")
+component_path = NodePath("../../Components/DashComponent")
+ready_color = Color(0.4, 0.75, 1, 1)
+
+[node name="CaughtMarker" type="Node2D" parent="Feedback" unique_id=1687005034]
+position = Vector2(0, -21)
+script = ExtResource("19_bjvpn")
