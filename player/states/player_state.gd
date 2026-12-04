@@ -15,3 +15,16 @@ func try_push() -> bool:
 		return false
 	machine.change_to(&"Push")
 	return true
+
+
+## Shared by Idle and Run: dash toward the held direction (or facing if none).
+func try_dash() -> bool:
+	if not player.input.is_dash_just_pressed():
+		return false
+	var direction := player.input.get_direction()
+	if direction == Vector2.ZERO:
+		direction = player.movement.facing
+	if not player.dash.try_start(direction):
+		return false
+	machine.change_to(&"Dash")
+	return true

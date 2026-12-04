@@ -13,6 +13,7 @@ signal revived
 @onready var movement: MovementComponent = $Components/MovementComponent
 @onready var animation: AnimationComponent = $Components/AnimationComponent
 @onready var push: PushComponent = $Components/PushComponent
+@onready var dash: DashComponent = $Components/DashComponent
 @onready var capture: CaptureComponent = $Components/CaptureComponent
 @onready var state_machine: StateMachine = $StateMachine
 

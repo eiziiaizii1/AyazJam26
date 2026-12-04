@@ -29,6 +29,16 @@ func stop() -> void:
 	body.velocity = Vector2.ZERO
 
 
+## Turn toward a direction without moving (e.g. at the start of a dash).
+func face(direction: Vector2) -> void:
+	if direction.is_zero_approx():
+		return
+	var new_facing := _four_way_facing(direction)
+	if new_facing != facing:
+		facing = new_facing
+		facing_changed.emit(facing)
+
+
 ## Facing is always one of 4 directions (for 4-way sprites).
 ## Moving diagonally keeps the current facing if it is one of the two keys held,
 ## so the sprite doesn't flicker; otherwise the stronger axis wins.

@@ -6,7 +6,7 @@ func enter(_previous: StringName) -> void:
 
 
 func physics_update(delta: float) -> void:
-	if try_push():
+	if try_push() or try_dash():
 		return
 	if player.input.get_direction() != Vector2.ZERO:
 		machine.change_to(&"Run")

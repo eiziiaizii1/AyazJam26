@@ -14,7 +14,7 @@
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1673379052]
 modulate = Color(1, 0, 0.6313726, 0.3372549)
-position = Vector2(-15.5, -3)
+position = Vector2(-13.000001, 0)
 scale = Vector2(3.6953125, 1.984375)
 texture = ExtResource("1_xqpd7")
 
@@ -23,19 +23,32 @@ script = ExtResource("8_qovsk")
 
 [node name="WallRight" parent="Navigation" unique_id=1734041627 instance=ExtResource("9_5s18l")]
 position = Vector2(40, -20)
+collision_layer = 16
+collision_mask = 0
 size = Vector2(12, 64)
 
 [node name="BlockLeft" parent="Navigation" unique_id=1135091650 instance=ExtResource("9_5s18l")]
 position = Vector2(-48, 28)
+collision_layer = 16
+collision_mask = 0
 size = Vector2(40, 20)
 
 [node name="WallTop" parent="Navigation" unique_id=1113442416 instance=ExtResource("9_5s18l")]
 position = Vector2(-10, -60)
+collision_layer = 16
+collision_mask = 0
 size = Vector2(80, 12)
 
 [node name="Pillar" parent="Navigation" unique_id=850105136 instance=ExtResource("9_5s18l")]
 position = Vector2(30, 55)
+collision_layer = 16
+collision_mask = 0
 size = Vector2(24, 24)
+
+[node name="Obstacle" parent="Navigation" unique_id=2029991711 instance=ExtResource("9_5s18l")]
+position = Vector2(-69, -13)
+collision_layer = 16
+collision_mask = 0
 
 [node name="Chaser" parent="." unique_id=1864445223 instance=ExtResource("6_chaser")]
 position = Vector2(80, -40)

@@ -19,6 +19,9 @@
 [ext_resource type="Script" uid="uid://djswy48xm812p" path="res://feedback/push_ring.gd" id="17_65viv"]
 [ext_resource type="Script" uid="uid://cnd0dkghhmpr" path="res://feedback/cooldown_bar.gd" id="18_x7c3f"]
 [ext_resource type="Script" uid="uid://d0bpg20uyw8el" path="res://feedback/caught_marker.gd" id="19_bjvpn"]
+[ext_resource type="Script" uid="uid://dbq7l102le6s4" path="res://components/dash_component.gd" id="20_dash"]
+[ext_resource type="Script" uid="uid://cvmjoo22hb1fd" path="res://player/states/dash_state.gd" id="21_dashstate"]
+[ext_resource type="Script" uid="uid://bwsc2w0yqftd1" path="res://feedback/dash_trail.gd" id="22_trail"]
 
 [node name="Player" type="CharacterBody2D" unique_id=1686079670 groups=["player"]]
 collision_layer = 2
@@ -32,7 +35,6 @@ sprite_frames = ExtResource("12_frames")
 animation = &"idle_down"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=207562109]
-position = Vector2(0, 5)
 shape = ExtResource("13_body")
 
 [node name="Components" type="Node2D" parent="." unique_id=818013738]
@@ -60,6 +62,9 @@ shape = ExtResource("14_danger")
 [node name="CooldownTimer" type="Timer" parent="Components/PushComponent" unique_id=2101121472]
 one_shot = true
 
+[node name="DashComponent" type="Node" parent="Components" unique_id=1303898896]
+script = ExtResource("20_dash")
+
 [node name="CaptureComponent" type="Node2D" parent="Components" unique_id=913812348]
 script = ExtResource("6_32hag")
 
@@ -84,6 +89,9 @@ script = ExtResource("9_c35mf")
 [node name="Push" type="Node" parent="StateMachine" unique_id=543241113]
 script = ExtResource("10_65viv")
 
+[node name="Dash" type="Node" parent="StateMachine" unique_id=1062041040]
+script = ExtResource("21_dashstate")
+
 [node name="Caught" type="Node" parent="StateMachine" unique_id=2011163568]
 script = ExtResource("11_x7c3f")
 
@@ -92,6 +100,9 @@ script = ExtResource("11_x7c3f")
 [node name="DangerZoneIndicator" type="Node2D" parent="Feedback" unique_id=1237062204]
 script = ExtResource("16_c35mf")
 
+[node name="DashTrail" type="Node2D" parent="Feedback" unique_id=867777941]
+script = ExtResource("22_trail")
+
 [node name="PushRing" type="Node2D" parent="Feedback" unique_id=1673503504]
 script = ExtResource("17_65viv")
 
@@ -99,6 +110,12 @@ script = ExtResource("17_65viv")
 position = Vector2(0, -12)
 script = ExtResource("18_x7c3f")
 
+[node name="DashCooldownBar" type="Node2D" parent="Feedback" unique_id=579108284]
+position = Vector2(0, -15)
+script = ExtResource("18_x7c3f")
+component_path = NodePath("../../Components/DashComponent")
+ready_color = Color(0.4, 0.75, 1, 1)
+
 [node name="CaughtMarker" type="Node2D" parent="Feedback" unique_id=1687005034]
-position = Vector2(0, -18)
+position = Vector2(0, -21)
 script = ExtResource("19_bjvpn")

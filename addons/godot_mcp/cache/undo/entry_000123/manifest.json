@@ -1,0 +1,12 @@
+{
+  "args_summary": "create_script(path=res://test/dash_rules_test.gd)",
+  "files": [
+    {
+      "kind": "created",
+      "path": "res://test/dash_rules_test.gd"
+    }
+  ],
+  "id": "000123",
+  "timestamp": 1796411191.0,
+  "tool": "create_script"
+}
