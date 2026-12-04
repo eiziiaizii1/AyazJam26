@@ -28,7 +28,8 @@ func _run_wheel_flow() -> void:
 	var seen := {}
 	var no_repeat := true
 	var pointer_ok := true
-	for i in 5:
+	var total := player.debuffs.get_all().size()
+	for i in total:
 		var pool_list := player.debuffs.get_pool()
 		var pool_before := pool_list.size()
 		player.collect(self)
@@ -56,14 +57,14 @@ func _run_wheel_flow() -> void:
 		_check("pick %d: unpaused, pool %d -> %d, active %d" % [i + 1, pool_before,
 			player.debuffs.get_pool().size(), active.size()],
 			not get_tree().paused and player.debuffs.get_pool().size() == pool_before - 1 and active.size() == i + 1)
-	_check("all 5 debuffs received, none twice", no_repeat and seen.size() == 5)
+	_check("all %d debuffs received, none twice" % total, no_repeat and seen.size() == total)
 	_check("wheel always stopped on the applied debuff", pointer_ok)
 	_check("pool is empty", player.debuffs.is_pool_empty())
 
 	player.collect(self)
 	await _frames(3)
-	_check("6th pickup: no spin, no pause", not get_tree().paused and not wheel.center.visible)
-	_check("6th pickup: shows 'nothing left' message", wheel.message.visible and wheel.message.text.begins_with("Babandan"))
+	_check("extra pickup: no spin, no pause", not get_tree().paused and not wheel.center.visible)
+	_check("extra pickup: shows 'nothing left' message", wheel.message.visible and wheel.message.text.begins_with("Babandan"))
 	await get_tree().create_timer(0.3).timeout
 	player.queue_free()
 	wheel.queue_free()
@@ -118,6 +119,62 @@ func _run_effects() -> void:
 	await get_tree().create_timer(0.4).timeout
 	_check("Parkinson: shake settles when standing still (%.2f)" % cam.offset.length(), cam.offset.length() < 0.05)
 	_check("re-applying a received debuff is refused", not d.apply(d.get_debuff(&"drunk")))
+	player.queue_free()
+	await _frames(2)
+	await _run_erratic()
+
+
+func _run_erratic() -> void:
+	var player: Player = PLAYER.instantiate()
+	add_child(player)
+	await _frames(3)
+	var d := player.debuffs
+	var erratic := d.get_debuff(&"erratic")
+	# Faster timers so the test doesn't wait long.
+	erratic.set(&"dash_every", Vector2(0.4, 0.6))
+	erratic.set(&"glitch_every", Vector2(0.3, 0.5))
+	erratic.set(&"speed_change_every", Vector2(0.1, 0.2))
+	var base_scale := player.animation.sprite.scale
+	d.apply(erratic)
+
+	var min_speed := INF
+	var max_speed := 0.0
+	var extreme_dash := false
+	var glitched := false
+	var t := 0.0
+	while t < 2.5:
+		await get_tree().physics_frame
+		t += get_physics_process_delta_time()
+		var s := player.movement.get_max_speed()
+		min_speed = minf(min_speed, s)
+		max_speed = maxf(max_speed, s)
+		if player.velocity.length() > player.dash.speed * 1.8:
+			extreme_dash = true
+		if not player.animation.sprite.scale.is_equal_approx(base_scale):
+			glitched = true
+	var base := player.movement.max_speed
+	_check("Ayarsız: speed drifts %.0f..%.0f (base %.0f)" % [min_speed, max_speed, base],
+		min_speed < base * 0.7 and max_speed > base * 1.3)
+	_check("Ayarsız: random extreme dash happened", extreme_dash)
+	_check("Ayarsız: sprite size glitched", glitched)
+
+	# Push key throws the player instead of pushing.
+	erratic.set(&"random_dash", false)
+	await get_tree().create_timer(0.6).timeout
+	var start := player.global_position
+	Input.action_press(&"push")
+	await get_tree().physics_frame
+	await get_tree().physics_frame
+	Input.action_release(&"push")
+	var threw := player.state_machine.get_current_name() == &"Dash"
+	await get_tree().create_timer(0.3).timeout
+	_check("Ayarsız: push key throws you (moved %.1f px)" % player.global_position.distance_to(start),
+		threw and player.global_position.distance_to(start) > 20.0)
+
+	d.remove(&"erratic")
+	await get_tree().create_timer(0.3).timeout
+	_check("Ayarsız removed: speed and size back to normal",
+		is_equal_approx(player.movement.get_max_speed(), base) and player.animation.sprite.scale.is_equal_approx(base_scale))
 
 
 func _frames(n: int) -> void:

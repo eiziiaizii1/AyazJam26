@@ -28,7 +28,7 @@ func _process(delta: float) -> void:
 
 
 func _on_dashed(_direction: Vector2) -> void:
-	_time_left = player.dash.duration
+	_time_left = player.dash.current_duration()
 	_spawn_left = 0.0
 
 

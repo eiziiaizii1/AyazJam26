@@ -15,6 +15,10 @@ signal cooldown_finished
 
 var last_direction: Vector2 = Vector2.DOWN
 var _timer: Timer
+# Set by force() for one dash only (e.g. the Erratic debuff); -1 = use normal values.
+var _forced_speed: float = -1.0
+var _forced_duration: float = -1.0
+var _forced: bool = false
 
 
 func _ready() -> void:
@@ -43,7 +47,38 @@ func get_cooldown_progress() -> float:
 func try_start(direction: Vector2) -> bool:
 	if not is_ready() or direction.is_zero_approx():
 		return false
+	clear_forced()
 	last_direction = direction.normalized()
 	_timer.start(cooldown)
 	dashed.emit(last_direction)
 	return true
+
+
+## Prepares a dash that ignores the cooldown, with scaled speed/duration and no
+## invulnerability. The caller then switches the player to the Dash state.
+func force(direction: Vector2, speed_multiplier: float = 1.0, duration_multiplier: float = 1.0) -> void:
+	if direction.is_zero_approx():
+		return
+	last_direction = direction.normalized()
+	_forced = true
+	_forced_speed = speed * speed_multiplier
+	_forced_duration = duration * duration_multiplier
+	dashed.emit(last_direction)
+
+
+func clear_forced() -> void:
+	_forced = false
+	_forced_speed = -1.0
+	_forced_duration = -1.0
+
+
+func current_speed() -> float:
+	return _forced_speed if _forced else speed
+
+
+func current_duration() -> float:
+	return _forced_duration if _forced else duration
+
+
+func current_invulnerable() -> bool:
+	return invulnerable and not _forced

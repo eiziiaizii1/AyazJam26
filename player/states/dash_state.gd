@@ -7,16 +7,20 @@ var _time_left: float = 0.0
 
 func enter(_previous: StringName) -> void:
 	var dash := player.dash
-	_time_left = dash.duration
+	_time_left = dash.current_duration()
 	player.movement.face(dash.last_direction)
-	if dash.invulnerable:
-		player.capture.set_invulnerable(dash.duration + 0.05)
+	if dash.current_invulnerable():
+		player.capture.set_invulnerable(_time_left + 0.05)
 	player.animation.play(&"dash", player.movement.facing)
+
+
+func exit() -> void:
+	player.dash.clear_forced()
 
 
 func physics_update(delta: float) -> void:
 	_time_left -= delta
-	player.velocity = player.dash.last_direction * player.dash.speed
+	player.velocity = player.dash.last_direction * player.dash.current_speed()
 	player.move_and_slide()
 	if _time_left > 0.0:
 		return

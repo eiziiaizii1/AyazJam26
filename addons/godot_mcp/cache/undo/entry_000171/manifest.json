@@ -1,0 +1,12 @@
+{
+  "args_summary": "create_script(path=res://debuffs/erratic_debuff.gd)",
+  "files": [
+    {
+      "kind": "created",
+      "path": "res://debuffs/erratic_debuff.gd"
+    }
+  ],
+  "id": "000171",
+  "timestamp": 1796417481.0,
+  "tool": "create_script"
+}
