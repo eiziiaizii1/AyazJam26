@@ -1,7 +1,7 @@
-[gd_resource type="SpriteFrames" format=3]
+[gd_resource type="SpriteFrames" format=3 uid="uid://cu7bnb053r6vf"]
 
 [sub_resource type="Gradient" id="g0"]
-colors = PackedColorArray(0.0, 0.25, 0.3, 1, 0.2, 0.7, 0.8, 1)
+colors = PackedColorArray(0, 0.25, 0.3, 1, 0.2, 0.7, 0.8, 1)
 
 [sub_resource type="GradientTexture2D" id="t0"]
 gradient = SubResource("g0")
@@ -11,7 +11,7 @@ fill_from = Vector2(0, 0.5)
 fill_to = Vector2(1, 0.5)
 
 [sub_resource type="Gradient" id="g1"]
-colors = PackedColorArray(0.0, 0.5, 0.6, 1, 0.6, 1.0, 1.0, 1)
+colors = PackedColorArray(0, 0.5, 0.6, 1, 0.6, 1, 1, 1)
 
 [sub_resource type="GradientTexture2D" id="t1"]
 gradient = SubResource("g1")
@@ -26,7 +26,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("t0")
 }],
-"loop": true,
+"loop": 1,
 "name": &"charge",
 "speed": 8.0
 }, {
@@ -34,7 +34,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("t1")
 }],
-"loop": true,
+"loop": 1,
 "name": &"dash",
 "speed": 8.0
 }]
