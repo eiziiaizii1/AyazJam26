@@ -1,0 +1,42 @@
+[gd_scene format=3 uid="uid://dsy0mnsoi238i"]
+
+[ext_resource type="Script" uid="uid://cwcks8uwmgahy" path="res://test/dummy_chaser.gd" id="1_sebb8"]
+[ext_resource type="Texture2D" uid="uid://bkdsjkift1xkr" path="res://icon.svg" id="1_xqpd7"]
+[ext_resource type="PackedScene" uid="uid://d2l1xj275md61" path="res://addons/godot_mcp/cache/undo/entry_000011/files/player/player.tscn" id="2_62bl4"]
+[ext_resource type="Texture2D" uid="uid://b4apfrv88yhkq" path="res://test/chaser_texture.tres" id="3_tex"]
+[ext_resource type="Shape2D" path="res://test/chaser_shape.tres" id="4_shape"]
+[ext_resource type="Script" uid="uid://cgmjkhpy2cy3f" path="res://test/debug_hud.gd" id="5_xb3ku"]
+
+[node name="TestArena" type="Node2D" unique_id=140000615]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=7381047]
+modulate = Color(0.31764707, 0, 0, 0.26666668)
+position = Vector2(3.5000038, -5.999997)
+scale = Vector2(2.2734377, 1.34375)
+texture = ExtResource("1_xqpd7")
+
+[node name="DummyChaser" type="CharacterBody2D" parent="." unique_id=581721178]
+position = Vector2(60, -30)
+collision_layer = 4
+motion_mode = 1
+script = ExtResource("1_sebb8")
+
+[node name="Sprite2D" type="Sprite2D" parent="DummyChaser" unique_id=2036233827]
+texture = ExtResource("3_tex")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DummyChaser" unique_id=1884653735]
+shape = ExtResource("4_shape")
+
+[node name="Player" parent="." unique_id=1686079670 instance=ExtResource("2_62bl4")]
+
+[node name="Camera2D" type="Camera2D" parent="Player" unique_id=1292817336]
+zoom = Vector2(4, 4)
+
+[node name="DebugHUD" type="CanvasLayer" parent="." unique_id=2084903466]
+script = ExtResource("5_xb3ku")
+
+[node name="Label" type="Label" parent="DebugHUD" unique_id=1968548030]
+offset_left = 12.0
+offset_top = 10.0
+offset_right = 12.0
+offset_bottom = 10.0

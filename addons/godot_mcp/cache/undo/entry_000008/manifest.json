@@ -1,0 +1,13 @@
+{
+  "args_summary": "edit_script",
+  "files": [
+    {
+      "backup": "res://addons/godot_mcp/cache/undo/entry_000008/files/feedback/push_ring.gd",
+      "kind": "snapshot",
+      "path": "res://feedback/push_ring.gd"
+    }
+  ],
+  "id": "000008",
+  "timestamp": 1796394187.0,
+  "tool": "edit_script"
+}

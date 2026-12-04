@@ -1,0 +1,12 @@
+{
+  "args_summary": "create_script(path=res://test/debug_hud.gd)",
+  "files": [
+    {
+      "kind": "created",
+      "path": "res://test/debug_hud.gd"
+    }
+  ],
+  "id": "000006",
+  "timestamp": 1796394175.0,
+  "tool": "create_script"
+}

@@ -1,0 +1,12 @@
+{
+  "args_summary": "create_script(path=res://feedback/caught_marker.gd)",
+  "files": [
+    {
+      "kind": "created",
+      "path": "res://feedback/caught_marker.gd"
+    }
+  ],
+  "id": "000005",
+  "timestamp": 1796394174.0,
+  "tool": "create_script"
+}

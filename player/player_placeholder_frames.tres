@@ -1,0 +1,166 @@
+[gd_resource type="SpriteFrames" format=3 uid="uid://d3l1la6xx5on0"]
+
+[sub_resource type="Gradient" id="g_caught"]
+colors = PackedColorArray(0.4, 0.05, 0.05, 1, 1, 0.25, 0.25, 1)
+
+[sub_resource type="GradientTexture2D" id="t_caught"]
+gradient = SubResource("g_caught")
+width = 16
+height = 16
+fill_from = Vector2(0.5, 0)
+fill_to = Vector2(0.5, 1)
+
+[sub_resource type="Gradient" id="g_idle"]
+colors = PackedColorArray(0.15, 0.3, 0.6, 1, 0.45, 0.7, 1, 1)
+
+[sub_resource type="GradientTexture2D" id="t_idle_down"]
+gradient = SubResource("g_idle")
+width = 16
+height = 16
+fill_from = Vector2(0.5, 0)
+fill_to = Vector2(0.5, 1)
+
+[sub_resource type="GradientTexture2D" id="t_idle_right"]
+gradient = SubResource("g_idle")
+width = 16
+height = 16
+fill_from = Vector2(0, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[sub_resource type="GradientTexture2D" id="t_idle_up"]
+gradient = SubResource("g_idle")
+width = 16
+height = 16
+fill_from = Vector2(0.5, 1)
+fill_to = Vector2(0.5, 0)
+
+[sub_resource type="Gradient" id="g_push"]
+colors = PackedColorArray(0.55, 0.3, 0.05, 1, 1, 0.7, 0.2, 1)
+
+[sub_resource type="GradientTexture2D" id="t_push_down"]
+gradient = SubResource("g_push")
+width = 16
+height = 16
+fill_from = Vector2(0.5, 0)
+fill_to = Vector2(0.5, 1)
+
+[sub_resource type="GradientTexture2D" id="t_push_right"]
+gradient = SubResource("g_push")
+width = 16
+height = 16
+fill_from = Vector2(0, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[sub_resource type="GradientTexture2D" id="t_push_up"]
+gradient = SubResource("g_push")
+width = 16
+height = 16
+fill_from = Vector2(0.5, 1)
+fill_to = Vector2(0.5, 0)
+
+[sub_resource type="Gradient" id="g_run"]
+colors = PackedColorArray(0.1, 0.4, 0.15, 1, 0.4, 0.95, 0.45, 1)
+
+[sub_resource type="GradientTexture2D" id="t_run_down"]
+gradient = SubResource("g_run")
+width = 16
+height = 16
+fill_from = Vector2(0.5, 0)
+fill_to = Vector2(0.5, 1)
+
+[sub_resource type="GradientTexture2D" id="t_run_right"]
+gradient = SubResource("g_run")
+width = 16
+height = 16
+fill_from = Vector2(0, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[sub_resource type="GradientTexture2D" id="t_run_up"]
+gradient = SubResource("g_run")
+width = 16
+height = 16
+fill_from = Vector2(0.5, 1)
+fill_to = Vector2(0.5, 0)
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("t_caught")
+}],
+"loop": 0,
+"name": &"caught",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("t_idle_down")
+}],
+"loop": 1,
+"name": &"idle_down",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("t_idle_right")
+}],
+"loop": 1,
+"name": &"idle_right",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("t_idle_up")
+}],
+"loop": 1,
+"name": &"idle_up",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("t_push_down")
+}],
+"loop": 0,
+"name": &"push_down",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("t_push_right")
+}],
+"loop": 0,
+"name": &"push_right",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("t_push_up")
+}],
+"loop": 0,
+"name": &"push_up",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("t_run_down")
+}],
+"loop": 1,
+"name": &"run_down",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("t_run_right")
+}],
+"loop": 1,
+"name": &"run_right",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("t_run_up")
+}],
+"loop": 1,
+"name": &"run_up",
+"speed": 8.0
+}]

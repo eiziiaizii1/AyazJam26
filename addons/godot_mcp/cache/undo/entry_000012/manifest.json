@@ -1,0 +1,13 @@
+{
+  "args_summary": "add_node(scene_path=res://test/test_arena.tscn, node_name=DebugHUD, node_type=CanvasLayer)",
+  "files": [
+    {
+      "backup": "res://addons/godot_mcp/cache/undo/entry_000012/files/test/test_arena.tscn",
+      "kind": "snapshot",
+      "path": "res://test/test_arena.tscn"
+    }
+  ],
+  "id": "000012",
+  "timestamp": 1796394195.0,
+  "tool": "add_node"
+}
