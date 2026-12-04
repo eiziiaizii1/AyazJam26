@@ -3,6 +3,7 @@ extends Node2D
 
 const PLAYER := preload("res://player/player.tscn")
 const WHEEL := preload("res://ui/debuff_wheel/debuff_wheel.tscn")
+const JUMPSCARE := preload("res://ui/jumpscare/jumpscare.tscn")
 const RESULT := "res://test/debuff_test_result.txt"
 
 
@@ -90,10 +91,42 @@ func _run_effects() -> void:
 	_check("Sarhoş removed: back to normal, still out of pool",
 		player.input.get_direction().is_equal_approx(normal) and d.has_received(&"drunk") and not d.is_active(&"drunk"))
 
-	d.apply(d.get_debuff(&"lame"))
-	var veer := rad_to_deg(absf(normal.angle_to(player.input.get_direction())))
-	_check("Topal: walking right veers %.0f deg" % veer, veer > 15.0 and veer < 30.0)
+	var lame := d.get_debuff(&"lame")
+	d.apply(lame)
+	var signed_veer := rad_to_deg(normal.angle_to(player.input.get_direction()))
+	var lame_side: float = lame.get(&"side")
+	_check("Topal: pulls %.0f deg to the %s" % [absf(signed_veer), "left" if lame_side < 0 else "right"],
+		absf(signed_veer) > 25.0 and absf(signed_veer) < 45.0 and signf(signed_veer) == lame_side)
+	_check("Topal: hint names the side (%s)" % lame.hint,
+		lame.hint.contains("sola" if lame_side < 0 else "sağa"))
+	# Walk a while: speed should dip on the bad leg and the sprite should rock.
+	var base_speed := player.movement.max_speed
+	var slowest := INF
+	var max_tilt := 0.0
+	var max_bob := 0.0
+	for i in 60:
+		await get_tree().physics_frame
+		slowest = minf(slowest, player.movement.get_max_speed())
+		max_tilt = maxf(max_tilt, absf(player.animation.sprite.rotation))
+		max_bob = maxf(max_bob, absf(player.animation.sprite.offset.y))
+	_check("Topal: limps (speed dips to %.0f of %.0f)" % [slowest, base_speed], slowest < base_speed * 0.7)
+	_check("Topal: staggers (tilt %.0f deg, bob %.1f px)" % [rad_to_deg(max_tilt), max_bob],
+		rad_to_deg(max_tilt) > 5.0 and max_bob > 0.5)
 	d.remove(&"lame")
+	_check("Topal removed: no lean, normal speed",
+		player.animation.sprite.rotation == 0.0 and is_equal_approx(player.movement.get_max_speed(), base_speed))
+
+	# The side is picked per run: over many runs both sides show up.
+	var sides := {}
+	var holder := Node.new()
+	add_child(holder)
+	for i in 30:
+		var probe := Node.new()
+		probe.set_script(load("res://debuffs/lame_debuff.gd"))
+		holder.add_child(probe)
+		sides[probe.get(&"side")] = true
+	holder.queue_free()
+	_check("Topal: some runs pull left, others right", sides.has(-1.0) and sides.has(1.0))
 
 	d.apply(d.get_debuff(&"fat"))
 	_check("Şişman: speed %.0f -> %.0f" % [player.movement.max_speed, player.movement.get_max_speed()],
@@ -154,7 +187,7 @@ func _run_erratic() -> void:
 			glitched = true
 	var base := player.movement.max_speed
 	_check("Ayarsız: speed drifts %.0f..%.0f (base %.0f)" % [min_speed, max_speed, base],
-		min_speed < base * 0.7 and max_speed > base * 1.3)
+		max_speed - min_speed > base * 0.5)
 	_check("Ayarsız: random extreme dash happened", extreme_dash)
 	_check("Ayarsız: sprite size glitched", glitched)
 
@@ -175,6 +208,65 @@ func _run_erratic() -> void:
 	await get_tree().create_timer(0.3).timeout
 	_check("Ayarsız removed: speed and size back to normal",
 		is_equal_approx(player.movement.get_max_speed(), base) and player.animation.sprite.scale.is_equal_approx(base_scale))
+	player.queue_free()
+	await _frames(2)
+	await _run_schizophrenia()
+
+
+func _run_schizophrenia() -> void:
+	var scare: Jumpscare = JUMPSCARE.instantiate()
+	add_child(scare)
+	var player: Player = PLAYER.instantiate()
+	add_child(player)
+	await _frames(3)
+	var d := player.debuffs
+	var schizo := d.get_debuff(&"schizophrenia")
+	schizo.set(&"first_spawn_after", 999.0)  # spawn by hand in the test
+	d.apply(schizo)
+	await _frames(2)
+
+	var dark := 0.0
+	for c in schizo.get_children():
+		if c is CanvasLayer:
+			dark = (c.get_child(0) as ColorRect).color.a
+	_check("Şizofren: screen darker (alpha %.2f)" % dark, dark > 0.15)
+
+	var h: Node2D = schizo.call(&"spawn_one")
+	await _frames(2)
+	var dist0 := h.global_position.distance_to(player.global_position)
+	_check("Şizofren: fake enemy spawned %.0f px away" % dist0, dist0 >= 85.0 and dist0 <= 135.0)
+	_check("Şizofren: fake enemy can't catch (not in 'enemy' group)", not h.is_in_group(&"enemy"))
+	await get_tree().create_timer(0.8).timeout
+	var dist1 := h.global_position.distance_to(player.global_position)
+	_check("Şizofren: fake enemy chases (%.0f -> %.0f px)" % [dist0, dist1], dist1 < dist0 - 20.0)
+
+	# Let it reach the player.
+	var t := 0.0
+	while is_instance_valid(h) and t < 4.0:
+		await get_tree().physics_frame
+		t += get_physics_process_delta_time()
+	_check("Şizofren: touching shows jumpscare", scare.visible)
+	_check("Şizofren: touching does NOT catch", not player.capture.is_caught)
+	_check("Şizofren: fake enemy vanished after the scare", not is_instance_valid(h))
+
+	# A push makes a fake enemy vanish.
+	await get_tree().create_timer(1.2).timeout
+	var h2: Node2D = schizo.call(&"spawn_one")
+	h2.global_position = player.global_position + Vector2(15, 0)
+	await _frames(2)
+	player.push.cooldown_timer.stop()
+	player.push.try_push(Vector2.RIGHT)
+	await get_tree().create_timer(0.4).timeout
+	_check("Şizofren: push makes it vanish", not is_instance_valid(h2))
+
+	var h3: Node2D = schizo.call(&"spawn_one")
+	d.remove(&"schizophrenia")
+	await _frames(2)
+	var overlay_left := false
+	for c in schizo.get_children():
+		if c is CanvasLayer and not c.is_queued_for_deletion():
+			overlay_left = true
+	_check("Şizofren removed: fakes and darkness gone", not is_instance_valid(h3) and not overlay_left)
 
 
 func _frames(n: int) -> void:

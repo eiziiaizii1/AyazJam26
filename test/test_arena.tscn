@@ -11,6 +11,7 @@
 [ext_resource type="Script" uid="uid://d0j18ghnuqjc1" path="res://enemies/enemy_spawner.gd" id="9_spawner"]
 [ext_resource type="PackedScene" path="res://world/collectible.tscn" id="10_coll"]
 [ext_resource type="PackedScene" path="res://ui/debuff_wheel/debuff_wheel.tscn" id="11_wheel"]
+[ext_resource type="PackedScene" path="res://ui/jumpscare/jumpscare.tscn" id="12_mikeq"]
 
 [node name="TestArena" type="Node2D" unique_id=140000615]
 
@@ -99,3 +100,5 @@ offset_right = 12.0
 offset_bottom = 10.0
 
 [node name="DebuffWheel" parent="." unique_id=2141819773 instance=ExtResource("11_wheel")]
+
+[node name="Jumpscare" parent="." unique_id=391233616 instance=ExtResource("12_mikeq")]

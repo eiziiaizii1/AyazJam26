@@ -1,0 +1,12 @@
+{
+  "args_summary": "create_script(path=res://ui/jumpscare/jumpscare.gd)",
+  "files": [
+    {
+      "kind": "created",
+      "path": "res://ui/jumpscare/jumpscare.gd"
+    }
+  ],
+  "id": "000179",
+  "timestamp": 1796420494.0,
+  "tool": "create_script"
+}
