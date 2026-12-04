@@ -17,10 +17,18 @@ func _physics_process(_delta: float) -> void:
 	if is_caught or is_invulnerable():
 		return
 	for body in hurtbox.get_overlapping_bodies():
-		if body.is_in_group(enemy_group):
-			is_caught = true
-			caught.emit(body)
+		if body.is_in_group(enemy_group) and catch(body):
 			return
+
+
+## Catch right now. Used by contact above and by enemies that catch in a
+## special way (e.g. Leaper on landing). Returns false if already caught or invulnerable.
+func catch(by: Node2D) -> bool:
+	if is_caught or is_invulnerable():
+		return false
+	is_caught = true
+	caught.emit(by)
+	return true
 
 
 func set_invulnerable(seconds: float) -> void:

@@ -1,0 +1,13 @@
+{
+  "args_summary": "write_file(path=res://enemies/feedback/telegraph.gd)",
+  "files": [
+    {
+      "backup": "res://addons/godot_mcp/cache/undo/entry_000020/files/enemies/feedback/telegraph.gd",
+      "kind": "snapshot",
+      "path": "res://enemies/feedback/telegraph.gd"
+    }
+  ],
+  "id": "000020",
+  "timestamp": 1796395593.0,
+  "tool": "write_file"
+}

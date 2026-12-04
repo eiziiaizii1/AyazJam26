@@ -1,0 +1,40 @@
+[gd_resource type="SpriteFrames" format=3]
+
+[sub_resource type="Gradient" id="g0"]
+colors = PackedColorArray(0.35, 0.08, 0.45, 1, 0.8, 0.35, 0.95, 1)
+
+[sub_resource type="GradientTexture2D" id="t0"]
+gradient = SubResource("g0")
+width = 14
+height = 14
+fill_from = Vector2(0.5, 0)
+fill_to = Vector2(0.5, 1)
+
+[sub_resource type="Gradient" id="g1"]
+colors = PackedColorArray(0.35, 0.35, 0.4, 1, 0.85, 0.85, 0.9, 1)
+
+[sub_resource type="GradientTexture2D" id="t1"]
+gradient = SubResource("g1")
+width = 14
+height = 14
+fill_from = Vector2(0.5, 0)
+fill_to = Vector2(0.5, 1)
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("t0")
+}],
+"loop": true,
+"name": &"walk",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("t1")
+}],
+"loop": true,
+"name": &"stun",
+"speed": 8.0
+}]

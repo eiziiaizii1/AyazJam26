@@ -1,0 +1,22 @@
+start
+loading res://test/bisect/v1.gd
+  -> ok, can_instantiate=true
+loading res://test/bisect/v2.gd
+  -> ok, can_instantiate=true
+loading res://test/bisect/v3.gd
+  -> ok, can_instantiate=true
+loading res://test/bisect/v4.gd
+  -> ok, can_instantiate=true
+loading res://state_machine/state.gd
+  -> ok, can_instantiate=true
+loading res://state_machine/state_machine.gd
+  -> ok, can_instantiate=true
+loading res://components/movement_component.gd
+  -> ok, can_instantiate=true
+loading res://components/animation_component.gd
+  -> ok, can_instantiate=true
+loading res://enemies/components/target_component.gd
+  -> ok, can_instantiate=true
+loading res://enemies/feedback/telegraph.gd
+  -> ok, can_instantiate=true
+loading res://enemies/enemy.gd

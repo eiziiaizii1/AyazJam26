@@ -1,0 +1,14 @@
+started
+PASS: push ignores leaper
+PASS: push works on chaser
+PASS: contact does not catch
+PASS: landing on player catches
+PASS: landing away does not catch
+PASS: leaper blocks player (x=14.3)
+PASS: drone catches player
+PASS: drone stops
+PASS: chaser stops
+PASS: leaper stops
+PASS: drone stays on player (d=3.7)
+FAIL: chaser resumes
+FAIL: drone restarts charge

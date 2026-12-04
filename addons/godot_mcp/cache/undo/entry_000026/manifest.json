@@ -1,0 +1,12 @@
+{
+  "args_summary": "create_script(path=res://test/leaper_rules_test.gd)",
+  "files": [
+    {
+      "kind": "created",
+      "path": "res://test/leaper_rules_test.gd"
+    }
+  ],
+  "id": "000026",
+  "timestamp": 1796395690.0,
+  "tool": "create_script"
+}

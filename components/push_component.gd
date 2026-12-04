@@ -12,7 +12,8 @@ signal cooldown_finished
 @export var cooldown: float = 3.0
 @export var push_force: float = 260.0
 @export var require_danger: bool = false
-@export var enemy_group: StringName = &"enemy"
+## Only nodes in this group can be pushed (enemies opt in with `pushable`).
+@export var enemy_group: StringName = &"pushable"
 
 var _threats: Array[Node2D] = []
 

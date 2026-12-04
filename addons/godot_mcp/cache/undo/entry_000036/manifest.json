@@ -1,0 +1,12 @@
+{
+  "args_summary": "write_file(path=res://test/bisect/v3.gd)",
+  "files": [
+    {
+      "kind": "created",
+      "path": "res://test/bisect/v3.gd"
+    }
+  ],
+  "id": "000036",
+  "timestamp": 1796395950.0,
+  "tool": "write_file"
+}

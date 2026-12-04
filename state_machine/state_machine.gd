@@ -44,5 +44,9 @@ func change_to(state_name: StringName) -> void:
 	state_changed.emit(previous, state_name)
 
 
+func has_state(state_name: StringName) -> bool:
+	return _states.has(state_name)
+
+
 func get_current_name() -> StringName:
 	return current.name if current else &""

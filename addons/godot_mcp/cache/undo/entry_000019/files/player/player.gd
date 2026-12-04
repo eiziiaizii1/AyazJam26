@@ -1,0 +1,27 @@
+class_name Player
+extends CharacterBody2D
+## Thin coordinator: holds references to components and wires them together.
+## Gameplay logic lives in components (Components/) and states (StateMachine/).
+
+signal caught(by: Node2D)
+
+@onready var input: InputComponent = $Components/InputComponent
+@onready var movement: MovementComponent = $Components/MovementComponent
+@onready var animation: AnimationComponent = $Components/AnimationComponent
+@onready var push: PushComponent = $Components/PushComponent
+@onready var capture: CaptureComponent = $Components/CaptureComponent
+@onready var state_machine: StateMachine = $StateMachine
+
+
+func _ready() -> void:
+	capture.caught.connect(_on_caught)
+
+
+func revive() -> void:
+	capture.reset()
+	state_machine.change_to(&"Idle")
+
+
+func _on_caught(by: Node2D) -> void:
+	state_machine.change_to(&"Caught")
+	caught.emit(by)

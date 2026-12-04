@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://cyti5hww8gwjy"]
+
+[ext_resource type="Script" uid="uid://d057kwbunm0x7" path="res://test/leaper_rules_test.gd" id="1_cctsj"]
+
+[node name="LeaperRulesTest" type="Node2D" unique_id=1406736211]
+script = ExtResource("1_cctsj")

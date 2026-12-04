@@ -1,0 +1,48 @@
+{
+  "args_summary": "delete_folder(path=res://test/bisect)",
+  "files": [
+    {
+      "backup": "res://addons/godot_mcp/cache/undo/entry_000047/files/test/bisect/v1.gd",
+      "kind": "deleted",
+      "path": "res://test/bisect/v1.gd"
+    },
+    {
+      "backup": "res://addons/godot_mcp/cache/undo/entry_000047/files/test/bisect/v1.gd.uid",
+      "kind": "deleted",
+      "path": "res://test/bisect/v1.gd.uid"
+    },
+    {
+      "backup": "res://addons/godot_mcp/cache/undo/entry_000047/files/test/bisect/v2.gd",
+      "kind": "deleted",
+      "path": "res://test/bisect/v2.gd"
+    },
+    {
+      "backup": "res://addons/godot_mcp/cache/undo/entry_000047/files/test/bisect/v2.gd.uid",
+      "kind": "deleted",
+      "path": "res://test/bisect/v2.gd.uid"
+    },
+    {
+      "backup": "res://addons/godot_mcp/cache/undo/entry_000047/files/test/bisect/v3.gd",
+      "kind": "deleted",
+      "path": "res://test/bisect/v3.gd"
+    },
+    {
+      "backup": "res://addons/godot_mcp/cache/undo/entry_000047/files/test/bisect/v3.gd.uid",
+      "kind": "deleted",
+      "path": "res://test/bisect/v3.gd.uid"
+    },
+    {
+      "backup": "res://addons/godot_mcp/cache/undo/entry_000047/files/test/bisect/v4.gd",
+      "kind": "deleted",
+      "path": "res://test/bisect/v4.gd"
+    },
+    {
+      "backup": "res://addons/godot_mcp/cache/undo/entry_000047/files/test/bisect/v4.gd.uid",
+      "kind": "deleted",
+      "path": "res://test/bisect/v4.gd.uid"
+    }
+  ],
+  "id": "000047",
+  "timestamp": 1796396044.0,
+  "tool": "delete_folder"
+}

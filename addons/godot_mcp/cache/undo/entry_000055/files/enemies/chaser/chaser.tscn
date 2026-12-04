@@ -1,0 +1,46 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://enemies/enemy.gd" id="1_r"]
+[ext_resource type="Script" path="res://enemies/components/target_component.gd" id="2_r"]
+[ext_resource type="Script" path="res://components/movement_component.gd" id="3_r"]
+[ext_resource type="Script" path="res://components/animation_component.gd" id="4_r"]
+[ext_resource type="Script" path="res://state_machine/state_machine.gd" id="5_r"]
+[ext_resource type="SpriteFrames" path="res://enemies/chaser/chaser_placeholder_frames.tres" id="6_r"]
+[ext_resource type="Shape2D" path="res://enemies/chaser/chaser_shape.tres" id="7_r"]
+[ext_resource type="Script" path="res://enemies/states/chase_state.gd" id="8_r"]
+[ext_resource type="Script" path="res://enemies/states/knockback_state.gd" id="9_r"]
+
+[node name="Chaser" type="CharacterBody2D" groups=["enemy"]]
+collision_layer = 4
+motion_mode = 1
+script = ExtResource("1_r")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = ExtResource("6_r")
+animation = &"walk"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = ExtResource("7_r")
+
+[node name="Components" type="Node2D" parent="."]
+
+[node name="TargetComponent" type="Node" parent="Components"]
+script = ExtResource("2_r")
+
+[node name="MovementComponent" type="Node" parent="Components"]
+script = ExtResource("3_r")
+max_speed = 50.0
+
+[node name="AnimationComponent" type="Node" parent="Components"]
+script = ExtResource("4_r")
+
+[node name="StateMachine" type="Node" parent="."]
+script = ExtResource("5_r")
+initial_state = &"Chase"
+
+[node name="Chase" type="Node" parent="StateMachine"]
+script = ExtResource("8_r")
+
+[node name="Knockback" type="Node" parent="StateMachine"]
+script = ExtResource("9_r")
+return_state = &"Chase"

@@ -1,0 +1,13 @@
+{
+  "args_summary": "add_node(scene_path=res://enemies/drone/drone.tscn, node_name=Stop, node_type=Node)",
+  "files": [
+    {
+      "backup": "res://addons/godot_mcp/cache/undo/entry_000057/files/enemies/drone/drone.tscn",
+      "kind": "snapshot",
+      "path": "res://enemies/drone/drone.tscn"
+    }
+  ],
+  "id": "000057",
+  "timestamp": 1796396672.0,
+  "tool": "add_node"
+}

@@ -1,0 +1,12 @@
+{
+  "args_summary": "create_scene(scene_path=res://test/diag.tscn)",
+  "files": [
+    {
+      "kind": "created",
+      "path": "res://test/diag.tscn"
+    }
+  ],
+  "id": "000033",
+  "timestamp": 1796395886.0,
+  "tool": "create_scene"
+}

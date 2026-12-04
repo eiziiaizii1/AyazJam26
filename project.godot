@@ -17,7 +17,7 @@ config/icon="res://icon.svg"
 
 [autoload]
 
-MCPRuntime="*uid://dcfg2eif4h4ke"
+MCPRuntime="*res://addons/godot_mcp/runtime/mcp_runtime.gd"
 
 [display]
 
@@ -66,6 +66,7 @@ push={
 2d_physics/layer_1="world"
 2d_physics/layer_2="player"
 2d_physics/layer_3="enemy"
+2d_physics/layer_4="heavy_enemy"
 
 [physics]
 

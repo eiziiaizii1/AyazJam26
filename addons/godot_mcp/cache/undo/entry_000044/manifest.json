@@ -1,0 +1,13 @@
+{
+  "args_summary": "delete_file(path=res://test/diag.gd)",
+  "files": [
+    {
+      "backup": "res://addons/godot_mcp/cache/undo/entry_000044/files/test/diag.gd",
+      "kind": "deleted",
+      "path": "res://test/diag.gd"
+    }
+  ],
+  "id": "000044",
+  "timestamp": 1796396042.0,
+  "tool": "delete_file"
+}

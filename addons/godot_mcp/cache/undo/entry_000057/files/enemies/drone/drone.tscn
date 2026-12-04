@@ -1,0 +1,60 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://enemies/enemy.gd" id="1_r"]
+[ext_resource type="Script" path="res://enemies/components/target_component.gd" id="2_r"]
+[ext_resource type="Script" path="res://components/movement_component.gd" id="3_r"]
+[ext_resource type="Script" path="res://components/animation_component.gd" id="4_r"]
+[ext_resource type="Script" path="res://state_machine/state_machine.gd" id="5_r"]
+[ext_resource type="SpriteFrames" path="res://enemies/drone/drone_placeholder_frames.tres" id="6_r"]
+[ext_resource type="Shape2D" path="res://enemies/drone/drone_shape.tres" id="7_r"]
+[ext_resource type="Script" path="res://enemies/feedback/telegraph.gd" id="8_r"]
+[ext_resource type="Script" path="res://enemies/states/windup_state.gd" id="9_r"]
+[ext_resource type="Script" path="res://enemies/states/dash_state.gd" id="10_r"]
+
+[node name="Drone" type="CharacterBody2D" groups=["enemy"]]
+collision_layer = 4
+motion_mode = 1
+script = ExtResource("1_r")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = ExtResource("6_r")
+animation = &"charge"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = ExtResource("7_r")
+
+[node name="Components" type="Node2D" parent="."]
+
+[node name="TargetComponent" type="Node" parent="Components"]
+script = ExtResource("2_r")
+
+[node name="MovementComponent" type="Node" parent="Components"]
+script = ExtResource("3_r")
+max_speed = 0.0
+
+[node name="AnimationComponent" type="Node" parent="Components"]
+script = ExtResource("4_r")
+
+[node name="Feedback" type="Node2D" parent="."]
+
+[node name="Telegraph" type="Node2D" parent="Feedback"]
+script = ExtResource("8_r")
+
+[node name="StateMachine" type="Node" parent="."]
+script = ExtResource("5_r")
+initial_state = &"Charge"
+
+[node name="Charge" type="Node" parent="StateMachine"]
+script = ExtResource("9_r")
+duration = 2.0
+lock_time = 0.35
+animation_name = &"charge"
+next_state = &"Dash"
+line_length = 220.0
+blink = true
+telegraph_color = Color(0.3, 1, 1, 0.7)
+
+[node name="Dash" type="Node" parent="StateMachine"]
+script = ExtResource("10_r")
+speed = 220.0
+lifetime = 4.0
