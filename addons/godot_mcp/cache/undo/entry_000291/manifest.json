@@ -1,0 +1,12 @@
+{
+  "args_summary": "write_file(path=res://animals/koyun_frames.tres)",
+  "files": [
+    {
+      "kind": "created",
+      "path": "res://animals/koyun_frames.tres"
+    }
+  ],
+  "id": "000291",
+  "timestamp": 1796475004.0,
+  "tool": "write_file"
+}

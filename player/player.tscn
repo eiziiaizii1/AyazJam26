@@ -32,6 +32,7 @@
 [ext_resource type="Script" uid="uid://bch2dogcjxvyx" path="res://debuffs/parkinson_debuff.gd" id="28_parkinson"]
 [ext_resource type="Script" uid="uid://c8rbo0tkgusr1" path="res://debuffs/inheritance_roulette.gd" id="29_roulette"]
 [ext_resource type="Script" uid="uid://b0ubt45ryfise" path="res://feedback/dash_flash.gd" id="30_flash"]
+[ext_resource type="Script" uid="uid://804e5817gu3k" path="res://player/states/dance_state.gd" id="31_dance"]
 
 [node name="Player" type="CharacterBody2D" unique_id=1686079670 groups=["player"]]
 collision_layer = 2
@@ -164,6 +165,10 @@ script = ExtResource("10_65viv")
 
 [node name="Dash" type="Node" parent="StateMachine" unique_id=1062041040]
 script = ExtResource("21_dashstate")
+
+[node name="Dance" type="Node" parent="StateMachine" unique_id=1940497648]
+script = ExtResource("31_dance")
+volume_db = 15.0
 
 [node name="Caught" type="Node" parent="StateMachine" unique_id=2011163568]
 script = ExtResource("11_x7c3f")

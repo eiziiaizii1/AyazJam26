@@ -1,0 +1,12 @@
+{
+  "args_summary": "write_file(path=res://world/obstacles/elektronik_kapi.tscn)",
+  "files": [
+    {
+      "kind": "created",
+      "path": "res://world/obstacles/elektronik_kapi.tscn"
+    }
+  ],
+  "id": "000320",
+  "timestamp": 1796479519.0,
+  "tool": "write_file"
+}

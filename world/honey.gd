@@ -103,7 +103,7 @@ func _spawn_drop(pos: Vector2) -> void:
 		points.append(Vector2.RIGHT.rotated(TAU * i / 6.0) * r)
 	drop.polygon = points
 	drop.color = drop_color
-	drop.z_index = -1
+	drop.z_index = 0
 	drop.top_level = true
 	add_child(drop)
 	drop.global_position = pos

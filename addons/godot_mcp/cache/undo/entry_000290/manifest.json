@@ -1,0 +1,12 @@
+{
+  "args_summary": "write_file(path=res://animals/fok_frames.tres)",
+  "files": [
+    {
+      "kind": "created",
+      "path": "res://animals/fok_frames.tres"
+    }
+  ],
+  "id": "000290",
+  "timestamp": 1796475003.0,
+  "tool": "write_file"
+}

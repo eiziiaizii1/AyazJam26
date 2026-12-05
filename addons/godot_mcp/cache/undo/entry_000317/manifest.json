@@ -1,0 +1,12 @@
+{
+  "args_summary": "write_file(path=res://world/obstacles/sandalye.tscn)",
+  "files": [
+    {
+      "kind": "created",
+      "path": "res://world/obstacles/sandalye.tscn"
+    }
+  ],
+  "id": "000317",
+  "timestamp": 1796478757.0,
+  "tool": "write_file"
+}

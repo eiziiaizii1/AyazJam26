@@ -39,6 +39,10 @@ func is_dash_just_pressed() -> bool:
 	return enabled and Input.is_action_just_pressed(&"dash")
 
 
+func is_dance_just_pressed() -> bool:
+	return enabled and Input.is_action_just_pressed(&"dance")
+
+
 ## Snaps any input to one of 4 directions (no diagonals). Ties go horizontal.
 static func to_four_way(v: Vector2) -> Vector2:
 	if v.is_zero_approx():

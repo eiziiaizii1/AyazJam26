@@ -1,9 +1,21 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://7g4vglqneivn"]
 
-[ext_resource type="PackedScene" path="res://world/obstacle.tscn" id="1_base"]
-[ext_resource type="Texture2D" path="res://sprites/sliced/A06_agac_buyuk.png" id="2_tex"]
+[ext_resource type="PackedScene" uid="uid://nb3c62y8vn8i" path="res://world/obstacle.tscn" id="1_base"]
+[ext_resource type="Texture2D" uid="uid://woi5yeleobqc" path="res://sprites/sliced/A06_agac_buyuk.png" id="2_tex"]
 
-[node name="AgacBuyuk" instance=ExtResource("1_base")]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_x42cy"]
+size = Vector2(8, 6)
+
+[node name="AgacBuyuk" unique_id=883883478 instance=ExtResource("1_base")]
+collision_layer = 16
+collision_mask = 0
 size = Vector2(8, 6)
 texture = ExtResource("2_tex")
 texture_offset = Vector2(0, -10.5)
+
+[node name="CollisionShape2D" parent="." index="0" unique_id=1703264331]
+shape = SubResource("RectangleShape2D_x42cy")
+disabled = true
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="." index="1"]
+polygon = PackedVector2Array(-4.5, -25, -4.625, -24, -8, -23.5, -8, -22.625, -9, -22.5, -9, -14.125, -8, -14, -7.5, -10.125, -6.625, -10.125, -6.5, -9.125, -2.5, -8.5, -3, 2.875, 3.375, 2.875, 3.375, 1, 2.375, 0.875, 2.375, -7.5, 5.375, -7.625, 5.875, -10, 7.375, -10.125, 7.375, -11, 8.375, -11.125, 8.875, -22, 8.375, -23.5, 7.5, -23.5, 5.875, -25.5)

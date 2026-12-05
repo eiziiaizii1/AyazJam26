@@ -1,6 +1,0 @@
-PASS: player blocked by obstacle (x=29.0)
-PASS: chaser catches player around wall (2.9s)
-PASS: chaser went around (max |y|=51.8)
-PASS: chaser never inside wall
-PASS: drone passes through wall and catches
-PASS: leap landing snapped out of wall ((58.0, 0.0))

@@ -6,6 +6,55 @@
 [ext_resource type="Texture2D" uid="uid://dlhl23eoof3sx" path="res://sprites/sliced/A11_sisman_adam_3.png" id="4_t"]
 [ext_resource type="Texture2D" uid="uid://b3dc23iqdbg08" path="res://sprites/sliced/A13_sisman_adam_5.png" id="5_t"]
 [ext_resource type="Texture2D" uid="uid://cnaof40cjqbxj" path="res://sprites/sliced/A14_sisman_adam_6.png" id="6_t"]
+[ext_resource type="Texture2D" uid="uid://cdsmcjqv2ac42" path="res://sprites/dans.png" id="7_dans"]
+
+[sub_resource type="AtlasTexture" id="dance_0"]
+atlas = ExtResource("7_dans")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="dance_1"]
+atlas = ExtResource("7_dans")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="dance_2"]
+atlas = ExtResource("7_dans")
+region = Rect2(128, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="dance_3"]
+atlas = ExtResource("7_dans")
+region = Rect2(192, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="dance_4"]
+atlas = ExtResource("7_dans")
+region = Rect2(256, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="dance_5"]
+atlas = ExtResource("7_dans")
+region = Rect2(320, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="dance_6"]
+atlas = ExtResource("7_dans")
+region = Rect2(384, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="dance_7"]
+atlas = ExtResource("7_dans")
+region = Rect2(448, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="dance_8"]
+atlas = ExtResource("7_dans")
+region = Rect2(512, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="dance_9"]
+atlas = ExtResource("7_dans")
+region = Rect2(576, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="dance_10"]
+atlas = ExtResource("7_dans")
+region = Rect2(640, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="dance_11"]
+atlas = ExtResource("7_dans")
+region = Rect2(704, 0, 64, 64)
 
 [resource]
 animations = [{
@@ -16,6 +65,47 @@ animations = [{
 "loop": 0,
 "name": &"caught",
 "speed": 1.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("dance_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("dance_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("dance_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("dance_3")
+}, {
+"duration": 1.0,
+"texture": SubResource("dance_4")
+}, {
+"duration": 1.0,
+"texture": SubResource("dance_5")
+}, {
+"duration": 1.0,
+"texture": SubResource("dance_6")
+}, {
+"duration": 1.0,
+"texture": SubResource("dance_7")
+}, {
+"duration": 1.0,
+"texture": SubResource("dance_8")
+}, {
+"duration": 1.0,
+"texture": SubResource("dance_9")
+}, {
+"duration": 1.0,
+"texture": SubResource("dance_10")
+}, {
+"duration": 1.0,
+"texture": SubResource("dance_11")
+}],
+"loop": 1,
+"name": &"dance",
+"speed": 8.0
 }, {
 "frames": [{
 "duration": 1.0,

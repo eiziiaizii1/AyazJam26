@@ -1,0 +1,12 @@
+{
+  "args_summary": "write_file(path=res://animals/domuz_frames.tres)",
+  "files": [
+    {
+      "kind": "created",
+      "path": "res://animals/domuz_frames.tres"
+    }
+  ],
+  "id": "000292",
+  "timestamp": 1796475004.0,
+  "tool": "write_file"
+}

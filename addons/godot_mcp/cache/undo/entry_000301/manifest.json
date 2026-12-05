@@ -1,0 +1,13 @@
+{
+  "args_summary": "write_file(path=res://world/obstacles/agac_kucuk.tscn)",
+  "files": [
+    {
+      "backup": "res://addons/godot_mcp/cache/undo/entry_000301/files/world/obstacles/agac_kucuk.tscn",
+      "kind": "snapshot",
+      "path": "res://world/obstacles/agac_kucuk.tscn"
+    }
+  ],
+  "id": "000301",
+  "timestamp": 1796476908.0,
+  "tool": "write_file"
+}

@@ -1,0 +1,13 @@
+{
+  "args_summary": "edit_script",
+  "files": [
+    {
+      "backup": "res://addons/godot_mcp/cache/undo/entry_000303/files/world/nav_baker.gd",
+      "kind": "snapshot",
+      "path": "res://world/nav_baker.gd"
+    }
+  ],
+  "id": "000303",
+  "timestamp": 1796477181.0,
+  "tool": "edit_script"
+}

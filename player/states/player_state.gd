@@ -17,6 +17,14 @@ func try_push() -> bool:
 	return true
 
 
+## Shared by Idle and Run: start dancing when 0 is pressed.
+func try_dance() -> bool:
+	if not player.input.is_dance_just_pressed():
+		return false
+	machine.change_to(&"Dance")
+	return true
+
+
 ## Shared by Idle and Run: dash toward the held direction (or facing if none).
 func try_dash() -> bool:
 	if not player.input.is_dash_just_pressed():

@@ -1,0 +1,12 @@
+{
+  "args_summary": "write_file(path=res://player/states/dance_state.gd)",
+  "files": [
+    {
+      "kind": "created",
+      "path": "res://player/states/dance_state.gd"
+    }
+  ],
+  "id": "000271",
+  "timestamp": 1796454045.0,
+  "tool": "write_file"
+}

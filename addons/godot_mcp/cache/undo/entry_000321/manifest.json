@@ -1,0 +1,12 @@
+{
+  "args_summary": "write_file(path=res://world/obstacles/cit_kapisi.tscn)",
+  "files": [
+    {
+      "kind": "created",
+      "path": "res://world/obstacles/cit_kapisi.tscn"
+    }
+  ],
+  "id": "000321",
+  "timestamp": 1796479520.0,
+  "tool": "write_file"
+}

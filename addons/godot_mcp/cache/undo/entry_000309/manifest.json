@@ -1,0 +1,13 @@
+{
+  "args_summary": "add_node(scene_path=res://level_1.tscn, node_name=Navigation, node_type=NavigationRegion2D)",
+  "files": [
+    {
+      "backup": "res://addons/godot_mcp/cache/undo/entry_000309/files/level_1.tscn",
+      "kind": "snapshot",
+      "path": "res://level_1.tscn"
+    }
+  ],
+  "id": "000309",
+  "timestamp": 1796477191.0,
+  "tool": "add_node"
+}

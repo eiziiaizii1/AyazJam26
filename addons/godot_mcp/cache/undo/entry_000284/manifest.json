@@ -1,0 +1,13 @@
+{
+  "args_summary": "write_file(path=res://world/collectible.tscn)",
+  "files": [
+    {
+      "backup": "res://addons/godot_mcp/cache/undo/entry_000284/files/world/collectible.tscn",
+      "kind": "snapshot",
+      "path": "res://world/collectible.tscn"
+    }
+  ],
+  "id": "000284",
+  "timestamp": 1796456412.0,
+  "tool": "write_file"
+}

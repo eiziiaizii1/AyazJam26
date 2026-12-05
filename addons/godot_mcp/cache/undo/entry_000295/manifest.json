@@ -1,0 +1,12 @@
+{
+  "args_summary": "write_file(path=res://animals/koyun.tscn)",
+  "files": [
+    {
+      "kind": "created",
+      "path": "res://animals/koyun.tscn"
+    }
+  ],
+  "id": "000295",
+  "timestamp": 1796475012.0,
+  "tool": "write_file"
+}

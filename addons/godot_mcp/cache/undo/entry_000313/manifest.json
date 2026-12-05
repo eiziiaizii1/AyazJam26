@@ -1,0 +1,12 @@
+{
+  "args_summary": "write_file(path=res://test/level_walls_test.gd)",
+  "files": [
+    {
+      "kind": "created",
+      "path": "res://test/level_walls_test.gd"
+    }
+  ],
+  "id": "000313",
+  "timestamp": 1796477217.0,
+  "tool": "write_file"
+}

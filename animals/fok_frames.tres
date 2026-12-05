@@ -1,0 +1,32 @@
+[gd_resource type="SpriteFrames" format=3 uid="uid://dngdvenkjh2m1"]
+
+[ext_resource type="Texture2D" uid="uid://d3sao1fer6cno" path="res://sprites/heyvanler.png" id="1_sheet"]
+
+[sub_resource type="AtlasTexture" id="f0"]
+atlas = ExtResource("1_sheet")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="f1"]
+atlas = ExtResource("1_sheet")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="f2"]
+atlas = ExtResource("1_sheet")
+region = Rect2(128, 0, 64, 64)
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 0.3,
+"texture": SubResource("f0")
+}, {
+"duration": 0.3,
+"texture": SubResource("f1")
+}, {
+"duration": 0.3,
+"texture": SubResource("f2")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 4.0
+}]

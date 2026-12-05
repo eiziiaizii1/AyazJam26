@@ -1,0 +1,13 @@
+{
+  "args_summary": "write_file(path=res://player/player_frames.tres)",
+  "files": [
+    {
+      "backup": "res://addons/godot_mcp/cache/undo/entry_000281/files/player/player_frames.tres",
+      "kind": "snapshot",
+      "path": "res://player/player_frames.tres"
+    }
+  ],
+  "id": "000281",
+  "timestamp": 1796454904.0,
+  "tool": "write_file"
+}

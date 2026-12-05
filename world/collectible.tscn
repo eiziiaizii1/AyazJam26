@@ -1,11 +1,21 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://81yhp7pspgbb"]
 
-[ext_resource type="Script" path="res://world/collectible.gd" id="1_coll"]
-[ext_resource type="Texture2D" path="res://sprites/sliced/B01_parsomen.png" id="2_tex"]
+[ext_resource type="Script" uid="uid://dp0bmfijg38jx" path="res://world/collectible.gd" id="1_coll"]
+[ext_resource type="Texture2D" uid="uid://nmq5prm60fey" path="res://sprites/DNA.png" id="2_2h52t"]
 
-[node name="Collectible" type="Area2D"]
+[sub_resource type="CircleShape2D" id="CircleShape2D_pick"]
+radius = 6.0
+
+[node name="Collectible" type="Area2D" unique_id=271469439]
 collision_layer = 0
 collision_mask = 2
 monitorable = false
 script = ExtResource("1_coll")
-texture = ExtResource("2_tex")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture_filter = 1
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("2_2h52t")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_pick")

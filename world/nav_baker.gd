@@ -10,6 +10,9 @@ extends NavigationRegion2D
 @export var agent_radius: float = 12.0
 ## Physics layers read as obstacles (layer 5 = 16).
 @export_flags_2d_physics var obstacle_mask: int = 16
+## If set, obstacles are read from nodes in this group (and their children)
+## instead of this node's children. Handy when walls/obstacles live elsewhere in the level.
+@export var source_group: StringName = &""
 
 
 func _ready() -> void:
@@ -24,6 +27,10 @@ func bake() -> void:
 	poly.agent_radius = agent_radius
 	poly.parsed_geometry_type = NavigationPolygon.PARSED_GEOMETRY_STATIC_COLLIDERS
 	poly.parsed_collision_mask = obstacle_mask
-	poly.source_geometry_mode = NavigationPolygon.SOURCE_GEOMETRY_ROOT_NODE_CHILDREN
+	if source_group != &"":
+		poly.source_geometry_mode = NavigationPolygon.SOURCE_GEOMETRY_GROUPS_WITH_CHILDREN
+		poly.source_geometry_group_name = source_group
+	else:
+		poly.source_geometry_mode = NavigationPolygon.SOURCE_GEOMETRY_ROOT_NODE_CHILDREN
 	navigation_polygon = poly
 	bake_navigation_polygon(false)
