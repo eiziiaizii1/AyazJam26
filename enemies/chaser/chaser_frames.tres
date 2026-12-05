@@ -1,11 +1,26 @@
-[gd_resource type="SpriteFrames" format=3]
+[gd_resource type="SpriteFrames" format=3 uid="uid://dnnr8ivjsmub0"]
 
-[ext_resource type="Texture2D" path="res://sprites/sliced/A21_kel_adam_1.png" id="1_t"]
-[ext_resource type="Texture2D" path="res://sprites/sliced/A22_kel_adam_2.png" id="2_t"]
-[ext_resource type="Texture2D" path="res://sprites/sliced/A23_kel_adam_3.png" id="3_t"]
+[ext_resource type="Texture2D" uid="uid://cn117u68vdto" path="res://sprites/sliced/A21_kel_adam_1.png" id="1_t"]
+[ext_resource type="Texture2D" uid="uid://c8anp0y4hwksr" path="res://sprites/sliced/A22_kel_adam_2.png" id="2_t"]
 
 [resource]
 animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_t")
+}],
+"loop": 0,
+"name": &"idle",
+"speed": 1.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_t")
+}],
+"loop": 0,
+"name": &"stun",
+"speed": 1.0
+}, {
 "frames": [{
 "duration": 1.0,
 "texture": ExtResource("1_t")
@@ -13,23 +28,7 @@ animations = [{
 "duration": 1.0,
 "texture": ExtResource("2_t")
 }],
-"loop": true,
+"loop": 1,
 "name": &"walk",
 "speed": 5.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": ExtResource("1_t")
-}],
-"loop": false,
-"name": &"stun",
-"speed": 1.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": ExtResource("3_t")
-}],
-"loop": false,
-"name": &"idle",
-"speed": 1.0
 }]

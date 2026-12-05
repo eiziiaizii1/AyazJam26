@@ -1,0 +1,3 @@
+PASS: slower on honey (80 -> 36)
+PASS: still slow right after leaving
+PASS: normal speed after linger

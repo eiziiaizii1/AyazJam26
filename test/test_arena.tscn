@@ -15,6 +15,7 @@
 [ext_resource type="PackedScene" path="res://world/collectible.tscn" id="10_coll"]
 [ext_resource type="PackedScene" path="res://ui/debuff_wheel/debuff_wheel.tscn" id="11_wheel"]
 [ext_resource type="PackedScene" path="res://ui/jumpscare/jumpscare.tscn" id="12_mikeq"]
+[ext_resource type="PackedScene" path="res://world/honey.tscn" id="16_xvnl2"]
 
 [node name="TestArena" type="Node2D" unique_id=140000615]
 
@@ -58,12 +59,18 @@ collision_mask = 0
 
 [node name="Kaya" parent="Navigation" unique_id=662310001 instance=ExtResource("4_fw2el")]
 position = Vector2(70, 0)
+collision_layer = 16
+collision_mask = 0
 
 [node name="AgacBuyuk" parent="Navigation" unique_id=110945505 instance=ExtResource("5_f2tyu")]
 position = Vector2(-40, -95)
+collision_layer = 16
+collision_mask = 0
 
 [node name="SandikTahta" parent="Navigation" unique_id=170124906 instance=ExtResource("6_hlrgp")]
 position = Vector2(-10, 40)
+collision_layer = 16
+collision_mask = 0
 
 [node name="Collectibles" type="Node2D" parent="." unique_id=386175357]
 
@@ -114,3 +121,6 @@ offset_bottom = 10.0
 [node name="DebuffWheel" parent="." unique_id=2141819773 instance=ExtResource("11_wheel")]
 
 [node name="Jumpscare" parent="." unique_id=391233616 instance=ExtResource("12_mikeq")]
+
+[node name="Honey" parent="." unique_id=476761787 instance=ExtResource("16_xvnl2")]
+position = Vector2(-48, -21)

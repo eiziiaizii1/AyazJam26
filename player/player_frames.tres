@@ -1,32 +1,32 @@
-[gd_resource type="SpriteFrames" format=3]
+[gd_resource type="SpriteFrames" format=3 uid="uid://cttmd2n3okkcp"]
 
-[ext_resource type="Texture2D" path="res://sprites/sliced/A09_sisman_adam_1.png" id="1_t"]
-[ext_resource type="Texture2D" path="res://sprites/sliced/A10_sisman_adam_2.png" id="2_t"]
-[ext_resource type="Texture2D" path="res://sprites/sliced/A12_sisman_adam_4.png" id="3_t"]
-[ext_resource type="Texture2D" path="res://sprites/sliced/A11_sisman_adam_3.png" id="4_t"]
-[ext_resource type="Texture2D" path="res://sprites/sliced/A13_sisman_adam_5.png" id="5_t"]
-[ext_resource type="Texture2D" path="res://sprites/sliced/A14_sisman_adam_6.png" id="6_t"]
+[ext_resource type="Texture2D" uid="uid://caqsdc1vxu4cl" path="res://sprites/sliced/A09_sisman_adam_1.png" id="1_t"]
+[ext_resource type="Texture2D" uid="uid://blbx61y3aroyh" path="res://sprites/sliced/A10_sisman_adam_2.png" id="2_t"]
+[ext_resource type="Texture2D" uid="uid://3trhws3381lf" path="res://sprites/sliced/A12_sisman_adam_4.png" id="3_t"]
+[ext_resource type="Texture2D" uid="uid://dlhl23eoof3sx" path="res://sprites/sliced/A11_sisman_adam_3.png" id="4_t"]
+[ext_resource type="Texture2D" uid="uid://b3dc23iqdbg08" path="res://sprites/sliced/A13_sisman_adam_5.png" id="5_t"]
+[ext_resource type="Texture2D" uid="uid://cnaof40cjqbxj" path="res://sprites/sliced/A14_sisman_adam_6.png" id="6_t"]
 
 [resource]
 animations = [{
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("1_t")
+"texture": ExtResource("6_t")
 }],
-"loop": true,
-"name": &"idle",
+"loop": 0,
+"name": &"caught",
 "speed": 1.0
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("2_t")
+"texture": ExtResource("1_t")
 }, {
 "duration": 1.0,
-"texture": ExtResource("3_t")
+"texture": ExtResource("2_t")
 }],
-"loop": true,
-"name": &"run",
-"speed": 6.0
+"loop": 1,
+"name": &"idle",
+"speed": 1.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -35,23 +35,18 @@ animations = [{
 "duration": 1.0,
 "texture": ExtResource("5_t")
 }],
-"loop": false,
+"loop": 0,
 "name": &"push",
 "speed": 10.0
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("5_t")
-}],
-"loop": false,
-"name": &"dash",
-"speed": 1.0
+"texture": ExtResource("3_t")
 }, {
-"frames": [{
 "duration": 1.0,
-"texture": ExtResource("6_t")
+"texture": ExtResource("4_t")
 }],
-"loop": false,
-"name": &"caught",
-"speed": 1.0
+"loop": 1,
+"name": &"run",
+"speed": 6.0
 }]

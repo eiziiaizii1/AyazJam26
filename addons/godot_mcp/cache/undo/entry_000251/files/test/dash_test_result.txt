@@ -1,0 +1,10 @@
+PASS: enters Dash state
+PASS: invulnerable while dashing
+PASS: tinted while dashing ((0.55, 0.9, 1.0, 1.0))
+PASS: dashed right (45.0 px)
+PASS: back to Idle after dash
+PASS: tint back to normal
+PASS: cooldown blocks dash
+PASS: ready again after cooldown
+PASS: diagonal dash up-left ((-32.72333, -32.72334))
+PASS: wall stops dash (20.9 px)

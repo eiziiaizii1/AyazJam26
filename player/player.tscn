@@ -11,7 +11,7 @@
 [ext_resource type="Script" uid="uid://bwm8qkmtqopce" path="res://player/states/run_state.gd" id="9_c35mf"]
 [ext_resource type="Script" uid="uid://2vfbq1k5t7jx" path="res://player/states/push_state.gd" id="10_65viv"]
 [ext_resource type="Script" uid="uid://b3n7eao3qhnmt" path="res://player/states/caught_state.gd" id="11_x7c3f"]
-[ext_resource type="SpriteFrames" path="res://player/player_frames.tres" id="12_frames"]
+[ext_resource type="SpriteFrames" uid="uid://cttmd2n3okkcp" path="res://player/player_frames.tres" id="12_frames"]
 [ext_resource type="Shape2D" uid="uid://d37n15xybnk44" path="res://player/shapes/body_shape.tres" id="13_body"]
 [ext_resource type="Shape2D" path="res://player/shapes/danger_zone_shape.tres" id="14_danger"]
 [ext_resource type="Shape2D" path="res://player/shapes/hurtbox_shape.tres" id="15_hurt"]
@@ -31,6 +31,7 @@
 [ext_resource type="Script" uid="uid://t18scb0sg3ib" path="res://debuffs/drunk_debuff.gd" id="27_drunk"]
 [ext_resource type="Script" uid="uid://bch2dogcjxvyx" path="res://debuffs/parkinson_debuff.gd" id="28_parkinson"]
 [ext_resource type="Script" uid="uid://c8rbo0tkgusr1" path="res://debuffs/inheritance_roulette.gd" id="29_roulette"]
+[ext_resource type="Script" uid="uid://b0ubt45ryfise" path="res://feedback/dash_flash.gd" id="30_flash"]
 
 [node name="Player" type="CharacterBody2D" unique_id=1686079670 groups=["player"]]
 collision_layer = 2
@@ -42,7 +43,7 @@ script = ExtResource("1_2ieo8")
 texture_filter = 1
 scale = Vector2(0.5, 0.5)
 sprite_frames = ExtResource("12_frames")
-animation = &"idle"
+animation = &"caught"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=207562109]
 shape = ExtResource("13_body")
@@ -174,6 +175,9 @@ script = ExtResource("16_c35mf")
 
 [node name="DashTrail" type="Node2D" parent="Feedback" unique_id=867777941]
 script = ExtResource("22_trail")
+
+[node name="DashFlash" type="Node" parent="Feedback" unique_id=928924241]
+script = ExtResource("30_flash")
 
 [node name="PushRing" type="Node2D" parent="Feedback" unique_id=1673503504]
 script = ExtResource("17_65viv")

@@ -1,0 +1,13 @@
+{
+  "args_summary": "edit_script",
+  "files": [
+    {
+      "backup": "res://addons/godot_mcp/cache/undo/entry_000268/files/test/honey_test.gd",
+      "kind": "snapshot",
+      "path": "res://test/honey_test.gd"
+    }
+  ],
+  "id": "000268",
+  "timestamp": 1796451378.0,
+  "tool": "edit_script"
+}

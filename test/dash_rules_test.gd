@@ -25,10 +25,13 @@ func _run() -> void:
 	await _frames(2)
 	_check("enters Dash state", player.state_machine.get_current_name() == &"Dash")
 	_check("invulnerable while dashing", player.capture.is_invulnerable())
+	var tint := player.animation.sprite.self_modulate
+	_check("tinted while dashing (%s)" % tint, tint.r < 0.9)
 	await get_tree().create_timer(0.3).timeout
 	var moved := player.global_position - start
 	_check("dashed right (%.1f px)" % moved.x, moved.x > 30.0 and absf(moved.y) < 1.0)
 	_check("back to Idle after dash", player.state_machine.get_current_name() == &"Idle")
+	_check("tint back to normal", player.animation.sprite.self_modulate.is_equal_approx(Color.WHITE))
 
 	# B) Cooldown blocks a second dash
 	await _press(&"dash")

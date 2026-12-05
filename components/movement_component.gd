@@ -11,6 +11,8 @@ signal facing_changed(facing: Vector2)
 var facing: Vector2 = Vector2.DOWN
 ## key -> multiplier applied to max_speed (used by debuffs, e.g. Fat).
 var _speed_multipliers: Dictionary = {}
+## key -> Vector2(acceleration multiplier, friction multiplier).
+var _grip: Dictionary = {}
 
 @onready var body: CharacterBody2D = owner as CharacterBody2D
 
@@ -37,10 +39,33 @@ func move(direction: Vector2, delta: float) -> void:
 		if new_facing != facing:
 			facing = new_facing
 			facing_changed.emit(facing)
-		body.velocity = body.velocity.move_toward(direction * get_max_speed(), acceleration * delta)
+		body.velocity = body.velocity.move_toward(direction * get_max_speed(), get_acceleration() * delta)
 	else:
-		body.velocity = body.velocity.move_toward(Vector2.ZERO, friction * delta)
+		body.velocity = body.velocity.move_toward(Vector2.ZERO, get_friction() * delta)
 	body.move_and_slide()
+
+
+## Grip changes how fast you speed up and slow down (e.g. honey: slow to start, quick to stop).
+func set_grip(key: StringName, accel_multiplier: float, friction_multiplier: float) -> void:
+	_grip[key] = Vector2(accel_multiplier, friction_multiplier)
+
+
+func remove_grip(key: StringName) -> void:
+	_grip.erase(key)
+
+
+func get_acceleration() -> float:
+	var a := acceleration
+	for g: Vector2 in _grip.values():
+		a *= g.x
+	return a
+
+
+func get_friction() -> float:
+	var f := friction
+	for g: Vector2 in _grip.values():
+		f *= g.y
+	return f
 
 
 func stop() -> void:

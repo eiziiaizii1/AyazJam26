@@ -1,9 +1,9 @@
-[gd_resource type="SpriteFrames" format=3]
+[gd_resource type="SpriteFrames" format=3 uid="uid://cin5wt2i5h8o5"]
 
-[ext_resource type="Texture2D" path="res://sprites/sliced/A17_uzun_sacli_ayakta_1.png" id="1_t"]
-[ext_resource type="Texture2D" path="res://sprites/sliced/A18_uzun_sacli_ayakta_2.png" id="2_t"]
-[ext_resource type="Texture2D" path="res://sprites/sliced/A19_uzun_sacli_yatay_1_sag.png" id="3_t"]
-[ext_resource type="Texture2D" path="res://sprites/sliced/A20_uzun_sacli_yatay_2_sag.png" id="4_t"]
+[ext_resource type="Texture2D" uid="uid://cjbkif1u3g6ja" path="res://sprites/sliced/A17_uzun_sacli_ayakta_1.png" id="1_t"]
+[ext_resource type="Texture2D" uid="uid://b4fbvfvgi8ywu" path="res://sprites/sliced/A18_uzun_sacli_ayakta_2.png" id="2_t"]
+[ext_resource type="Texture2D" uid="uid://3x1bbt5eqlua" path="res://sprites/sliced/A19_uzun_sacli_yatay_1_sag.png" id="3_t"]
+[ext_resource type="Texture2D" uid="uid://cu1yd7ubj5r02" path="res://sprites/sliced/A20_uzun_sacli_yatay_2_sag.png" id="4_t"]
 
 [resource]
 animations = [{
@@ -11,23 +11,15 @@ animations = [{
 "duration": 1.0,
 "texture": ExtResource("1_t")
 }],
-"loop": true,
-"name": &"walk",
-"speed": 1.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": ExtResource("2_t")
-}],
-"loop": false,
-"name": &"windup",
+"loop": 0,
+"name": &"idle",
 "speed": 1.0
 }, {
 "frames": [{
 "duration": 1.0,
 "texture": ExtResource("3_t")
 }],
-"loop": false,
+"loop": 0,
 "name": &"leap",
 "speed": 1.0
 }, {
@@ -35,15 +27,26 @@ animations = [{
 "duration": 1.0,
 "texture": ExtResource("4_t")
 }],
-"loop": false,
+"loop": 0,
 "name": &"recover",
 "speed": 1.0
 }, {
 "frames": [{
 "duration": 1.0,
 "texture": ExtResource("1_t")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_t")
 }],
-"loop": false,
-"name": &"idle",
+"loop": 1,
+"name": &"walk",
+"speed": 1.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_t")
+}],
+"loop": 0,
+"name": &"windup",
 "speed": 1.0
 }]
