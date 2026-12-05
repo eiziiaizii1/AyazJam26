@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" path="res://ui/jumpscare/jumpscare.gd" id="1_js"]
 [ext_resource type="Texture2D" path="res://sprites/Fok_Jumpscare.png" id="2_img"]
-[ext_resource type="AudioStream" path="res://ui/jumpscare/placeholder_scare.wav" id="3_snd"]
+[ext_resource type="AudioStream" path="res://sfx/final_jumpscare.mp3.mp3" id="3_snd"]
 
 [node name="Jumpscare" type="CanvasLayer"]
 process_mode = 3

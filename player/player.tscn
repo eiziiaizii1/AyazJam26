@@ -96,7 +96,7 @@ script = ExtResource("23_debuffs")
 script = ExtResource("24_lame")
 id = &"lame"
 display_name = "Topal"
-message = "Baban topaldı ve onun bu mirasını aldın."
+message = "Baban topaldı, genetik mirasından sen de faydalandın..."
 hint = "Düz yürüyemiyorsun, hep bir yana çekiyorsun."
 color = Color(0.85, 0.55, 0.3, 1)
 
@@ -104,7 +104,7 @@ color = Color(0.85, 0.55, 0.3, 1)
 script = ExtResource("25_blind")
 id = &"blind"
 display_name = "Kör"
-message = "Baban kördü ve onun bu mirasını aldın."
+message = "Baban kördü sanırım gözlerin biraz ona çekmiş."
 hint = "Etrafını zar zor görüyorsun."
 color = Color(0.45, 0.5, 0.75, 1)
 
@@ -112,7 +112,7 @@ color = Color(0.45, 0.5, 0.75, 1)
 script = ExtResource("26_fat")
 id = &"fat"
 display_name = "Şişman"
-message = "Baban çok şişmandı ve onun bu mirasını aldın."
+message = "Baban obez bir moruğun tekiydi, fazlalık yağlar ondanmış demek..."
 hint = "Artık daha yavaş yürüyorsun."
 color = Color(0.9, 0.75, 0.45, 1)
 
@@ -120,7 +120,7 @@ color = Color(0.9, 0.75, 0.45, 1)
 script = ExtResource("27_drunk")
 id = &"drunk"
 display_name = "Sarhoş"
-message = "Baban çok içerdi ve onun bu mirasını aldın."
+message = "Baban çok içip seni döverdi, acılarını bastırman için sen de içmeliydin..."
 hint = "Yönler ters döndü."
 color = Color(0.6, 0.8, 0.4, 1)
 
@@ -128,7 +128,7 @@ color = Color(0.6, 0.8, 0.4, 1)
 script = ExtResource("28_parkinson")
 id = &"parkinson"
 display_name = "Parkinson"
-message = "Babanın elleri hep titrerdi ve onun bu mirasını aldın."
+message = "Babanın eli kolu hep titrerdi, genlerden sen de nasibini aldın."
 hint = "Hareket ettikçe her şey titriyor."
 color = Color(0.8, 0.45, 0.6, 1)
 
@@ -136,7 +136,7 @@ color = Color(0.8, 0.45, 0.6, 1)
 script = ExtResource("18_b8hi5")
 id = &"erratic"
 display_name = "Ayarsız"
-message = "Baban ayarsızdı ve onun bu mirasını aldın."
+message = "Baban ayarsızdı, sanırım sen de ona çekmişsin."
 hint = "Bedenin ne yapacağını kendi de bilmiyor."
 color = Color(0.45, 0.85, 0.85, 1)
 
@@ -144,7 +144,7 @@ color = Color(0.45, 0.85, 0.85, 1)
 script = ExtResource("19_2uvqg")
 id = &"schizophrenia"
 display_name = "Şizofren"
-message = "Baban şizofrendi ve onun bu mirasını aldın."
+message = "Baban hayal dünyasında yaşardı, şimdi sen de oraya ortak oldun..."
 hint = "Gördüğün her şey gerçek olmayabilir."
 color = Color(0.55, 0.4, 0.7, 1)
 

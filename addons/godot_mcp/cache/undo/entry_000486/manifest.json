@@ -1,0 +1,12 @@
+{
+  "args_summary": "write_file(path=res://ui/intro/blink.gd)",
+  "files": [
+    {
+      "kind": "created",
+      "path": "res://ui/intro/blink.gd"
+    }
+  ],
+  "id": "000486",
+  "timestamp": 1796505208.0,
+  "tool": "write_file"
+}

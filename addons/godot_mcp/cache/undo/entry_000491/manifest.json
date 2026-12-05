@@ -1,0 +1,13 @@
+{
+  "args_summary": "setup_autoload(path=res://ui/outro/outro.tscn, name=Outro)",
+  "files": [
+    {
+      "backup": "res://addons/godot_mcp/cache/undo/entry_000491/files/project.godot",
+      "kind": "snapshot",
+      "path": "res://project.godot"
+    }
+  ],
+  "id": "000491",
+  "timestamp": 1796505239.0,
+  "tool": "setup_autoload"
+}
