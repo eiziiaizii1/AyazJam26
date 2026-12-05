@@ -24,6 +24,7 @@ enum PullSide { RANDOM, LEFT, RIGHT }
 func _init() -> void:
 	# Default sound for this debuff (can be changed in the Inspector, Sound group).
 	apply_sound = preload("res://sfx/Topal (trimmed).mp3")
+	loop_apply_sound = true
 
 
 ## -1 = pulls left, +1 = pulls right (relative to the walking direction).

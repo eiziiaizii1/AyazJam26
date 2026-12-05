@@ -1,4 +1,0 @@
-PASS: wall (-3, 9) solid for player/enemies (layer 16): true, drone (layer 1): true
-PASS: wall (71, 40) solid for player/enemies (layer 16): true, drone (layer 1): true
-PASS: navigation exists (1 regions)
-PASS: nav mesh avoids walls (wall->nearest walkable 20.0 px)

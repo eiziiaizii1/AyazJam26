@@ -10,7 +10,6 @@ size = Vector2(16, 15)
 radius = 22.0
 
 [sub_resource type="LabelSettings" id="LabelSettings_prompt"]
-font_size = 20
 outline_size = 6
 outline_color = Color(0, 0, 0, 1)
 

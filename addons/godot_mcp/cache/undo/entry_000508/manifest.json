@@ -1,0 +1,13 @@
+{
+  "args_summary": "set_node_properties(scene_path=res://world/obstacles/cit_kapisi.tscn, node_path=Prompt)",
+  "files": [
+    {
+      "backup": "res://addons/godot_mcp/cache/undo/entry_000508/files/world/obstacles/cit_kapisi.tscn",
+      "kind": "snapshot",
+      "path": "res://world/obstacles/cit_kapisi.tscn"
+    }
+  ],
+  "id": "000508",
+  "timestamp": 1796508444.0,
+  "tool": "set_node_properties"
+}

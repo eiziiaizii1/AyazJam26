@@ -2,8 +2,8 @@ extends PlayerState
 ## Dance (key 0). Plays the dance animation and music on loop.
 ## Any move, push or dash stops it.
 
-@export var music: AudioStream = preload("res://sfx/fortinayti.mp3")
-@export var volume_db: float = -4.0
+@export var music: AudioStream = preload("res://sfx/fortinayti_yuksek.mp3")
+@export var volume_db: float = 3.0
 ## Hearing distance of the 2D music (pixels).
 @export var max_distance: float = 400.0
 
@@ -24,10 +24,18 @@ func _ready() -> void:
 func enter(_previous: StringName) -> void:
 	player.animation.play(&"dance")
 	_player.play()
+	_pause_debuff_music(true)
 
 
 func exit() -> void:
 	_player.stop()
+	_pause_debuff_music(false)
+
+
+## Debuff songs (e.g. Topal) hold their place while dancing and continue afterwards.
+func _pause_debuff_music(paused: bool) -> void:
+	for song in get_tree().get_nodes_in_group(&"debuff_music"):
+		song.stream_paused = paused
 
 
 func physics_update(delta: float) -> void:

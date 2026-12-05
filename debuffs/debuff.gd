@@ -4,6 +4,9 @@ extends Node
 ## Subclasses override _on_apply() / _on_remove(), and may use _process()
 ## (it only runs while the debuff is active).
 
+## Group of every looping debuff song, so the outro can stop them all.
+const MUSIC_GROUP := &"debuff_music"
+
 ## Unique key, also used for input/speed modifiers.
 @export var id: StringName
 ## Name on the wheel slice.
@@ -16,9 +19,14 @@ extends Node
 @export var color: Color = Color.GRAY
 
 @export_group("Sound")
-## Played once (from the player, 2D) when this debuff is received. Empty = silent.
+## Played (from the player, 2D) when this debuff is received. Empty = silent.
 @export var apply_sound: AudioStream
 @export var apply_sound_volume_db: float = 0.0
+## Keep repeating the sound for as long as the debuff is active (like a song).
+@export var loop_apply_sound: bool = false
+## Audio bus for the sound. "Music" gets quieter by itself when animals are heard
+## (set up in the Audio tab at the bottom of the editor).
+@export var apply_sound_bus: StringName = &"Music"
 
 var active: bool = false
 var player: Player
@@ -64,7 +72,12 @@ func _play_apply_sound() -> void:
 	_sound = AudioStreamPlayer2D.new()
 	_sound.stream = apply_sound
 	_sound.volume_db = apply_sound_volume_db
+	_sound.bus = apply_sound_bus
 	_sound.process_mode = Node.PROCESS_MODE_ALWAYS  # plays even while the wheel pauses the game
-	_sound.finished.connect(_sound.queue_free)
+	if loop_apply_sound:
+		_sound.add_to_group(MUSIC_GROUP)
+		_sound.finished.connect(_sound.play)  # start over when it ends
+	else:
+		_sound.finished.connect(_sound.queue_free)
 	player.add_child(_sound)
 	_sound.play()

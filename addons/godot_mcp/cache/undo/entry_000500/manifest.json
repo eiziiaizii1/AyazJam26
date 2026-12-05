@@ -1,0 +1,13 @@
+{
+  "args_summary": "write_file(path=res://fonts/Contra.ttf.import)",
+  "files": [
+    {
+      "backup": "res://addons/godot_mcp/cache/undo/entry_000500/files/fonts/Contra.ttf.import",
+      "kind": "snapshot",
+      "path": "res://fonts/Contra.ttf.import"
+    }
+  ],
+  "id": "000500",
+  "timestamp": 1796508389.0,
+  "tool": "write_file"
+}

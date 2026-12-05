@@ -1,0 +1,13 @@
+{
+  "args_summary": "delete_file(path=res://test/drunk_preview.gd)",
+  "files": [
+    {
+      "backup": "res://addons/godot_mcp/cache/undo/entry_000536/files/test/drunk_preview.gd",
+      "kind": "deleted",
+      "path": "res://test/drunk_preview.gd"
+    }
+  ],
+  "id": "000536",
+  "timestamp": 1796509786.0,
+  "tool": "delete_file"
+}

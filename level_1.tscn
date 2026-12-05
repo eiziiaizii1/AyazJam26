@@ -801,7 +801,7 @@ position = Vector2(-339.68604, -774.4375)
 position = Vector2(-120, 95)
 
 [node name="Camera2D" type="Camera2D" parent="Player" unique_id=1652588467]
-zoom = Vector2(4, 4)
+zoom = Vector2(5, 5)
 
 [node name="Navigation" type="NavigationRegion2D" parent="." unique_id=1884657270]
 script = ExtResource("16_65or1")

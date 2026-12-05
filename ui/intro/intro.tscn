@@ -11,7 +11,7 @@ outline_color = Color(0, 0, 0, 1)
 
 [sub_resource type="LabelSettings" id="LabelSettings_story"]
 line_spacing = 8.0
-font_size = 30
+font_size = 32
 
 [node name="Intro" type="Control" unique_id=967149017]
 layout_mode = 3
@@ -117,7 +117,7 @@ script = ExtResource("3_blink")
 
 [node name="StoryVoice" type="AudioStreamPlayer" parent="Pages/StoryPage" unique_id=1678654480]
 
-[node name="StoryPage2" type="Control" parent="Pages"]
+[node name="StoryPage2" type="Control" parent="Pages" unique_id=938755591]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -125,7 +125,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="StoryText" type="Label" parent="Pages/StoryPage2"]
+[node name="StoryText" type="Label" parent="Pages/StoryPage2" unique_id=1165712806]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -142,7 +142,7 @@ horizontal_alignment = 1
 vertical_alignment = 1
 autowrap_mode = 3
 
-[node name="Prompt" type="Label" parent="Pages/StoryPage2"]
+[node name="Prompt" type="Label" parent="Pages/StoryPage2" unique_id=1566839829]
 layout_mode = 1
 anchors_preset = 12
 anchor_top = 1.0
@@ -158,4 +158,4 @@ horizontal_alignment = 1
 vertical_alignment = 1
 script = ExtResource("3_blink")
 
-[node name="StoryVoice" type="AudioStreamPlayer" parent="Pages/StoryPage2"]
+[node name="StoryVoice" type="AudioStreamPlayer" parent="Pages/StoryPage2" unique_id=914453253]

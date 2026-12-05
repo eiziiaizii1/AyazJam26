@@ -1,9 +1,16 @@
 extends Node2D
 ## Draws the wheel: one colored slice per entry, with its name. Rotate this node to spin.
 ## Slice i covers angles [i * step, (i + 1) * step] (0 = right, clockwise).
+## The frame around it (slot çerçevesi) is a separate Sprite2D that doesn't spin.
 
-@export var radius: float = 140.0
-@export var font_size: int = 18
+@export var radius: float = 143.0
+@export var font: Font = preload("res://fonts/Contra.ttf")
+## Contra is an 8px pixel font: multiples of 8 look sharpest (8, 16, 24...).
+## Long names shrink automatically so they fit in their slice.
+@export var font_size: int = 16
+@export var min_font_size: int = 8
+@export var text_color: Color = Color.BLACK
+@export var separator_color: Color = Color(0, 0, 0, 0.6)
 
 var _slices: Array = []  # [{ "name": String, "color": Color }]
 
@@ -23,28 +30,49 @@ func slice_center_angle(index: int) -> float:
 	return (index + 0.5) * step
 
 
+func _process(_delta: float) -> void:
+	if _slices.size() == 1:
+		queue_redraw()  # keep the single name level while the wheel spins
+
+
 func _draw() -> void:
 	var n := _slices.size()
 	if n == 0:
 		return
+	if n == 1:
+		# One slice = the whole wheel: no divider lines, name written level.
+		draw_circle(Vector2.ZERO, radius, _slices[0]["color"])
+		var size := _fit_size(_slices[0]["name"], radius * 1.6)
+		var w := font.get_string_size(_slices[0]["name"], HORIZONTAL_ALIGNMENT_LEFT, -1, size).x
+		draw_set_transform(Vector2.ZERO, -rotation)
+		draw_string(font, Vector2(-w * 0.5, size * 0.35), _slices[0]["name"],
+			HORIZONTAL_ALIGNMENT_LEFT, -1, size, text_color)
+		draw_set_transform(Vector2.ZERO, 0.0)
+		return
 	var step := TAU / n
-	var font := ThemeDB.fallback_font
 	for i in n:
 		var a0 := i * step
 		var points := PackedVector2Array([Vector2.ZERO])
 		for k in 25:
 			points.append(Vector2.RIGHT.rotated(a0 + step * k / 24.0) * radius)
-		var color: Color = _slices[i]["color"]
-		if n == 1:
-			draw_circle(Vector2.ZERO, radius, color)  # a full-circle polygon can't be triangulated
-		else:
-			draw_colored_polygon(points, color)
-		draw_line(Vector2.ZERO, Vector2.RIGHT.rotated(a0) * radius, Color(0, 0, 0, 0.6), 2.0)
+		draw_colored_polygon(points, _slices[i]["color"])
+		draw_line(Vector2.ZERO, Vector2.RIGHT.rotated(a0) * radius, separator_color, 2.0)
+	for i in n:
+		var name_text: String = _slices[i]["name"]
+		var avail := radius * 0.8
+		var size := _fit_size(name_text, avail)
 		# Name along the slice, reading outward from the center.
-		var mid := a0 + step * 0.5
-		draw_set_transform(Vector2.ZERO, mid)
-		draw_string(font, Vector2(radius * 0.28, font_size * 0.35), _slices[i]["name"],
-			HORIZONTAL_ALIGNMENT_LEFT, radius * 0.7, font_size, Color.BLACK)
+		draw_set_transform(Vector2.ZERO, i * step + step * 0.5)
+		draw_string(font, Vector2(radius * 0.15, size * 0.35), name_text,
+			HORIZONTAL_ALIGNMENT_LEFT, -1, size, text_color)
 		draw_set_transform(Vector2.ZERO, 0.0)
-	draw_arc(Vector2.ZERO, radius, 0.0, TAU, 64, Color(0.1, 0.05, 0.05), 4.0)
-	draw_circle(Vector2.ZERO, radius * 0.1, Color(0.15, 0.1, 0.1))
+
+
+## Biggest size (up to font_size) at which `text` fits in `width` pixels.
+func _fit_size(text: String, width: float) -> int:
+	var size := font_size
+	while size > min_font_size:
+		if font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, size).x <= width:
+			break
+		size -= 2
+	return size

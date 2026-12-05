@@ -1,0 +1,12 @@
+{
+  "args_summary": "write_file(path=res://test/topal_music_test.tscn)",
+  "files": [
+    {
+      "kind": "created",
+      "path": "res://test/topal_music_test.tscn"
+    }
+  ],
+  "id": "000524",
+  "timestamp": 1796508794.0,
+  "tool": "write_file"
+}

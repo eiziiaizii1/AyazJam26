@@ -67,6 +67,10 @@ func play_ending() -> void:
 		return
 	_started = true
 	get_tree().paused = true
+	# Silence looping debuff songs (e.g. Topal) so only the final music plays.
+	for song in get_tree().get_nodes_in_group(&"debuff_music"):
+		song.stop()
+		song.queue_free()
 	music.play()
 	black.visible = true
 	black.modulate.a = 0.0

@@ -29,6 +29,7 @@
 [ext_resource type="Script" uid="uid://bwhvejymi72d1" path="res://debuffs/blind_debuff.gd" id="25_blind"]
 [ext_resource type="Script" uid="uid://b0bnv1jp3bg6t" path="res://debuffs/fat_debuff.gd" id="26_fat"]
 [ext_resource type="Script" uid="uid://t18scb0sg3ib" path="res://debuffs/drunk_debuff.gd" id="27_drunk"]
+[ext_resource type="AudioStream" uid="uid://48lf5e37hvg4" path="res://sfx/fortinayti_yuksek.mp3" id="27_jd2rm"]
 [ext_resource type="Script" uid="uid://bch2dogcjxvyx" path="res://debuffs/parkinson_debuff.gd" id="28_parkinson"]
 [ext_resource type="Script" uid="uid://c8rbo0tkgusr1" path="res://debuffs/inheritance_roulette.gd" id="29_roulette"]
 [ext_resource type="Script" uid="uid://b0ubt45ryfise" path="res://feedback/dash_flash.gd" id="30_flash"]
@@ -168,7 +169,8 @@ script = ExtResource("21_dashstate")
 
 [node name="Dance" type="Node" parent="StateMachine" unique_id=1940497648]
 script = ExtResource("31_dance")
-volume_db = 15.0
+music = ExtResource("27_jd2rm")
+volume_db = 3.0
 
 [node name="Caught" type="Node" parent="StateMachine" unique_id=2011163568]
 script = ExtResource("11_x7c3f")

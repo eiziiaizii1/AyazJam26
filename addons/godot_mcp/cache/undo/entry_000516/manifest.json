@@ -1,0 +1,13 @@
+{
+  "args_summary": "delete_file(path=res://test/wheel_preview.gd)",
+  "files": [
+    {
+      "backup": "res://addons/godot_mcp/cache/undo/entry_000516/files/test/wheel_preview.gd",
+      "kind": "deleted",
+      "path": "res://test/wheel_preview.gd"
+    }
+  ],
+  "id": "000516",
+  "timestamp": 1796508574.0,
+  "tool": "delete_file"
+}

@@ -15,10 +15,12 @@ animation = &"idle"
 [node name="Voice" type="AudioStreamPlayer2D" parent="."]
 volume_db = 10.0
 max_distance = 260.0
+bus = &"Ambient"
 
 [node name="FrameVoice" type="AudioStreamPlayer2D" parent="."]
 volume_db = 10.0
 max_distance = 260.0
+bus = &"Ambient"
 
 [node name="SoundTimer" type="Timer" parent="."]
 one_shot = true

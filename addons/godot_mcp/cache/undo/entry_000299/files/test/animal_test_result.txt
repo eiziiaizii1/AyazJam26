@@ -1,4 +1,0 @@
-PASS: Fok animating (idle)
-PASS: Koyun animating (idle)
-PASS: Domuz animating (idle)
-PASS: all made a sound %s

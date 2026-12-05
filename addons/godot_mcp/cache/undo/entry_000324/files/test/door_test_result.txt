@@ -1,6 +1,0 @@
-PASS: ElektronikKapi closed: frame 0 and solid
-PASS: ElektronikKapi open: frame 1 and passable
-PASS: ElektronikKapi closed again
-PASS: CitKapisi closed: frame 0 and solid
-PASS: CitKapisi open: frame 1 and passable
-PASS: CitKapisi closed again
