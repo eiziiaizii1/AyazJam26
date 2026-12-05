@@ -1,0 +1,65 @@
+[gd_scene format=3 uid="uid://c2kb3wgwpin27"]
+
+[ext_resource type="Script" uid="uid://ceqqaju2n1nxd" path="res://enemies/enemy.gd" id="1_r"]
+[ext_resource type="Script" uid="uid://y1n6ctnc37t2" path="res://enemies/components/target_component.gd" id="2_r"]
+[ext_resource type="Script" uid="uid://2id1dxx4md1" path="res://components/movement_component.gd" id="3_r"]
+[ext_resource type="Script" uid="uid://dj5j4xobfgv63" path="res://components/animation_component.gd" id="4_r"]
+[ext_resource type="Script" uid="uid://bev5lbhnifwq6" path="res://state_machine/state_machine.gd" id="5_r"]
+[ext_resource type="SpriteFrames" path="res://enemies/drone/drone_frames.tres" id="6_r"]
+[ext_resource type="Shape2D" path="res://enemies/drone/drone_shape.tres" id="7_r"]
+[ext_resource type="Script" uid="uid://c43fkxvhdqtyx" path="res://enemies/feedback/telegraph.gd" id="8_r"]
+[ext_resource type="Script" uid="uid://b4jme2upih1rr" path="res://enemies/states/windup_state.gd" id="9_r"]
+[ext_resource type="Script" uid="uid://cgg00s6rlaf8g" path="res://enemies/states/dash_state.gd" id="10_r"]
+[ext_resource type="Script" uid="uid://cm44ukanpgimg" path="res://enemies/states/stop_state.gd" id="11_x5a4x"]
+
+[node name="Drone" type="CharacterBody2D" unique_id=974357155 groups=["enemy"]]
+collision_layer = 4
+motion_mode = 1
+script = ExtResource("1_r")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1547137448]
+texture_filter = 1
+scale = Vector2(0.5, 0.5)
+sprite_frames = ExtResource("6_r")
+animation = &"charge"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2104778528]
+shape = ExtResource("7_r")
+
+[node name="Components" type="Node2D" parent="." unique_id=1002784169]
+
+[node name="TargetComponent" type="Node" parent="Components" unique_id=998058276]
+script = ExtResource("2_r")
+
+[node name="MovementComponent" type="Node" parent="Components" unique_id=1862015512]
+script = ExtResource("3_r")
+max_speed = 0.0
+
+[node name="AnimationComponent" type="Node" parent="Components" unique_id=750808957]
+script = ExtResource("4_r")
+
+[node name="Feedback" type="Node2D" parent="." unique_id=1811097942]
+
+[node name="Telegraph" type="Node2D" parent="Feedback" unique_id=933418416]
+script = ExtResource("8_r")
+
+[node name="StateMachine" type="Node" parent="." unique_id=232138848]
+script = ExtResource("5_r")
+initial_state = &"Charge"
+
+[node name="Charge" type="Node" parent="StateMachine" unique_id=876798094]
+script = ExtResource("9_r")
+duration = 2.0
+lock_time = 0.35
+animation_name = &"charge"
+next_state = &"Dash"
+line_length = 220.0
+telegraph_color = Color(0.3, 1, 1, 0.7)
+blink = true
+
+[node name="Dash" type="Node" parent="StateMachine" unique_id=1659054254]
+script = ExtResource("10_r")
+speed = 147.0
+
+[node name="Stop" type="Node" parent="StateMachine" unique_id=1246269805]
+script = ExtResource("11_x5a4x")

@@ -1,6 +1,0 @@
-PASS: slower on honey (80 -> 36)
-PASS: sticky: slow start, quick stop (accel 250, friction 3500)
-PASS: sticky steps wobble (18..54)
-PASS: still slow right after leaving
-PASS: normal speed after linger
-PASS: grip back to normal

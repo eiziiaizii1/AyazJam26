@@ -1,0 +1,13 @@
+{
+  "args_summary": "remove_node(scene_path=res://enemies/hallucination/hallucination_chaser.tscn, node_path=Components/Pathfinding)",
+  "files": [
+    {
+      "backup": "res://addons/godot_mcp/cache/undo/entry_000349/files/enemies/hallucination/hallucination_chaser.tscn",
+      "kind": "snapshot",
+      "path": "res://enemies/hallucination/hallucination_chaser.tscn"
+    }
+  ],
+  "id": "000349",
+  "timestamp": 1796483815.0,
+  "tool": "remove_node"
+}

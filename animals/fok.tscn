@@ -2,8 +2,13 @@
 
 [ext_resource type="PackedScene" path="res://animals/animal.tscn" id="1_base"]
 [ext_resource type="SpriteFrames" uid="uid://dngdvenkjh2m1" path="res://animals/fok_frames.tres" id="2_frames"]
+[ext_resource type="AudioStream" path="res://sfx/fokSFX.mp3" id="3_voice"]
+[ext_resource type="AudioStream" path="res://sfx/fokSFXSlap_tek.wav" id="4_slap"]
 
 [node name="Fok" unique_id=1385254935 instance=ExtResource("1_base")]
+sounds = Array[AudioStream]([ExtResource("3_voice")])
+frame_sound = ExtResource("4_slap")
+frame_sound_frame = 2
 
 [node name="AnimatedSprite2D" parent="." index="0"]
 scale = Vector2(0.8, 0.8)

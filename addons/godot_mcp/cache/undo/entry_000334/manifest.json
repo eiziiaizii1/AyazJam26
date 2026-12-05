@@ -1,0 +1,13 @@
+{
+  "args_summary": "instance_scene(scene_path=res://level_1.tscn, node_name=DebuffWheel)",
+  "files": [
+    {
+      "backup": "res://addons/godot_mcp/cache/undo/entry_000334/files/level_1.tscn",
+      "kind": "snapshot",
+      "path": "res://level_1.tscn"
+    }
+  ],
+  "id": "000334",
+  "timestamp": 1796482752.0,
+  "tool": "instance_scene"
+}

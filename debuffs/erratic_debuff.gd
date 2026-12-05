@@ -9,25 +9,27 @@ extends Debuff
 
 @export_group("Random extreme dash")
 @export var random_dash: bool = true
-@export var dash_every: Vector2 = Vector2(3.0, 7.0)
-@export var dash_speed_multiplier: float = 2.6
-@export var dash_duration_multiplier: float = 1.8
+@export var dash_every: Vector2 = Vector2(6.0, 11.0)
+@export var dash_speed_multiplier: float = 1.6
+@export var dash_duration_multiplier: float = 1.2
 
 @export_group("Push key throws you")
 @export var push_key_throws: bool = true
-@export var throw_speed_multiplier: float = 1.4
+## Chance (0-1) that the push key throws you instead of pushing.
+@export_range(0.0, 1.0) var throw_chance: float = 0.35
+@export var throw_speed_multiplier: float = 1.1
 @export var throw_cooldown: float = 0.4
 
 @export_group("Speed drift")
 @export var speed_drift: bool = true
-@export var speed_range: Vector2 = Vector2(0.35, 1.9)
-@export var speed_change_every: Vector2 = Vector2(0.4, 1.2)
+@export var speed_range: Vector2 = Vector2(0.7, 1.3)
+@export var speed_change_every: Vector2 = Vector2(1.0, 2.5)
 @export var speed_smoothing: float = 6.0
 
 @export_group("Size glitch")
 @export var size_glitch: bool = true
-@export var glitch_every: Vector2 = Vector2(2.0, 5.0)
-@export var glitch_scale_range: Vector2 = Vector2(0.45, 2.3)
+@export var glitch_every: Vector2 = Vector2(4.0, 8.0)
+@export var glitch_scale_range: Vector2 = Vector2(0.75, 1.4)
 @export var glitch_hold: Vector2 = Vector2(0.25, 0.6)
 
 const ACTIVE_STATES: Array[StringName] = [&"Idle", &"Run", &"Push"]
@@ -71,7 +73,7 @@ func _physics_process(delta: float) -> void:
 	if not active:
 		return
 	_throw_left -= delta
-	if push_key_throws and _throw_left <= 0.0 and player.input.is_push_just_pressed():
+	if push_key_throws and _throw_left <= 0.0 and player.input.is_push_just_pressed() and randf() < throw_chance:
 		if _force_dash(_random_direction(), throw_speed_multiplier, 1.0):
 			_throw_left = throw_cooldown
 	if random_dash:

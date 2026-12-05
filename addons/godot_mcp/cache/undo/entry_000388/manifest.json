@@ -1,0 +1,13 @@
+{
+  "args_summary": "set_node_properties(scene_path=res://enemies/hallucination/hallucination_chaser.tscn, node_path=Components/MovementComponent)",
+  "files": [
+    {
+      "backup": "res://addons/godot_mcp/cache/undo/entry_000388/files/enemies/hallucination/hallucination_chaser.tscn",
+      "kind": "snapshot",
+      "path": "res://enemies/hallucination/hallucination_chaser.tscn"
+    }
+  ],
+  "id": "000388",
+  "timestamp": 1796486331.0,
+  "tool": "set_node_properties"
+}

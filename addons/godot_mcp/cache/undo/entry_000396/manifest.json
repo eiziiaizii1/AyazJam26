@@ -1,0 +1,13 @@
+{
+  "args_summary": "add_node(scene_path=res://enemies/leaper/leaper.tscn, node_name=Guard, node_type=Node)",
+  "files": [
+    {
+      "backup": "res://addons/godot_mcp/cache/undo/entry_000396/files/enemies/leaper/leaper.tscn",
+      "kind": "snapshot",
+      "path": "res://enemies/leaper/leaper.tscn"
+    }
+  ],
+  "id": "000396",
+  "timestamp": 1796486352.0,
+  "tool": "add_node"
+}

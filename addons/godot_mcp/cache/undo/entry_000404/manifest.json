@@ -1,0 +1,13 @@
+{
+  "args_summary": "write_file(path=res://enemies/hallucination/hallucination_chaser.tscn)",
+  "files": [
+    {
+      "backup": "res://addons/godot_mcp/cache/undo/entry_000404/files/enemies/hallucination/hallucination_chaser.tscn",
+      "kind": "snapshot",
+      "path": "res://enemies/hallucination/hallucination_chaser.tscn"
+    }
+  ],
+  "id": "000404",
+  "timestamp": 1796486431.0,
+  "tool": "write_file"
+}

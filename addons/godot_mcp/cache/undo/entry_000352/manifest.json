@@ -1,0 +1,12 @@
+{
+  "args_summary": "write_file(path=res://enemies/states/guard_state.gd)",
+  "files": [
+    {
+      "kind": "created",
+      "path": "res://enemies/states/guard_state.gd"
+    }
+  ],
+  "id": "000352",
+  "timestamp": 1796485022.0,
+  "tool": "write_file"
+}

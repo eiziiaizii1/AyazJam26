@@ -1,0 +1,8 @@
+PASS: 0 starts dance
+PASS: dance animation (dance)
+PASS: music playing
+PASS: moving stops dance (Run)
+PASS: music stopped
+PASS: dance again
+PASS: dash stops dance (Dash)
+PASS: 0 again stops dance

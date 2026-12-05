@@ -1,0 +1,13 @@
+{
+  "args_summary": "set_node_properties(scene_path=res://enemies/hallucination/hallucination_leaper.tscn, node_path=StateMachine/Leap)",
+  "files": [
+    {
+      "backup": "res://addons/godot_mcp/cache/undo/entry_000392/files/enemies/hallucination/hallucination_leaper.tscn",
+      "kind": "snapshot",
+      "path": "res://enemies/hallucination/hallucination_leaper.tscn"
+    }
+  ],
+  "id": "000392",
+  "timestamp": 1796486334.0,
+  "tool": "set_node_properties"
+}

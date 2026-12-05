@@ -2,8 +2,10 @@
 
 [ext_resource type="PackedScene" path="res://animals/animal.tscn" id="1_base"]
 [ext_resource type="SpriteFrames" path="res://animals/domuz_frames.tres" id="2_frames"]
+[ext_resource type="AudioStream" path="res://sfx/domuzSFX.mp3" id="3_voice"]
 
 [node name="Domuz" instance=ExtResource("1_base")]
+sounds = Array[AudioStream]([ExtResource("3_voice")])
 
 [node name="AnimatedSprite2D" parent="." index="0"]
 sprite_frames = ExtResource("2_frames")

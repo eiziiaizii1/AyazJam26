@@ -1,0 +1,12 @@
+{
+  "args_summary": "write_file(path=res://test/checkpoint_test.gd)",
+  "files": [
+    {
+      "kind": "created",
+      "path": "res://test/checkpoint_test.gd"
+    }
+  ],
+  "id": "000453",
+  "timestamp": 1796501386.0,
+  "tool": "write_file"
+}

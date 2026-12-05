@@ -25,7 +25,9 @@ func play(action: StringName, facing: Vector2 = Vector2.DOWN) -> void:
 	if not frames.has_animation(anim):
 		return
 	sprite.flip_h = flip
-	if sprite.animation != anim:
+	# Also start it if it's already selected but not running (e.g. a scene that starts on
+	# "walk" without autoplay). Finished one-shot animations are left alone.
+	if sprite.animation != anim or (not sprite.is_playing() and frames.get_animation_loop(anim)):
 		sprite.play(anim)
 
 

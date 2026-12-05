@@ -1,0 +1,13 @@
+{
+  "args_summary": "set_node_properties(scene_path=res://level_1.tscn, node_path=ElektronikKapi3)",
+  "files": [
+    {
+      "backup": "res://addons/godot_mcp/cache/undo/entry_000341/files/level_1.tscn",
+      "kind": "snapshot",
+      "path": "res://level_1.tscn"
+    }
+  ],
+  "id": "000341",
+  "timestamp": 1796483289.0,
+  "tool": "set_node_properties"
+}

@@ -1,0 +1,13 @@
+{
+  "args_summary": "edit_script",
+  "files": [
+    {
+      "backup": "res://addons/godot_mcp/cache/undo/entry_000354/files/enemies/chaser/chaser.tscn",
+      "kind": "snapshot",
+      "path": "res://enemies/chaser/chaser.tscn"
+    }
+  ],
+  "id": "000354",
+  "timestamp": 1796485038.0,
+  "tool": "edit_script"
+}

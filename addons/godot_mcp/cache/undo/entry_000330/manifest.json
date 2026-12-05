@@ -1,0 +1,13 @@
+{
+  "args_summary": "write_file(path=res://test/door_test.gd)",
+  "files": [
+    {
+      "backup": "res://addons/godot_mcp/cache/undo/entry_000330/files/test/door_test.gd",
+      "kind": "snapshot",
+      "path": "res://test/door_test.gd"
+    }
+  ],
+  "id": "000330",
+  "timestamp": 1796482333.0,
+  "tool": "write_file"
+}

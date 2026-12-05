@@ -1,0 +1,13 @@
+{
+  "args_summary": "delete_file(path=res://test/checkpoint_test_result.txt)",
+  "files": [
+    {
+      "backup": "res://addons/godot_mcp/cache/undo/entry_000476/files/test/checkpoint_test_result.txt",
+      "kind": "deleted",
+      "path": "res://test/checkpoint_test_result.txt"
+    }
+  ],
+  "id": "000476",
+  "timestamp": 1796501953.0,
+  "tool": "delete_file"
+}

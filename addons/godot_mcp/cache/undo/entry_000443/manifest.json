@@ -1,0 +1,12 @@
+{
+  "args_summary": "write_file(path=res://test/sound_test.gd)",
+  "files": [
+    {
+      "kind": "created",
+      "path": "res://test/sound_test.gd"
+    }
+  ],
+  "id": "000443",
+  "timestamp": 1796497106.0,
+  "tool": "write_file"
+}

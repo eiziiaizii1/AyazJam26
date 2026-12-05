@@ -2,7 +2,7 @@ extends Debuff
 ## Parkinson: the camera shakes while the player is moving.
 
 ## Shake size in world pixels (the camera is zoomed, so this looks bigger on screen).
-@export var strength: float = 1.2
+@export var strength: float = 0.5
 @export var min_speed: float = 5.0
 
 var _camera: Camera2D

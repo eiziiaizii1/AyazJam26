@@ -29,6 +29,7 @@ func enter(_previous: StringName) -> void:
 		enemy.collision_layer = 0
 		enemy.collision_mask = 0
 	enemy.animation.play(animation_name, enemy.movement.facing)
+	enemy.play_sound(&"LeapSound")
 
 
 func exit() -> void:

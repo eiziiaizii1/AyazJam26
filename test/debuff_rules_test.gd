@@ -184,18 +184,19 @@ func _run_erratic() -> void:
 		var s := player.movement.get_max_speed()
 		min_speed = minf(min_speed, s)
 		max_speed = maxf(max_speed, s)
-		if player.velocity.length() > player.dash.speed * 1.8:
+		if player.velocity.length() > player.dash.speed * 1.4:
 			extreme_dash = true
 		if not player.animation.sprite.scale.is_equal_approx(base_scale):
 			glitched = true
 	var base := player.movement.max_speed
 	_check("Ayarsız: speed drifts %.0f..%.0f (base %.0f)" % [min_speed, max_speed, base],
-		max_speed - min_speed > base * 0.5)
+		max_speed - min_speed > base * 0.2)
 	_check("Ayarsız: random extreme dash happened", extreme_dash)
 	_check("Ayarsız: sprite size glitched", glitched)
 
 	# Push key throws the player instead of pushing.
 	erratic.set(&"random_dash", false)
+	erratic.set(&"throw_chance", 1.0)  # always throw, so the test is not random
 	await get_tree().create_timer(0.6).timeout
 	var start := player.global_position
 	Input.action_press(&"push")

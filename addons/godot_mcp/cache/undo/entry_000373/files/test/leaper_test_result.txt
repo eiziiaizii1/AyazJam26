@@ -1,0 +1,28 @@
+started
+PASS: push ignores leaper
+PASS: push works on chaser (state Knockback, player (0.924007, 0.0), chaser (-22.25, 0.0), in danger true, caught false)
+PASS: contact does not catch
+PASS: landing on player catches
+PASS: landing away does not catch
+PASS: leaper blocks player (x=11.0)
+PASS: drone catches player
+PASS: drone stops
+PASS: chaser stops
+PASS: leaper stops
+PASS: drone stays on player (d=7.3)
+FAIL: chaser resumes
+PASS: drone restarts charge
+started
+PASS: push ignores leaper
+PASS: push works on chaser (state Knockback, player (0.924007, 0.0), chaser (-22.25, 0.0), in danger true, caught false)
+PASS: contact does not catch
+PASS: landing on player catches
+PASS: landing away does not catch
+PASS: leaper blocks player (x=11.0)
+PASS: drone catches player
+PASS: drone stops
+PASS: chaser stops
+PASS: leaper stops
+PASS: drone stays on player (d=7.3)
+PASS: chaser resumes
+PASS: drone restarts charge

@@ -11,8 +11,9 @@
 [ext_resource type="Script" uid="uid://b4jme2upih1rr" path="res://enemies/states/windup_state.gd" id="9_r"]
 [ext_resource type="Script" uid="uid://cgg00s6rlaf8g" path="res://enemies/states/dash_state.gd" id="10_r"]
 [ext_resource type="Script" uid="uid://cm44ukanpgimg" path="res://enemies/states/stop_state.gd" id="11_x5a4x"]
+[ext_resource type="Script" path="res://enemies/states/guard_state.gd" id="12_guard"]
 
-[node name="Drone" type="CharacterBody2D" unique_id=974357155 groups=["enemy"]]
+[node name="Drone" type="CharacterBody2D" unique_id=974357155]
 collision_layer = 4
 motion_mode = 1
 script = ExtResource("1_r")
@@ -21,7 +22,7 @@ script = ExtResource("1_r")
 texture_filter = 1
 scale = Vector2(0.5, 0.5)
 sprite_frames = ExtResource("6_r")
-animation = &"charge"
+animation = &"idle"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2104778528]
 shape = ExtResource("7_r")
@@ -45,7 +46,12 @@ script = ExtResource("8_r")
 
 [node name="StateMachine" type="Node" parent="." unique_id=232138848]
 script = ExtResource("5_r")
-initial_state = &"Charge"
+initial_state = &"Guard"
+
+[node name="Guard" type="Node" parent="StateMachine" unique_id=1355217551]
+script = ExtResource("12_guard")
+detect_range = 140.0
+next_state = &"Charge"
 
 [node name="Charge" type="Node" parent="StateMachine" unique_id=876798094]
 script = ExtResource("9_r")
@@ -59,6 +65,7 @@ blink = true
 
 [node name="Dash" type="Node" parent="StateMachine" unique_id=1659054254]
 script = ExtResource("10_r")
+speed = 147.0
 
 [node name="Stop" type="Node" parent="StateMachine" unique_id=1246269805]
 script = ExtResource("11_x5a4x")

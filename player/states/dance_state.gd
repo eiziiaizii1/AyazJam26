@@ -4,16 +4,21 @@ extends PlayerState
 
 @export var music: AudioStream = preload("res://sfx/fortinayti.mp3")
 @export var volume_db: float = -4.0
+## Hearing distance of the 2D music (pixels).
+@export var max_distance: float = 400.0
 
-var _player: AudioStreamPlayer
+var _player: AudioStreamPlayer2D
 
 
 func _ready() -> void:
-	_player = AudioStreamPlayer.new()
+	# A 2D sound must sit under the Player (a Node2D) to play from its position.
+	_player = AudioStreamPlayer2D.new()
+	_player.name = "DanceMusic"
 	_player.stream = music
 	_player.volume_db = volume_db
+	_player.max_distance = max_distance
 	_player.finished.connect(_on_music_finished)
-	add_child(_player)
+	owner.add_child.call_deferred(_player)
 
 
 func enter(_previous: StringName) -> void:

@@ -3,8 +3,10 @@ extends Debuff
 
 const SHADER := preload("res://debuffs/blind_vignette.gdshader")
 
-@export var radius: float = 0.16
-@export var softness: float = 0.1
+@export var radius: float = 0.24
+@export var softness: float = 0.16
+## How dark it gets outside the circle (0 = not at all, 1 = pitch black).
+@export_range(0.0, 1.0) var darkness: float = 0.8
 
 var _layer: CanvasLayer
 var _material: ShaderMaterial
@@ -20,6 +22,7 @@ func _on_apply() -> void:
 	_material.shader = SHADER
 	_material.set_shader_parameter(&"radius", radius)
 	_material.set_shader_parameter(&"softness", softness)
+	_material.set_shader_parameter(&"darkness", darkness)
 	rect.material = _material
 	_layer.add_child(rect)
 	add_child(_layer)

@@ -1,0 +1,9 @@
+PASS: start position is the first checkpoint ((-200.0, 0.0))
+PASS: opening the door saves a checkpoint there ((100.0, 0.0))
+PASS: caught (state Caught)
+PASS: caught sound plays
+PASS: still caught before the delay
+PASS: back at the door checkpoint after the delay ((100.0, 0.0))
+PASS: can move again (Idle)
+FAIL: enemy back at its start, calm (Guard at (430.0, 0.0))
+PASS: hidden enemy still hidden

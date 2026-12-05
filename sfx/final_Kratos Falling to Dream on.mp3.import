@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://twepdy40abci"
+path="res://.godot/imported/final_Kratos Falling to Dream on.mp3-55208fb7960d79ecb2dfb1cc635c0393.mp3str"
+
+[deps]
+
+source_file="res://sfx/final_Kratos Falling to Dream on.mp3"
+dest_files=["res://.godot/imported/final_Kratos Falling to Dream on.mp3-55208fb7960d79ecb2dfb1cc635c0393.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

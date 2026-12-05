@@ -44,7 +44,7 @@ script = ExtResource("1_2ieo8")
 texture_filter = 1
 scale = Vector2(0.5, 0.5)
 sprite_frames = ExtResource("12_frames")
-animation = &"caught"
+animation = &"idle"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=207562109]
 shape = ExtResource("13_body")
@@ -136,7 +136,7 @@ color = Color(0.8, 0.45, 0.6, 1)
 script = ExtResource("18_b8hi5")
 id = &"erratic"
 display_name = "Ayarsız"
-message = "Baban hiç ayarsızdı ve onun bu mirasını aldın."
+message = "Baban ayarsızdı ve onun bu mirasını aldın."
 hint = "Bedenin ne yapacağını kendi de bilmiyor."
 color = Color(0.45, 0.85, 0.85, 1)
 

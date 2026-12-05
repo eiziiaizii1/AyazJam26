@@ -1,0 +1,13 @@
+{
+  "args_summary": "write_file(path=res://animals/animal.tscn)",
+  "files": [
+    {
+      "backup": "res://addons/godot_mcp/cache/undo/entry_000429/files/animals/animal.tscn",
+      "kind": "snapshot",
+      "path": "res://animals/animal.tscn"
+    }
+  ],
+  "id": "000429",
+  "timestamp": 1796496991.0,
+  "tool": "write_file"
+}

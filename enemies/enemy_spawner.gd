@@ -44,6 +44,7 @@ func spawn() -> Node2D:
 	if t:
 		center = t.global_position
 	var enemy := enemy_scene.instantiate() as Node2D
+	enemy.set_meta(&"spawned", true)  # removed (not reset) when the player respawns
 	get_parent().add_child(enemy)
 	enemy.global_position = center + Vector2.RIGHT.rotated(randf() * TAU) * spawn_distance
 	_alive.append(enemy)

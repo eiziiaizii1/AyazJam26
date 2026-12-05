@@ -1,0 +1,13 @@
+{
+  "args_summary": "write_file(path=res://player/states/dance_state.gd)",
+  "files": [
+    {
+      "backup": "res://addons/godot_mcp/cache/undo/entry_000440/files/player/states/dance_state.gd",
+      "kind": "snapshot",
+      "path": "res://player/states/dance_state.gd"
+    }
+  ],
+  "id": "000440",
+  "timestamp": 1796497082.0,
+  "tool": "write_file"
+}

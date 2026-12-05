@@ -1,0 +1,13 @@
+{
+  "args_summary": "edit_script",
+  "files": [
+    {
+      "backup": "res://addons/godot_mcp/cache/undo/entry_000381/files/world/collectible.gd",
+      "kind": "snapshot",
+      "path": "res://world/collectible.gd"
+    }
+  ],
+  "id": "000381",
+  "timestamp": 1796486110.0,
+  "tool": "edit_script"
+}

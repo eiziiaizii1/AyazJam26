@@ -1,0 +1,13 @@
+{
+  "args_summary": "add_node(scene_path=res://enemies/chaser/chaser.tscn, node_name=Guard, node_type=Node)",
+  "files": [
+    {
+      "backup": "res://addons/godot_mcp/cache/undo/entry_000395/files/enemies/chaser/chaser.tscn",
+      "kind": "snapshot",
+      "path": "res://enemies/chaser/chaser.tscn"
+    }
+  ],
+  "id": "000395",
+  "timestamp": 1796486351.0,
+  "tool": "add_node"
+}

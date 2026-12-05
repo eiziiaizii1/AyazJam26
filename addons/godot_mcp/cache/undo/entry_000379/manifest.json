@@ -1,0 +1,13 @@
+{
+  "args_summary": "set_node_properties(scene_path=res://world/obstacles/elektronik_kapi.tscn, node_path=Prompt)",
+  "files": [
+    {
+      "backup": "res://addons/godot_mcp/cache/undo/entry_000379/files/world/obstacles/elektronik_kapi.tscn",
+      "kind": "snapshot",
+      "path": "res://world/obstacles/elektronik_kapi.tscn"
+    }
+  ],
+  "id": "000379",
+  "timestamp": 1796485824.0,
+  "tool": "set_node_properties"
+}

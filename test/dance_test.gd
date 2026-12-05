@@ -11,7 +11,7 @@ func _ready() -> void:
 	add_child(player)
 	await _frames(3)
 	var dance := player.state_machine.get_node(^"Dance")
-	var music: AudioStreamPlayer = dance.get_child(0)
+	var music: AudioStreamPlayer2D = player.get_node(^"DanceMusic")
 
 	await _press(&"dance")
 	_check("0 starts dance", player.state_machine.get_current_name() == &"Dance")

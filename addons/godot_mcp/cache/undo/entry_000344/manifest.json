@@ -1,0 +1,13 @@
+{
+  "args_summary": "delete_file(path=res://test/door_test_result.txt)",
+  "files": [
+    {
+      "backup": "res://addons/godot_mcp/cache/undo/entry_000344/files/test/door_test_result.txt",
+      "kind": "deleted",
+      "path": "res://test/door_test_result.txt"
+    }
+  ],
+  "id": "000344",
+  "timestamp": 1796483589.0,
+  "tool": "delete_file"
+}

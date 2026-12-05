@@ -1,0 +1,12 @@
+PASS: ElektronikKapi closed: solid, no prompt when far
+PASS: ElektronikKapi prompt shows near
+PASS: ElektronikKapi diag open=true frame=1 hits=[] prompt=false
+PASS: ElektronikKapi E opens it (frame 1, passable, prompt hidden)
+PASS: ElektronikKapi reward flew to player and was collected (2.10s)
+PASS: ElektronikKapi only one reward
+PASS: CitKapisi closed: solid, no prompt when far
+PASS: CitKapisi prompt shows near
+PASS: CitKapisi diag open=true frame=1 hits=[] prompt=false
+PASS: CitKapisi E opens it (frame 1, passable, prompt hidden)
+PASS: CitKapisi reward flew to player and was collected (2.12s)
+PASS: CitKapisi only one reward

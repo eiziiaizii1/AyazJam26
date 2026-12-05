@@ -13,7 +13,12 @@ sprite_frames = ExtResource("2_frames")
 animation = &"idle"
 
 [node name="Voice" type="AudioStreamPlayer2D" parent="."]
-max_distance = 300.0
+max_distance = 220.0
+attenuation = 1.5
+
+[node name="FrameVoice" type="AudioStreamPlayer2D" parent="."]
+max_distance = 220.0
+attenuation = 1.5
 
 [node name="SoundTimer" type="Timer" parent="."]
 one_shot = true

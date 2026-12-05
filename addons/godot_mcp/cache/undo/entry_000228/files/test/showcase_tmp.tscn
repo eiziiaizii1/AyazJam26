@@ -1,6 +1,0 @@
-[gd_scene format=3 uid="uid://bdbfnfb05gnn"]
-
-[ext_resource type="Script" uid="uid://c8gj18ncfnqhe" path="res://test/showcase_tmp.gd" id="1_k56mm"]
-
-[node name="ShowcaseTmp" type="Node2D" unique_id=769625307]
-script = ExtResource("1_k56mm")

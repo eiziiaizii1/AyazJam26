@@ -1,0 +1,12 @@
+{
+  "args_summary": "write_file(path=res://test/hallucination_anim_test.gd)",
+  "files": [
+    {
+      "kind": "created",
+      "path": "res://test/hallucination_anim_test.gd"
+    }
+  ],
+  "id": "000480",
+  "timestamp": 1796502391.0,
+  "tool": "write_file"
+}

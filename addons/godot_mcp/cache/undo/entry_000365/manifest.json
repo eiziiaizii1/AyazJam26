@@ -1,0 +1,12 @@
+{
+  "args_summary": "write_file(path=res://test/aggro_test.gd)",
+  "files": [
+    {
+      "kind": "created",
+      "path": "res://test/aggro_test.gd"
+    }
+  ],
+  "id": "000365",
+  "timestamp": 1796485096.0,
+  "tool": "write_file"
+}

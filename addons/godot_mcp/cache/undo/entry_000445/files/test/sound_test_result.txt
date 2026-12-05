@@ -1,0 +1,8 @@
+PASS: animal sounds set (fok 1, koyun 1, domuz 1)
+PASS: fok slap plays on the belly-slap frame (frame 2)
+PASS: animal voices are 2D
+PASS: footsteps while walking
+PASS: footsteps stop when standing
+PASS: Topal music plays when Topal is received
+PASS: leaper jump sound
+PASS: chaser catch sound (caught true)

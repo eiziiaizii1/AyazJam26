@@ -1,0 +1,13 @@
+{
+  "args_summary": "edit_script",
+  "files": [
+    {
+      "backup": "res://addons/godot_mcp/cache/undo/entry_000417/files/debuffs/erratic_debuff.gd",
+      "kind": "snapshot",
+      "path": "res://debuffs/erratic_debuff.gd"
+    }
+  ],
+  "id": "000417",
+  "timestamp": 1796487565.0,
+  "tool": "edit_script"
+}

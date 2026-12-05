@@ -15,8 +15,14 @@ extends Node
 ## Wheel slice color.
 @export var color: Color = Color.GRAY
 
+@export_group("Sound")
+## Played once (from the player, 2D) when this debuff is received. Empty = silent.
+@export var apply_sound: AudioStream
+@export var apply_sound_volume_db: float = 0.0
+
 var active: bool = false
 var player: Player
+var _sound: AudioStreamPlayer2D
 
 
 func _ready() -> void:
@@ -29,6 +35,7 @@ func apply(target: Player) -> void:
 	player = target
 	active = true
 	_on_apply()
+	_play_apply_sound()
 	set_process(true)
 
 
@@ -37,6 +44,8 @@ func remove() -> void:
 		return
 	set_process(false)
 	_on_remove()
+	if is_instance_valid(_sound):
+		_sound.queue_free()
 	active = false
 
 
@@ -46,3 +55,16 @@ func _on_apply() -> void:
 
 func _on_remove() -> void:
 	pass
+
+
+func _play_apply_sound() -> void:
+	if apply_sound == null:
+		return
+	# Child of the player so the 2D sound comes from where the player is.
+	_sound = AudioStreamPlayer2D.new()
+	_sound.stream = apply_sound
+	_sound.volume_db = apply_sound_volume_db
+	_sound.process_mode = Node.PROCESS_MODE_ALWAYS  # plays even while the wheel pauses the game
+	_sound.finished.connect(_sound.queue_free)
+	player.add_child(_sound)
+	_sound.play()

@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://7v0sdnipyhjq"
+path="res://.godot/imported/Topal (trimmed).mp3-f77504217febf8e6d535658cc05f84be.mp3str"
+
+[deps]
+
+source_file="res://sfx/Topal (trimmed).mp3"
+dest_files=["res://.godot/imported/Topal (trimmed).mp3-f77504217febf8e6d535658cc05f84be.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

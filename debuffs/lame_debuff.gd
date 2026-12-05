@@ -21,6 +21,11 @@ enum PullSide { RANDOM, LEFT, RIGHT }
 ## Small hop on each step, in pixels.
 @export var bob_height: float = 1.5
 
+func _init() -> void:
+	# Default sound for this debuff (can be changed in the Inspector, Sound group).
+	apply_sound = preload("res://sfx/Topal (trimmed).mp3")
+
+
 ## -1 = pulls left, +1 = pulls right (relative to the walking direction).
 var side: float = 1.0
 var _phase: float = 0.0
