@@ -1,0 +1,59 @@
+[gd_scene format=3 uid="uid://b0hfgfw77rqje"]
+
+[ext_resource type="Script" uid="uid://y6i1m6eyaen6" path="res://ui/outro/outro.gd" id="1_outro"]
+[ext_resource type="Texture2D" uid="uid://h2wbpnmae0o6" path="res://images/outro_img1.png" id="2_img1"]
+[ext_resource type="Texture2D" uid="uid://b78yvip2uxpn8" path="res://images/outro_img2.png" id="3_img2"]
+[ext_resource type="AudioStream" uid="uid://twepdy40abci" path="res://sfx/final_Kratos Falling to Dream on.mp3" id="4_music"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_end"]
+line_spacing = 8.0
+font_size = 32
+
+[node name="Outro" type="CanvasLayer" unique_id=872842840]
+layer = 50
+script = ExtResource("1_outro")
+
+[node name="Black" type="ColorRect" parent="." unique_id=1212607348]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="Image1" type="TextureRect" parent="." unique_id=234899435]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_img1")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Image2" type="TextureRect" parent="." unique_id=2117051176]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("3_img2")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="EndText" type="Label" parent="." unique_id=707320675]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 120.0
+offset_right = -120.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Babamın eli omzumda olsun, varsın tüm dünya karşımda dursun..."
+label_settings = SubResource("LabelSettings_end")
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="Music" type="AudioStreamPlayer" parent="." unique_id=1005573275]
+stream = ExtResource("4_music")

@@ -1,0 +1,12 @@
+{
+  "args_summary": "write_file(path=res://build/web/.gitkeep)",
+  "files": [
+    {
+      "kind": "created",
+      "path": "res://build/web/.gitkeep"
+    }
+  ],
+  "id": "000665",
+  "timestamp": 1796528658.0,
+  "tool": "write_file"
+}

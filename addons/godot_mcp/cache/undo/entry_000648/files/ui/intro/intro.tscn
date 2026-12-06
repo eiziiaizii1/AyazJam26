@@ -1,0 +1,167 @@
+[gd_scene format=3 uid="uid://cbr2dflfh8nv2"]
+
+[ext_resource type="Script" uid="uid://bd51m2vocn61y" path="res://ui/intro/intro.gd" id="1_intro"]
+[ext_resource type="Texture2D" uid="uid://c6l62s60wr0wj" path="res://images/intro_img.png" id="2_img"]
+[ext_resource type="Script" uid="uid://cp46blugvinbw" path="res://ui/intro/blink.gd" id="3_blink"]
+[ext_resource type="AudioStream" uid="uid://bxm83pafdxktc" path="res://sfx/cursed_ses_1.mp3" id="4_70l5b"]
+[ext_resource type="AudioStream" uid="uid://s4knykm8g3o0" path="res://sfx/cursed_ses_2.mp3" id="5_5kowt"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_prompt"]
+font_size = 24
+outline_size = 8
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_story"]
+line_spacing = 8.0
+font_size = 32
+
+[node name="Intro" type="Control" unique_id=967149017]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_intro")
+
+[node name="Background" type="ColorRect" parent="." unique_id=753046968]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="Pages" type="Control" parent="." unique_id=298093930]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="IntroImagePage" type="Control" parent="Pages" unique_id=2026971633]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Image" type="TextureRect" parent="Pages/IntroImagePage" unique_id=874650402]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_img")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Prompt" type="Label" parent="Pages/IntroImagePage" unique_id=1899225229]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -70.0
+offset_bottom = -30.0
+grow_horizontal = 2
+grow_vertical = 0
+text = "Devam etmek için E'ye bas"
+label_settings = SubResource("LabelSettings_prompt")
+horizontal_alignment = 1
+vertical_alignment = 1
+script = ExtResource("3_blink")
+
+[node name="StoryPage" type="Control" parent="Pages" unique_id=142552622]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="StoryText" type="Label" parent="Pages/StoryPage" unique_id=232375358]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 140.0
+offset_top = 80.0
+offset_right = -140.0
+offset_bottom = -110.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Babanın kumar borcunu ödemek istemediğini hepimiz biliyoruz Şerrafettin."
+label_settings = SubResource("LabelSettings_story")
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="Prompt" type="Label" parent="Pages/StoryPage" unique_id=1850947203]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -70.0
+offset_bottom = -30.0
+grow_horizontal = 2
+grow_vertical = 0
+text = "Devam etmek için E'ye bas"
+label_settings = SubResource("LabelSettings_prompt")
+horizontal_alignment = 1
+vertical_alignment = 1
+script = ExtResource("3_blink")
+
+[node name="StoryVoice" type="AudioStreamPlayer" parent="Pages/StoryPage" unique_id=1678654480]
+stream = ExtResource("4_70l5b")
+volume_db = 10.0
+
+[node name="StoryPage2" type="Control" parent="Pages" unique_id=938755591]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="StoryText" type="Label" parent="Pages/StoryPage2" unique_id=1165712806]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 140.0
+offset_top = 80.0
+offset_right = -140.0
+offset_bottom = -110.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Alçak babandan kalan aşağılık genlerine rağmen, bakalım tefecinin kirli ellerinden kaçabilecek misin!!?!"
+label_settings = SubResource("LabelSettings_story")
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="Prompt" type="Label" parent="Pages/StoryPage2" unique_id=1566839829]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -70.0
+offset_bottom = -30.0
+grow_horizontal = 2
+grow_vertical = 0
+text = "Başlamak için E'ye bas"
+label_settings = SubResource("LabelSettings_prompt")
+horizontal_alignment = 1
+vertical_alignment = 1
+script = ExtResource("3_blink")
+
+[node name="StoryVoice" type="AudioStreamPlayer" parent="Pages/StoryPage2" unique_id=914453253]
+stream = ExtResource("5_5kowt")
+volume_db = 10.0

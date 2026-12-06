@@ -230,15 +230,15 @@ func wheel_stopped(layer: CanvasLayer, center: Vector2) -> void:
 	p.lifetime = 2.2
 	p.direction = Vector2.UP
 	p.spread = 70.0
-	p.initial_velocity_min = 250.0
-	p.initial_velocity_max = 520.0
-	p.gravity = Vector2(0, 600)
+	p.initial_velocity_min = 420.0
+	p.initial_velocity_max = 870.0
+	p.gravity = Vector2(0, 1000)
 	p.angular_velocity_min = -360.0
 	p.angular_velocity_max = 360.0
-	p.scale_amount_min = 5.0
-	p.scale_amount_max = 9.0
-	p.damping_min = 40.0
-	p.damping_max = 90.0
+	p.scale_amount_min = 8.0
+	p.scale_amount_max = 15.0
+	p.damping_min = 70.0
+	p.damping_max = 150.0
 	var colors := Gradient.new()
 	colors.offsets = PackedFloat32Array([0.0, 0.2, 0.4, 0.6, 0.8, 1.0])
 	colors.colors = PackedColorArray([Color("ff4d6d"), Color("ffd166"), Color("06d6a0"),
@@ -250,7 +250,7 @@ func wheel_stopped(layer: CanvasLayer, center: Vector2) -> void:
 	p.color_ramp = fade
 	p.process_mode = Node.PROCESS_MODE_ALWAYS
 	layer.add_child(p)
-	p.position = center + Vector2(0, -60)
+	p.position = center + Vector2(0, -100)
 	p.emitting = true
 	_free_after(p, p.lifetime + 0.3)
 

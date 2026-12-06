@@ -149,7 +149,7 @@ func _place_prompt() -> void:
 		top = minf((xf * r.position).y, (xf * r.end).y)
 	var screen := get_viewport().get_canvas_transform() * Vector2(global_position.x, top)
 	label.size = label.get_minimum_size()
-	label.position = (screen - Vector2(label.size.x * 0.5, label.size.y + 6.0)).round()
+	label.position = (screen - Vector2(label.size.x * 0.5, label.size.y + 10.0)).round()
 
 
 func _apply() -> void:

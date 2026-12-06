@@ -6,8 +6,8 @@
 [ext_resource type="AudioStream" uid="uid://twepdy40abci" path="res://sfx/final_Kratos Falling to Dream on.mp3" id="4_music"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_end"]
-line_spacing = 8.0
-font_size = 32
+line_spacing = 14.0
+font_size = 48
 
 [node name="Outro" type="CanvasLayer" unique_id=872842840]
 layer = 50
@@ -45,8 +45,8 @@ stretch_mode = 5
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = 120.0
-offset_right = -120.0
+offset_left = 200.0
+offset_right = -200.0
 grow_horizontal = 2
 grow_vertical = 2
 text = "Babamın eli omzumda olsun, varsın tüm dünya karşımda dursun..."

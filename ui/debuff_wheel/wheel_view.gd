@@ -3,12 +3,12 @@ extends Node2D
 ## Slice i covers angles [i * step, (i + 1) * step] (0 = right, clockwise).
 ## The frame around it (slot çerçevesi) is a separate Sprite2D that doesn't spin.
 
-@export var radius: float = 143.0
+@export var radius: float = 228.0
 @export var font: Font = preload("res://fonts/Contra.ttf")
 ## Contra is an 8px pixel font: multiples of 8 look sharpest (8, 16, 24...).
 ## Long names shrink automatically so they fit in their slice.
-@export var font_size: int = 16
-@export var min_font_size: int = 8
+@export var font_size: int = 24
+@export var min_font_size: int = 12
 @export var text_color: Color = Color.BLACK
 @export var separator_color: Color = Color(0, 0, 0, 0.6)
 ## With only one debuff left: how many light/dark stripe pairs, and how much darker
@@ -97,7 +97,7 @@ func _draw() -> void:
 		for k in 25:
 			points.append(Vector2.RIGHT.rotated(a0 + step * k / 24.0) * radius)
 		draw_colored_polygon(points, _slices[i]["color"])
-		draw_line(Vector2.ZERO, Vector2.RIGHT.rotated(a0) * radius, separator_color, 2.0)
+		draw_line(Vector2.ZERO, Vector2.RIGHT.rotated(a0) * radius, separator_color, 3.0)
 	if _highlight >= 0 and _highlight < n:
 		_draw_highlight(_highlight * step, step)
 	for i in n:

@@ -1,0 +1,13 @@
+{
+  "args_summary": "write_file(path=res://ui/debuff_wheel/wheel_pointer.gd)",
+  "files": [
+    {
+      "backup": "res://addons/godot_mcp/cache/undo/entry_000653/files/ui/debuff_wheel/wheel_pointer.gd",
+      "kind": "snapshot",
+      "path": "res://ui/debuff_wheel/wheel_pointer.gd"
+    }
+  ],
+  "id": "000653",
+  "timestamp": 1796528605.0,
+  "tool": "write_file"
+}

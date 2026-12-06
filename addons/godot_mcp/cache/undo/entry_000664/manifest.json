@@ -1,0 +1,12 @@
+{
+  "args_summary": "write_file(path=res://build/.gdignore)",
+  "files": [
+    {
+      "kind": "created",
+      "path": "res://build/.gdignore"
+    }
+  ],
+  "id": "000664",
+  "timestamp": 1796528658.0,
+  "tool": "write_file"
+}

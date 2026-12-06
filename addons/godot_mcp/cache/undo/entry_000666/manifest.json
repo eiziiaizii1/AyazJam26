@@ -1,0 +1,12 @@
+{
+  "args_summary": "write_file(path=res://export_presets.cfg)",
+  "files": [
+    {
+      "kind": "created",
+      "path": "res://export_presets.cfg"
+    }
+  ],
+  "id": "000666",
+  "timestamp": 1796528668.0,
+  "tool": "write_file"
+}

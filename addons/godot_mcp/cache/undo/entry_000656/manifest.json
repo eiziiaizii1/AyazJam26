@@ -1,0 +1,13 @@
+{
+  "args_summary": "write_file(path=res://world/obstacles/elektronik_kapi.tscn)",
+  "files": [
+    {
+      "backup": "res://addons/godot_mcp/cache/undo/entry_000656/files/world/obstacles/elektronik_kapi.tscn",
+      "kind": "snapshot",
+      "path": "res://world/obstacles/elektronik_kapi.tscn"
+    }
+  ],
+  "id": "000656",
+  "timestamp": 1796528628.0,
+  "tool": "write_file"
+}

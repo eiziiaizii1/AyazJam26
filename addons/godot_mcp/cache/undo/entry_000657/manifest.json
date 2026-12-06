@@ -1,0 +1,13 @@
+{
+  "args_summary": "write_file(path=res://world/obstacles/cit_kapisi.tscn)",
+  "files": [
+    {
+      "backup": "res://addons/godot_mcp/cache/undo/entry_000657/files/world/obstacles/cit_kapisi.tscn",
+      "kind": "snapshot",
+      "path": "res://world/obstacles/cit_kapisi.tscn"
+    }
+  ],
+  "id": "000657",
+  "timestamp": 1796528629.0,
+  "tool": "write_file"
+}

@@ -23,25 +23,25 @@ color = Color(0.05, 0.02, 0.03, 0.72)
 [node name="Title" type="Label" parent="."]
 anchors_preset = 10
 anchor_right = 1.0
-offset_top = 24.0
-offset_bottom = 72.0
+offset_top = 40.0
+offset_bottom = 120.0
 grow_horizontal = 2
 theme_override_colors/font_color = Color(1, 0.85, 0.4, 1)
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
-theme_override_constants/outline_size = 8
-theme_override_font_sizes/font_size = 40
+theme_override_constants/outline_size = 14
+theme_override_font_sizes/font_size = 64
 text = "KALITSAL DEBUFF ÇARKI"
 horizontal_alignment = 1
 
 [node name="Center" type="Node2D" parent="."]
-position = Vector2(576, 305)
+position = Vector2(960, 507)
 
 [node name="Wheel" type="Node2D" parent="Center"]
 script = ExtResource("2_view")
 
 [node name="Frame" type="Sprite2D" parent="Center"]
 texture_filter = 1
-scale = Vector2(5, 5)
+scale = Vector2(8, 8)
 texture = ExtResource("4_frame")
 
 [node name="Pointer" type="Node2D" parent="Center"]
@@ -52,16 +52,16 @@ anchors_preset = 12
 anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = 40.0
-offset_top = -128.0
-offset_right = -40.0
-offset_bottom = -72.0
+offset_left = 67.0
+offset_top = -213.0
+offset_right = -67.0
+offset_bottom = -120.0
 grow_horizontal = 2
 grow_vertical = 0
 theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
-theme_override_constants/outline_size = 8
-theme_override_font_sizes/font_size = 24
+theme_override_constants/outline_size = 14
+theme_override_font_sizes/font_size = 40
 horizontal_alignment = 1
 vertical_alignment = 2
 autowrap_mode = 3
@@ -71,16 +71,16 @@ anchors_preset = 12
 anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = 40.0
-offset_top = -64.0
-offset_right = -40.0
-offset_bottom = -36.0
+offset_left = 67.0
+offset_top = -107.0
+offset_right = -67.0
+offset_bottom = -60.0
 grow_horizontal = 2
 grow_vertical = 0
 theme_override_colors/font_color = Color(1, 0.8, 0.55, 1)
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
-theme_override_constants/outline_size = 6
-theme_override_font_sizes/font_size = 16
+theme_override_constants/outline_size = 10
+theme_override_font_sizes/font_size = 24
 horizontal_alignment = 1
 autowrap_mode = 3
 
@@ -90,16 +90,16 @@ anchor_left = 1.0
 anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = -220.0
-offset_top = -36.0
-offset_right = -16.0
-offset_bottom = -12.0
+offset_left = -367.0
+offset_top = -60.0
+offset_right = -27.0
+offset_bottom = -20.0
 grow_horizontal = 0
 grow_vertical = 0
 theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
-theme_override_constants/outline_size = 6
-theme_override_font_sizes/font_size = 16
+theme_override_constants/outline_size = 10
+theme_override_font_sizes/font_size = 24
 text = "E'YE BAS"
 horizontal_alignment = 2
 vertical_alignment = 2

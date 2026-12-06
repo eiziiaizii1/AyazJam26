@@ -1,0 +1,12 @@
+{
+  "args_summary": "write_file(path=res://build_setup.gd)",
+  "files": [
+    {
+      "kind": "created",
+      "path": "res://build_setup.gd"
+    }
+  ],
+  "id": "000662",
+  "timestamp": 1796528656.0,
+  "tool": "write_file"
+}
