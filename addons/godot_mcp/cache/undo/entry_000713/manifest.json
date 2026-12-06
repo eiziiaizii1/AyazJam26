@@ -1,0 +1,12 @@
+{
+  "args_summary": "write_file(path=res://test/dance_slow_test.gd)",
+  "files": [
+    {
+      "kind": "created",
+      "path": "res://test/dance_slow_test.gd"
+    }
+  ],
+  "id": "000713",
+  "timestamp": 1796544328.0,
+  "tool": "write_file"
+}

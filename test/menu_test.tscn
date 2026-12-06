@@ -1,0 +1,7 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://test/menu_test.gd" id="1_t"]
+
+[node name="MenuTest" type="Node"]
+process_mode = 3
+script = ExtResource("1_t")

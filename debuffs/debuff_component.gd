@@ -62,7 +62,33 @@ func get_debuff(id: StringName) -> Debuff:
 ## Random debuff from the pool (does not apply it). null when the pool is empty.
 func pick_from_pool() -> Debuff:
 	var pool := get_pool()
-	return null if pool.is_empty() else pool.pick_random()
+	if pool.is_empty():
+		return null
+	# Weighted by each debuff's chance_multiplier (set in the Inspector).
+	var total := 0.0
+	for d in pool:
+		total += maxf(d.chance_multiplier, 0.0)
+	if total <= 0.0:
+		return pool.pick_random()  # every remaining one is 0: pick any so the wheel still works
+	var roll := randf() * total
+	for d in pool:
+		roll -= maxf(d.chance_multiplier, 0.0)
+		if roll < 0.0:
+			return d
+	return pool.back()
+
+
+## Chance (0-1) that the next spin picks `debuff`, given the current pool.
+func get_chance(debuff: Debuff) -> float:
+	var pool := get_pool()
+	if not pool.has(debuff):
+		return 0.0
+	var total := 0.0
+	for d in pool:
+		total += maxf(d.chance_multiplier, 0.0)
+	if total <= 0.0:
+		return 1.0 / pool.size()
+	return maxf(debuff.chance_multiplier, 0.0) / total
 
 
 ## Applies a debuff and removes it from the pool for good. False if it was already received.

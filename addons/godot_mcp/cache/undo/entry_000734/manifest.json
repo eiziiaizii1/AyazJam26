@@ -1,0 +1,13 @@
+{
+  "args_summary": "instance_scene(scene_path=res://ui/main_menu/main_menu.tscn, node_name=MenuStage)",
+  "files": [
+    {
+      "backup": "res://addons/godot_mcp/cache/undo/entry_000734/files/ui/main_menu/main_menu.tscn",
+      "kind": "snapshot",
+      "path": "res://ui/main_menu/main_menu.tscn"
+    }
+  ],
+  "id": "000734",
+  "timestamp": 1796548594.0,
+  "tool": "instance_scene"
+}

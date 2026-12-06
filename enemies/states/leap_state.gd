@@ -44,7 +44,7 @@ func physics_update(delta: float) -> void:
 	_time += delta
 	var t := clampf(_time / duration, 0.0, 1.0)
 	enemy.animation.sprite.position.y = -sin(t * PI) * hop_height
-	enemy.velocity = _velocity
+	enemy.velocity = _velocity * enemy.time_scale
 	enemy.move_and_slide()
 	if t >= 1.0:
 		_land()

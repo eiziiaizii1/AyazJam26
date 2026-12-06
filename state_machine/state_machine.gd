@@ -1,6 +1,8 @@
 class_name StateMachine
 extends Node
 ## Generic state machine. Every child that extends State is registered by its node name.
+## If the owner has a `time_scale` property (enemies), states get a scaled delta,
+## so that owner can run slower or faster than the rest of the game.
 
 signal state_changed(from: StringName, to: StringName)
 
@@ -23,12 +25,12 @@ func _ready() -> void:
 
 func _process(delta: float) -> void:
 	if current:
-		current.update(delta)
+		current.update(delta * _time_scale())
 
 
 func _physics_process(delta: float) -> void:
 	if current:
-		current.physics_update(delta)
+		current.physics_update(delta * _time_scale())
 
 
 func change_to(state_name: StringName) -> void:
@@ -50,3 +52,9 @@ func has_state(state_name: StringName) -> bool:
 
 func get_current_name() -> StringName:
 	return current.name if current else &""
+
+
+func _time_scale() -> float:
+	if owner and &"time_scale" in owner:
+		return owner.time_scale
+	return 1.0

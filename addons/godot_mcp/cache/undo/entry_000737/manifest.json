@@ -1,0 +1,13 @@
+{
+  "args_summary": "write_file(path=res://ui/main_menu/menu_stage.tscn)",
+  "files": [
+    {
+      "backup": "res://addons/godot_mcp/cache/undo/entry_000737/files/ui/main_menu/menu_stage.tscn",
+      "kind": "snapshot",
+      "path": "res://ui/main_menu/menu_stage.tscn"
+    }
+  ],
+  "id": "000737",
+  "timestamp": 1796549050.0,
+  "tool": "write_file"
+}

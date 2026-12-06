@@ -1,0 +1,13 @@
+{
+  "args_summary": "delete_file(path=res://test/pause_preview.gd)",
+  "files": [
+    {
+      "backup": "res://addons/godot_mcp/cache/undo/entry_000694/files/test/pause_preview.gd",
+      "kind": "deleted",
+      "path": "res://test/pause_preview.gd"
+    }
+  ],
+  "id": "000694",
+  "timestamp": 1796543125.0,
+  "tool": "delete_file"
+}

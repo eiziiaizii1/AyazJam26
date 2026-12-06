@@ -1,0 +1,13 @@
+{
+  "args_summary": "set_node_properties(scene_path=res://ui/main_menu/main_menu.tscn, node_path=Title)",
+  "files": [
+    {
+      "backup": "res://addons/godot_mcp/cache/undo/entry_000682/files/ui/main_menu/main_menu.tscn",
+      "kind": "snapshot",
+      "path": "res://ui/main_menu/main_menu.tscn"
+    }
+  ],
+  "id": "000682",
+  "timestamp": 1796541981.0,
+  "tool": "set_node_properties"
+}

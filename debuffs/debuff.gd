@@ -17,6 +17,9 @@ const MUSIC_GROUP := &"debuff_music"
 @export var hint: String = ""
 ## Wheel slice color.
 @export var color: Color = Color.GRAY
+## How likely the wheel picks this debuff compared to the others.
+## 1 = normal, 2 = twice as likely, 0.5 = half as likely, 0 = never (while others can come).
+@export_range(0.0, 10.0, 0.05, "or_greater") var chance_multiplier: float = 1.0
 
 @export_group("Sound")
 ## Played (from the player, 2D) when this debuff is received. Empty = silent.

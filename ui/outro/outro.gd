@@ -2,7 +2,8 @@ extends CanvasLayer
 ## Ending. Runs as an autoload (always present), so levels need no extra setup:
 ## it finds a node named `zone_name` (FinalZone) in the current scene and watches its Area2D.
 ## When the player steps in: the whole game freezes, the final music starts, then
-## picture 1 -> picture 2 -> the closing text on black. The game quits when the music ends.
+## picture 1 -> picture 2 -> the closing text on black. When the music ends it goes
+## back to the main menu.
 ## Pictures, text, times and music are set on the nodes of outro.tscn in the editor.
 
 ## Name of the node in the level that marks the end.
@@ -12,8 +13,10 @@ extends CanvasLayer
 @export var image2_time: float = 7.0
 ## Fade between steps (seconds).
 @export var fade_time: float = 0.8
-## Close the game when the music finishes.
-@export var quit_when_music_ends: bool = true
+## Go back to the main menu when the music finishes.
+@export var menu_when_music_ends: bool = true
+## The main menu scene.
+@export_file("*.tscn") var menu_scene: String = "res://ui/main_menu/main_menu.tscn"
 
 var _scene: Node
 var _started: bool = false
@@ -21,14 +24,17 @@ var _started: bool = false
 @onready var image1: CanvasItem = $Image1
 @onready var image2: CanvasItem = $Image2
 @onready var end_text: CanvasItem = $EndText
+## Picture shown behind the closing text (optional).
+@onready var end_image: CanvasItem = get_node_or_null(^"EndImage")
 @onready var black: CanvasItem = $Black
 @onready var music: AudioStreamPlayer = $Music
 
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS  # keeps running while the game is frozen
-	for c: CanvasItem in [black, image1, image2, end_text]:
-		c.visible = false
+	for c: CanvasItem in [black, image1, image2, end_text, end_image]:
+		if c:
+			c.visible = false
 	music.finished.connect(_on_music_finished)
 
 
@@ -86,6 +92,8 @@ func play_ending() -> void:
 	t.tween_interval(fade_time + image2_time)
 	t.tween_callback(_fade_out.bind(image2))
 	t.tween_interval(fade_time)
+	if end_image:
+		t.tween_callback(_fade_in.bind(end_image))
 	t.tween_callback(_fade_in.bind(end_text))
 
 
@@ -100,5 +108,33 @@ func _fade_out(item: CanvasItem) -> void:
 
 
 func _on_music_finished() -> void:
-	if _started and quit_when_music_ends:
-		get_tree().quit()
+	if _started and menu_when_music_ends:
+		return_to_menu()
+
+
+## Fades out the ending, resets everything it changed, and opens the main menu.
+func return_to_menu() -> void:
+	var t := create_tween().set_parallel()
+	t.tween_property(end_text, "modulate:a", 0.0, fade_time)
+	if end_image:
+		t.tween_property(end_image, "modulate:a", 0.0, fade_time)
+	await t.finished
+	music.stop()
+	_started = false
+	_scene = null
+	get_tree().paused = false
+	Engine.time_scale = 1.0
+	AudioServer.playback_speed_scale = 1.0
+	var fx := get_node_or_null(^"/root/PostFX")
+	if fx and fx.has_method(&"set_tv"):
+		fx.call(&"set_tv", false, true)
+	get_tree().change_scene_to_file(menu_scene)
+	await get_tree().process_frame
+	await get_tree().process_frame
+	# Uncover the menu.
+	for c: CanvasItem in [image1, image2, end_text, end_image]:
+		if c:
+			c.visible = false
+	var t2 := create_tween()
+	t2.tween_property(black, "modulate:a", 0.0, fade_time)
+	t2.tween_callback(func(): black.visible = false)

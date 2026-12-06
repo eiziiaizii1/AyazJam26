@@ -1,0 +1,12 @@
+{
+  "args_summary": "write_file(path=res://test/pause_preview.tscn)",
+  "files": [
+    {
+      "kind": "created",
+      "path": "res://test/pause_preview.tscn"
+    }
+  ],
+  "id": "000693",
+  "timestamp": 1796543109.0,
+  "tool": "write_file"
+}

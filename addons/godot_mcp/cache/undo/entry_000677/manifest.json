@@ -1,0 +1,13 @@
+{
+  "args_summary": "write_file(path=res://ui/outro/outro.gd)",
+  "files": [
+    {
+      "backup": "res://addons/godot_mcp/cache/undo/entry_000677/files/ui/outro/outro.gd",
+      "kind": "snapshot",
+      "path": "res://ui/outro/outro.gd"
+    }
+  ],
+  "id": "000677",
+  "timestamp": 1796541217.0,
+  "tool": "write_file"
+}

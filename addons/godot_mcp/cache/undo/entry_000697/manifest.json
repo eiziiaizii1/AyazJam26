@@ -1,0 +1,13 @@
+{
+  "args_summary": "edit_script",
+  "files": [
+    {
+      "backup": "res://addons/godot_mcp/cache/undo/entry_000697/files/debuffs/debuff_component.gd",
+      "kind": "snapshot",
+      "path": "res://debuffs/debuff_component.gd"
+    }
+  ],
+  "id": "000697",
+  "timestamp": 1796543308.0,
+  "tool": "edit_script"
+}

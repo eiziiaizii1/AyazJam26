@@ -1,0 +1,12 @@
+{
+  "args_summary": "write_file(path=res://ui/main_menu/menu_stage.gd)",
+  "files": [
+    {
+      "kind": "created",
+      "path": "res://ui/main_menu/menu_stage.gd"
+    }
+  ],
+  "id": "000732",
+  "timestamp": 1796548587.0,
+  "tool": "write_file"
+}

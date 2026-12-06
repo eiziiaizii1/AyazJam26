@@ -1,0 +1,13 @@
+{
+  "args_summary": "delete_file(path=res://test/outro_preview.tscn)",
+  "files": [
+    {
+      "backup": "res://addons/godot_mcp/cache/undo/entry_000731/files/test/outro_preview.tscn",
+      "kind": "deleted",
+      "path": "res://test/outro_preview.tscn"
+    }
+  ],
+  "id": "000731",
+  "timestamp": 1796548135.0,
+  "tool": "delete_file"
+}

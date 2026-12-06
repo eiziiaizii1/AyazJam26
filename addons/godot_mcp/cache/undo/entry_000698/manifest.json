@@ -1,0 +1,12 @@
+{
+  "args_summary": "write_file(path=res://test/chance_test.gd)",
+  "files": [
+    {
+      "kind": "created",
+      "path": "res://test/chance_test.gd"
+    }
+  ],
+  "id": "000698",
+  "timestamp": 1796543309.0,
+  "tool": "write_file"
+}

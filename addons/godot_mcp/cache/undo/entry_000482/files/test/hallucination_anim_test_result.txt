@@ -1,2 +1,0 @@
-PASS: fake chaser walk animates (walk, playing true, frames seen [0, 1])
-PASS: real chaser walk still animates (frames seen [0, 1])

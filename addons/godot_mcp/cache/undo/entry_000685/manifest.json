@@ -1,0 +1,13 @@
+{
+  "args_summary": "remove_node(scene_path=res://ui/main_menu/main_menu.tscn, node_path=Hint)",
+  "files": [
+    {
+      "backup": "res://addons/godot_mcp/cache/undo/entry_000685/files/ui/main_menu/main_menu.tscn",
+      "kind": "snapshot",
+      "path": "res://ui/main_menu/main_menu.tscn"
+    }
+  ],
+  "id": "000685",
+  "timestamp": 1796542596.0,
+  "tool": "remove_node"
+}

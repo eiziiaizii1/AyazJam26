@@ -33,7 +33,7 @@
 [ext_resource type="Script" uid="uid://c8rbo0tkgusr1" path="res://debuffs/inheritance_roulette.gd" id="29_roulette"]
 [ext_resource type="Script" uid="uid://b0ubt45ryfise" path="res://feedback/dash_flash.gd" id="30_flash"]
 [ext_resource type="Script" uid="uid://804e5817gu3k" path="res://player/states/dance_state.gd" id="31_dance"]
-[ext_resource type="Script" path="res://debuffs/vertigo_debuff.gd" id="32_vertigo"]
+[ext_resource type="Script" uid="uid://3b1imm17dghw" path="res://debuffs/vertigo_debuff.gd" id="32_vertigo"]
 
 [node name="Player" type="CharacterBody2D" unique_id=1686079670 groups=["player"]]
 collision_layer = 2
@@ -100,6 +100,7 @@ display_name = "Topal"
 message = "BABAN TOPALDI, GENETIK MIRASINDAN SEN DE FAYDALANDIN..."
 hint = "Düz yürüyemiyorsun, hep bir yana çekiyorsun."
 color = Color(0.85, 0.55, 0.3, 1)
+chance_multiplier = 8.0
 
 [node name="Blind" type="Node" parent="Components/DebuffComponent" unique_id=1901228406]
 script = ExtResource("25_blind")
@@ -129,6 +130,7 @@ display_name = "Sarhoş"
 message = "BABAN COK ICIP SENI DOVERDI, ACILARINI BASTIRMAK ICIN SEN DE ICMELIYDIN..."
 hint = "Yönler ters döndü."
 color = Color(0.6, 0.8, 0.4, 1)
+chance_multiplier = 4.0
 
 [node name="Parkinson" type="Node" parent="Components/DebuffComponent" unique_id=908582325]
 script = ExtResource("28_parkinson")
@@ -137,6 +139,7 @@ display_name = "Parkinson"
 message = "BABANIN ELI KOLU HEP TITRERDI, GENLERDEN SEN DE NASIBINI ALDIN."
 hint = "Hareket ettikçe her şey titriyor."
 color = Color(0.8, 0.45, 0.6, 1)
+chance_multiplier = 2.0
 
 [node name="Erratic" type="Node" parent="Components/DebuffComponent" unique_id=2081459978]
 script = ExtResource("18_b8hi5")
@@ -153,14 +156,16 @@ display_name = "Şizofren"
 message = "BABAN HAYAL DUNYASINDA YASARDU, SIMDI SEN DE ORAYA ORTAK OLDUN..."
 hint = "Gördüğün her şey gerçek olmayabilir."
 color = Color(0.55, 0.4, 0.7, 1)
+chance_multiplier = 6.0
 
-[node name="Vertigo" type="Node" parent="Components/DebuffComponent"]
+[node name="Vertigo" type="Node" parent="Components/DebuffComponent" unique_id=765740678]
 script = ExtResource("32_vertigo")
 id = &"vertigo"
 display_name = "Vertigo"
 message = "BABANIN BASI HEP DONERDI, SIMDI DUNYA SENIN ETRAFINDA DA DONUYOR..."
 hint = "Kafan dönüyor, dünya bir sağa bir sola yatıyor."
 color = Color(0.9, 0.38, 0.38, 1)
+chance_multiplier = 1.5
 
 [node name="InheritanceRoulette" type="Node" parent="Components" unique_id=596447619]
 script = ExtResource("29_roulette")

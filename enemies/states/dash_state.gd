@@ -28,7 +28,7 @@ func exit() -> void:
 
 func physics_update(delta: float) -> void:
 	_time_left -= delta
-	enemy.velocity = _direction * speed
+	enemy.velocity = _direction * speed * enemy.time_scale
 	enemy.move_and_slide()
 	_trail_left -= delta
 	if _trail_left <= 0.0:

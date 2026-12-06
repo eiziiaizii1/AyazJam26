@@ -1,0 +1,12 @@
+{
+  "args_summary": "write_file(path=res://test/pause_preview.gd)",
+  "files": [
+    {
+      "kind": "created",
+      "path": "res://test/pause_preview.gd"
+    }
+  ],
+  "id": "000692",
+  "timestamp": 1796543108.0,
+  "tool": "write_file"
+}

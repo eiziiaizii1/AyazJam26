@@ -1,0 +1,13 @@
+{
+  "args_summary": "write_file(path=res://ui/main_menu/menu_stage.gd)",
+  "files": [
+    {
+      "backup": "res://addons/godot_mcp/cache/undo/entry_000738/files/ui/main_menu/menu_stage.gd",
+      "kind": "snapshot",
+      "path": "res://ui/main_menu/menu_stage.gd"
+    }
+  ],
+  "id": "000738",
+  "timestamp": 1796549183.0,
+  "tool": "write_file"
+}

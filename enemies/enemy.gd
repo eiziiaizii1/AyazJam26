@@ -21,6 +21,8 @@ var last_push: Vector2 = Vector2.ZERO
 
 ## True once this enemy has noticed the target (left Guard or was revealed).
 var alerted: bool = false
+## 1 = normal speed. Lower = everything this enemy does runs slower (set_time_scale).
+var time_scale: float = 1.0
 var _saved_layer: int = 0
 var _spawn_position: Vector2
 
@@ -113,6 +115,21 @@ func reset_to_spawn() -> void:
 	animation.sprite.position = Vector2.ZERO
 	if not is_hidden_enemy():
 		state_machine.change_to(state_machine.initial_state)
+
+
+## Slows this enemy down (or back to normal with 1.0): movement, timers, attacks
+## and animation. Used by the player's dance.
+func set_time_scale(speed: float) -> void:
+	if is_equal_approx(speed, time_scale):
+		return
+	time_scale = speed
+	var slowed := speed < 0.999
+	if slowed:
+		movement.set_speed_multiplier(&"time_scale", speed)
+	else:
+		movement.remove_speed_multiplier(&"time_scale")
+	var sprite := animation.sprite
+	sprite.speed_scale = speed
 
 
 ## Plays a child AudioStreamPlayer2D by name if the scene has one (e.g. "LeapSound").

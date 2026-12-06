@@ -6,6 +6,8 @@ extends PlayerState
 @export var volume_db: float = 3.0
 ## Hearing distance of the 2D music (pixels).
 @export var max_distance: float = 400.0
+## While dancing every enemy runs at this speed (1 = normal, 0.2 = five times slower).
+@export_range(0.0, 1.0, 0.05) var enemy_slowdown: float = 0.2
 
 var _player: AudioStreamPlayer2D
 
@@ -25,11 +27,18 @@ func enter(_previous: StringName) -> void:
 	player.animation.play(&"dance")
 	_player.play()
 	_pause_debuff_music(true)
+	_slow_enemies(enemy_slowdown)
 
 
 func exit() -> void:
 	_player.stop()
 	_pause_debuff_music(false)
+	_slow_enemies(1.0)
+
+
+## Every enemy (also ones that appear while dancing) runs at `speed` (1 = normal).
+func _slow_enemies(speed: float) -> void:
+	get_tree().call_group(&"enemies_all", &"set_time_scale", speed)
 
 
 ## Debuff songs (e.g. Topal) hold their place while dancing and continue afterwards.
@@ -48,6 +57,7 @@ func physics_update(delta: float) -> void:
 		machine.change_to(&"Idle")
 		return
 	player.movement.move(Vector2.ZERO, delta)
+	_slow_enemies(enemy_slowdown)  # catches enemies that spawned during the dance
 
 
 func _on_music_finished() -> void:

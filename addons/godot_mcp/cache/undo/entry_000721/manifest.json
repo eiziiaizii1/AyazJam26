@@ -1,0 +1,13 @@
+{
+  "args_summary": "write_file(path=res://sprites/Outro_Şerro Cehennemde.png.import)",
+  "files": [
+    {
+      "backup": "res://addons/godot_mcp/cache/undo/entry_000721/files/sprites/Outro_Şerro Cehennemde.png.import",
+      "kind": "snapshot",
+      "path": "res://sprites/Outro_Şerro Cehennemde.png.import"
+    }
+  ],
+  "id": "000721",
+  "timestamp": 1796548079.0,
+  "tool": "write_file"
+}

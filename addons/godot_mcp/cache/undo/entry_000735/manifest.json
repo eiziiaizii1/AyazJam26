@@ -1,0 +1,13 @@
+{
+  "args_summary": "move_node(scene_path=res://ui/main_menu/main_menu.tscn, node_path=MenuStage)",
+  "files": [
+    {
+      "backup": "res://addons/godot_mcp/cache/undo/entry_000735/files/ui/main_menu/main_menu.tscn",
+      "kind": "snapshot",
+      "path": "res://ui/main_menu/main_menu.tscn"
+    }
+  ],
+  "id": "000735",
+  "timestamp": 1796548595.0,
+  "tool": "move_node"
+}
