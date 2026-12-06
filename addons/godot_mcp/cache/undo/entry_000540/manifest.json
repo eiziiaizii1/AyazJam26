@@ -1,0 +1,13 @@
+{
+  "args_summary": "setup_autoload(path=res://ui/post_fx/post_fx.tscn, name=PostFX)",
+  "files": [
+    {
+      "backup": "res://addons/godot_mcp/cache/undo/entry_000540/files/project.godot",
+      "kind": "snapshot",
+      "path": "res://project.godot"
+    }
+  ],
+  "id": "000540",
+  "timestamp": 1796510199.0,
+  "tool": "setup_autoload"
+}

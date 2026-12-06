@@ -71,7 +71,10 @@ func _process(delta: float) -> void:
 		sprite.rotation = lerpf(sprite.rotation, 0.0, clampf(10.0 * delta, 0.0, 1.0))
 		sprite.offset = sprite.offset.lerp(Vector2.ZERO, clampf(10.0 * delta, 0.0, 1.0))
 		return
+	var was_up := sin(_phase) > 0.0
 	_phase = fmod(_phase + TAU * step_rate * delta, TAU)
+	if was_up and sin(_phase) <= 0.0:  # the bad leg lands: little dust puff
+		VFX.lame_step(player.global_position + Vector2(side * 3.0, 7))
 	var step := sin(_phase)
 	# Bad leg is the positive half of the cycle: slower, and the body drops toward that side.
 	var bad := maxf(step, 0.0)

@@ -44,6 +44,7 @@ func apply(target: Player) -> void:
 	active = true
 	_on_apply()
 	_play_apply_sound()
+	VFX.debuff_received(player.global_position, color)
 	set_process(true)
 
 

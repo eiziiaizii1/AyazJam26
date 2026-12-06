@@ -68,6 +68,8 @@ func play_ending() -> void:
 	_started = true
 	get_tree().paused = true
 	# Silence looping debuff songs (e.g. Topal) so only the final music plays.
+	# Undo sound effects like Sarhoş slow-motion so the ending music plays normally.
+	get_tree().call_group(&"audio_fx", &"clear_audio_fx")
 	for song in get_tree().get_nodes_in_group(&"debuff_music"):
 		song.stop()
 		song.queue_free()

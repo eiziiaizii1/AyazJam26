@@ -8,6 +8,7 @@ extends EnemyState
 
 var _direction: Vector2 = Vector2.RIGHT
 var _time_left: float = 0.0
+var _trail_left: float = 0.0
 
 
 func enter(_previous: StringName) -> void:
@@ -29,6 +30,12 @@ func physics_update(delta: float) -> void:
 	_time_left -= delta
 	enemy.velocity = _direction * speed
 	enemy.move_and_slide()
+	_trail_left -= delta
+	if _trail_left <= 0.0:
+		_trail_left = VFX.drone_trail_every
+		VFX.drone_trail_puff(enemy.global_position, _direction)
+	if enemy.get_slide_collision_count() > 0:
+		VFX.drone_crash(enemy.global_position + _direction * 4.0)
 	if enemy.get_slide_collision_count() > 0 or _time_left <= 0.0:
 		enemy.queue_free()
 

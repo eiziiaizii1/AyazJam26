@@ -1,0 +1,12 @@
+{
+  "args_summary": "write_file(path=res://ui/post_fx/post_fx.tscn)",
+  "files": [
+    {
+      "kind": "created",
+      "path": "res://ui/post_fx/post_fx.tscn"
+    }
+  ],
+  "id": "000539",
+  "timestamp": 1796510194.0,
+  "tool": "write_file"
+}

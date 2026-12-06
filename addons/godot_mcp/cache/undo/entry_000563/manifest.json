@@ -1,0 +1,12 @@
+{
+  "args_summary": "write_file(path=res://test/drunk_audio_test.tscn)",
+  "files": [
+    {
+      "kind": "created",
+      "path": "res://test/drunk_audio_test.tscn"
+    }
+  ],
+  "id": "000563",
+  "timestamp": 1796512901.0,
+  "tool": "write_file"
+}

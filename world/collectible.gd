@@ -52,6 +52,7 @@ func _ready() -> void:
 		_sprite_y = sprite.position.y
 		_sprite_scale = sprite.scale
 	body_entered.connect(_on_body_entered)
+	VFX.dna_attach_glow(self)
 
 
 ## Pop out, hang for a moment, then fly to `target` (following it if it moves).
@@ -145,6 +146,7 @@ func _pick_up(body: Node2D) -> void:
 	if body.has_method(&"collect"):
 		body.call(&"collect", self)
 	collected.emit(body)
+	VFX.dna_picked(global_position)
 	var tween := create_tween()
 	tween.tween_property(self, "scale", Vector2(1.8, 1.8), 0.15)
 	tween.parallel().tween_property(self, "modulate:a", 0.0, 0.15)

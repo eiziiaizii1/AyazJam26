@@ -1,0 +1,13 @@
+{
+  "args_summary": "edit_script",
+  "files": [
+    {
+      "backup": "res://addons/godot_mcp/cache/undo/entry_000569/files/ui/debuff_wheel/debuff_wheel.tscn",
+      "kind": "snapshot",
+      "path": "res://ui/debuff_wheel/debuff_wheel.tscn"
+    }
+  ],
+  "id": "000569",
+  "timestamp": 1796514513.0,
+  "tool": "edit_script"
+}

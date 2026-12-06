@@ -11,8 +11,8 @@
 [ext_resource type="Script" uid="uid://bcmb002exetc0" path="res://enemies/states/knockback_state.gd" id="9_r"]
 [ext_resource type="Script" uid="uid://cm44ukanpgimg" path="res://enemies/states/stop_state.gd" id="10_r"]
 [ext_resource type="Script" uid="uid://dsfyw8cywela6" path="res://enemies/components/pathfinding_component.gd" id="11_r"]
-[ext_resource type="Script" path="res://enemies/states/guard_state.gd" id="12_guard"]
-[ext_resource type="AudioStream" path="res://sfx/chaser_catchSFX.mp3" id="13_catch"]
+[ext_resource type="Script" uid="uid://3tcf61kv41kb" path="res://enemies/states/guard_state.gd" id="12_guard"]
+[ext_resource type="AudioStream" uid="uid://ccs5mut5bapoe" path="res://sfx/chaser_catchSFX.mp3" id="13_catch"]
 
 [node name="Chaser" type="CharacterBody2D" unique_id=1897008171]
 collision_layer = 4
@@ -30,7 +30,7 @@ animation = &"idle"
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1194300283]
 shape = ExtResource("7_r")
 
-[node name="CatchSound" type="AudioStreamPlayer2D" parent="."]
+[node name="CatchSound" type="AudioStreamPlayer2D" parent="." unique_id=1966775054]
 stream = ExtResource("13_catch")
 max_distance = 400.0
 
@@ -41,7 +41,7 @@ script = ExtResource("2_r")
 
 [node name="MovementComponent" type="Node" parent="Components" unique_id=1864732713]
 script = ExtResource("3_r")
-max_speed = 33.0
+max_speed = 36.3
 
 [node name="AnimationComponent" type="Node" parent="Components" unique_id=61427341]
 script = ExtResource("4_r")
@@ -56,8 +56,7 @@ initial_state = &"Guard"
 
 [node name="Guard" type="Node" parent="StateMachine" unique_id=1729254537]
 script = ExtResource("12_guard")
-detect_range = 90.0
-next_state = &"Chase"
+detect_range = 135.0
 
 [node name="Chase" type="Node" parent="StateMachine" unique_id=1512832187]
 script = ExtResource("8_r")

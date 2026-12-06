@@ -1,0 +1,13 @@
+{
+  "args_summary": "edit_script",
+  "files": [
+    {
+      "backup": "res://addons/godot_mcp/cache/undo/entry_000605/files/enemies/states/dash_state.gd",
+      "kind": "snapshot",
+      "path": "res://enemies/states/dash_state.gd"
+    }
+  ],
+  "id": "000605",
+  "timestamp": 1796515575.0,
+  "tool": "edit_script"
+}

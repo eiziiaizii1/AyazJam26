@@ -1,0 +1,13 @@
+{
+  "args_summary": "edit_script",
+  "files": [
+    {
+      "backup": "res://addons/godot_mcp/cache/undo/entry_000544/files/ui/post_fx/post_fx.gdshader",
+      "kind": "snapshot",
+      "path": "res://ui/post_fx/post_fx.gdshader"
+    }
+  ],
+  "id": "000544",
+  "timestamp": 1796511101.0,
+  "tool": "edit_script"
+}

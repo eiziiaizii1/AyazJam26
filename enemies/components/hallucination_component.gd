@@ -65,6 +65,7 @@ func vanish(fade: float = 0.25) -> void:
 	_gone = true
 	enemy.collision_layer = 0
 	enemy.remove_from_group(&"pushable")
+	VFX.hallucination_gone(enemy.global_position)
 	if enemy.state_machine.has_state(&"Stop"):
 		enemy.state_machine.change_to(&"Stop")
 	var tween := enemy.create_tween()

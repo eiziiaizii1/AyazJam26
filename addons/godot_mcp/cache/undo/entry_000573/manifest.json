@@ -1,0 +1,12 @@
+{
+  "args_summary": "write_file(path=res://test/wheel_skip_test.gd)",
+  "files": [
+    {
+      "kind": "created",
+      "path": "res://test/wheel_skip_test.gd"
+    }
+  ],
+  "id": "000573",
+  "timestamp": 1796514546.0,
+  "tool": "write_file"
+}

@@ -1,0 +1,13 @@
+{
+  "args_summary": "set_node_properties(scene_path=res://enemies/leaper/leaper.tscn, node_path=Components/MovementComponent)",
+  "files": [
+    {
+      "backup": "res://addons/godot_mcp/cache/undo/entry_000579/files/enemies/leaper/leaper.tscn",
+      "kind": "snapshot",
+      "path": "res://enemies/leaper/leaper.tscn"
+    }
+  ],
+  "id": "000579",
+  "timestamp": 1796515030.0,
+  "tool": "set_node_properties"
+}

@@ -7,6 +7,7 @@ extends PlayerState
 @export var max_distance: float = 300.0
 
 var _steps: AudioStreamPlayer2D
+var _dust_left: float = 0.0
 
 
 func _ready() -> void:
@@ -38,6 +39,10 @@ func physics_update(delta: float) -> void:
 		return
 	player.movement.move(direction, delta)
 	player.animation.play(&"run", player.movement.facing)
+	_dust_left -= delta
+	if _dust_left <= 0.0 and player.velocity.length() > 10.0:
+		_dust_left = VFX.footstep_every
+		VFX.footstep(player.global_position + Vector2(0, 7))
 
 
 func _on_steps_finished() -> void:

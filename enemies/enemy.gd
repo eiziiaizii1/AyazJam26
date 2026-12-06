@@ -42,7 +42,8 @@ func _ready() -> void:
 	target.target_revived.connect(_on_target_revived)
 	state_machine.state_changed.connect(func(from: StringName, to: StringName):
 		if from == &"Guard" and to != &"Guard" and to != &"Stop":
-			alerted = true)
+			alerted = true
+			VFX.enemy_alert(self))
 	add_to_group(&"enemies_all")
 	_spawn_position = global_position
 	if not visible:
@@ -145,6 +146,7 @@ func apply_push(force: Vector2) -> void:
 	if not pushable:
 		return
 	last_push = force
+	VFX.enemy_pushed(animation.sprite)
 	pushed.emit(force)
 	if state_machine.has_state(&"Knockback"):
 		state_machine.change_to(&"Knockback")

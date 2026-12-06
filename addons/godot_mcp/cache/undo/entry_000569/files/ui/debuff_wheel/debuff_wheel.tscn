@@ -1,0 +1,84 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://ui/debuff_wheel/debuff_wheel.gd" id="1_wheel"]
+[ext_resource type="Script" path="res://ui/debuff_wheel/wheel_view.gd" id="2_view"]
+[ext_resource type="Script" path="res://ui/debuff_wheel/wheel_pointer.gd" id="3_pointer"]
+[ext_resource type="Texture2D" path="res://sprites/slot çerçevesi.png" id="4_frame"]
+
+[node name="DebuffWheel" type="CanvasLayer"]
+process_mode = 3
+layer = 10
+script = ExtResource("1_wheel")
+
+[node name="Dim" type="ColorRect" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.05, 0.02, 0.03, 0.72)
+
+[node name="Title" type="Label" parent="."]
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 24.0
+offset_bottom = 72.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(1, 0.85, 0.4, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 40
+text = "KALITSAL DEBUFF ÇARKI"
+horizontal_alignment = 1
+
+[node name="Center" type="Node2D" parent="."]
+position = Vector2(576, 305)
+
+[node name="Wheel" type="Node2D" parent="Center"]
+script = ExtResource("2_view")
+
+[node name="Frame" type="Sprite2D" parent="Center"]
+texture_filter = 1
+scale = Vector2(5, 5)
+texture = ExtResource("4_frame")
+
+[node name="Pointer" type="Node2D" parent="Center"]
+script = ExtResource("3_pointer")
+
+[node name="Message" type="Label" parent="."]
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 40.0
+offset_top = -128.0
+offset_right = -40.0
+offset_bottom = -72.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 24
+horizontal_alignment = 1
+vertical_alignment = 2
+autowrap_mode = 3
+
+[node name="Hint" type="Label" parent="."]
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 40.0
+offset_top = -64.0
+offset_right = -40.0
+offset_bottom = -36.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_colors/font_color = Color(1, 0.8, 0.55, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 16
+horizontal_alignment = 1
+autowrap_mode = 3

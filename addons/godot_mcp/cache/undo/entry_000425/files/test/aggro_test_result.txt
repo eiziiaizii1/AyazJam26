@@ -1,7 +1,0 @@
-PASS: far chaser waits (Guard, moved 0 px)
-PASS: far drone waits (Guard)
-PASS: hidden enemy asleep (invisible, no collision)
-PASS: chaser notices when close (Chase)
-PASS: hidden enemy still asleep before door opens
-PASS: door open wakes nearby hidden enemy (Chase, visible true)
-PASS: far hidden enemy stays asleep

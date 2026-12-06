@@ -1,0 +1,12 @@
+{
+  "args_summary": "write_file(path=res://ui/post_fx/post_fx.gdshader)",
+  "files": [
+    {
+      "kind": "created",
+      "path": "res://ui/post_fx/post_fx.gdshader"
+    }
+  ],
+  "id": "000538",
+  "timestamp": 1796510193.0,
+  "tool": "write_file"
+}

@@ -29,7 +29,6 @@
 [ext_resource type="Script" uid="uid://bwhvejymi72d1" path="res://debuffs/blind_debuff.gd" id="25_blind"]
 [ext_resource type="Script" uid="uid://b0bnv1jp3bg6t" path="res://debuffs/fat_debuff.gd" id="26_fat"]
 [ext_resource type="Script" uid="uid://t18scb0sg3ib" path="res://debuffs/drunk_debuff.gd" id="27_drunk"]
-[ext_resource type="AudioStream" uid="uid://48lf5e37hvg4" path="res://sfx/fortinayti_yuksek.mp3" id="27_jd2rm"]
 [ext_resource type="Script" uid="uid://bch2dogcjxvyx" path="res://debuffs/parkinson_debuff.gd" id="28_parkinson"]
 [ext_resource type="Script" uid="uid://c8rbo0tkgusr1" path="res://debuffs/inheritance_roulette.gd" id="29_roulette"]
 [ext_resource type="Script" uid="uid://b0ubt45ryfise" path="res://feedback/dash_flash.gd" id="30_flash"]
@@ -97,7 +96,7 @@ script = ExtResource("23_debuffs")
 script = ExtResource("24_lame")
 id = &"lame"
 display_name = "Topal"
-message = "Baban topaldı, genetik mirasından sen de faydalandın..."
+message = "BABAN TOPALDI, GENETIK MIRASINDAN SEN DE FAYDALANDIN..."
 hint = "Düz yürüyemiyorsun, hep bir yana çekiyorsun."
 color = Color(0.85, 0.55, 0.3, 1)
 
@@ -105,7 +104,7 @@ color = Color(0.85, 0.55, 0.3, 1)
 script = ExtResource("25_blind")
 id = &"blind"
 display_name = "Kör"
-message = "Baban kördü sanırım gözlerin biraz ona çekmiş."
+message = "BABAN KÖRDÜ, SANIRIM GÖZLERIN ONA ÇEKMIŞ."
 hint = "Etrafını zar zor görüyorsun."
 color = Color(0.45, 0.5, 0.75, 1)
 
@@ -113,15 +112,20 @@ color = Color(0.45, 0.5, 0.75, 1)
 script = ExtResource("26_fat")
 id = &"fat"
 display_name = "Şişman"
-message = "Baban obez bir moruğun tekiydi, fazlalık yağlar ondanmış demek..."
+message = "BABAN OBEZ BIR MORUGUN TEKIYDI, FAZLALIK YAGLAR ONDANMIS DEMEK..."
 hint = "Artık daha yavaş yürüyorsun."
 color = Color(0.9, 0.75, 0.45, 1)
 
 [node name="Drunk" type="Node" parent="Components/DebuffComponent" unique_id=1733871528]
 script = ExtResource("27_drunk")
+sound_speed = 0.8999999999999999
+sound_sway = 0.02
+sound_sway_speed = 0.3
+echo = 0.1
+muffle_cutoff_hz = 5000.0
 id = &"drunk"
 display_name = "Sarhoş"
-message = "Baban çok içip seni döverdi, acılarını bastırman için sen de içmeliydin..."
+message = "BABAN COK ICIP SENI DOVERDI, ACILARINI BASTIRMAK ICIN SEN DE ICMELIYDIN..."
 hint = "Yönler ters döndü."
 color = Color(0.6, 0.8, 0.4, 1)
 
@@ -129,7 +133,7 @@ color = Color(0.6, 0.8, 0.4, 1)
 script = ExtResource("28_parkinson")
 id = &"parkinson"
 display_name = "Parkinson"
-message = "Babanın eli kolu hep titrerdi, genlerden sen de nasibini aldın."
+message = "BABANIN ELI KOLU HEP TITRERDI, GENLERDEN SEN DE NASIBINI ALDIN."
 hint = "Hareket ettikçe her şey titriyor."
 color = Color(0.8, 0.45, 0.6, 1)
 
@@ -137,7 +141,7 @@ color = Color(0.8, 0.45, 0.6, 1)
 script = ExtResource("18_b8hi5")
 id = &"erratic"
 display_name = "Ayarsız"
-message = "Baban ayarsızdı, sanırım sen de ona çekmişsin."
+message = "BABAN AYARSIZDI, SANIRIM SEN DE ONA CEKTIN."
 hint = "Bedenin ne yapacağını kendi de bilmiyor."
 color = Color(0.45, 0.85, 0.85, 1)
 
@@ -145,7 +149,7 @@ color = Color(0.45, 0.85, 0.85, 1)
 script = ExtResource("19_2uvqg")
 id = &"schizophrenia"
 display_name = "Şizofren"
-message = "Baban hayal dünyasında yaşardı, şimdi sen de oraya ortak oldun..."
+message = "BABAN HAYAL DUNYASINDA YASARDU, SIMDI SEN DE ORAYA ORTAK OLDUN..."
 hint = "Gördüğün her şey gerçek olmayabilir."
 color = Color(0.55, 0.4, 0.7, 1)
 
@@ -169,8 +173,6 @@ script = ExtResource("21_dashstate")
 
 [node name="Dance" type="Node" parent="StateMachine" unique_id=1940497648]
 script = ExtResource("31_dance")
-music = ExtResource("27_jd2rm")
-volume_db = 3.0
 
 [node name="Caught" type="Node" parent="StateMachine" unique_id=2011163568]
 script = ExtResource("11_x7c3f")

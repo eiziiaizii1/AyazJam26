@@ -68,6 +68,8 @@ func open_door() -> void:
 		return
 	open = true
 	_update_prompt()
+	if not Engine.is_editor_hint():
+		VFX.door_opened(global_position)
 	_reveal_hidden_enemies()
 	opened.emit()
 

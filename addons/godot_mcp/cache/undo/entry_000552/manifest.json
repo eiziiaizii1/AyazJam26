@@ -1,0 +1,12 @@
+{
+  "args_summary": "write_file(path=res://test/tv_fx_test.tscn)",
+  "files": [
+    {
+      "kind": "created",
+      "path": "res://test/tv_fx_test.tscn"
+    }
+  ],
+  "id": "000552",
+  "timestamp": 1796511126.0,
+  "tool": "write_file"
+}

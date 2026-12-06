@@ -1,0 +1,13 @@
+{
+  "args_summary": "edit_script",
+  "files": [
+    {
+      "backup": "res://addons/godot_mcp/cache/undo/entry_000634/files/vfx/vfx.gd",
+      "kind": "snapshot",
+      "path": "res://vfx/vfx.gd"
+    }
+  ],
+  "id": "000634",
+  "timestamp": 1796516452.0,
+  "tool": "edit_script"
+}

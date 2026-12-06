@@ -46,6 +46,7 @@ func make_sound() -> void:
 	voice.stream = sounds.pick_random()
 	voice.pitch_scale = 1.0 + randf_range(-pitch_variation, pitch_variation)
 	voice.play()
+	VFX.animal_sound(self)
 
 
 func _on_frame_changed() -> void:
@@ -54,6 +55,7 @@ func _on_frame_changed() -> void:
 	frame_voice.stream = frame_sound
 	frame_voice.pitch_scale = 1.0 + randf_range(-pitch_variation, pitch_variation)
 	frame_voice.play()
+	VFX.animal_sound(self)
 
 
 func _restart_timer() -> void:

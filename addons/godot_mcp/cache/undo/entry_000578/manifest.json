@@ -1,0 +1,13 @@
+{
+  "args_summary": "set_node_properties(scene_path=res://enemies/chaser/chaser.tscn, node_path=StateMachine/Guard)",
+  "files": [
+    {
+      "backup": "res://addons/godot_mcp/cache/undo/entry_000578/files/enemies/chaser/chaser.tscn",
+      "kind": "snapshot",
+      "path": "res://enemies/chaser/chaser.tscn"
+    }
+  ],
+  "id": "000578",
+  "timestamp": 1796515029.0,
+  "tool": "set_node_properties"
+}

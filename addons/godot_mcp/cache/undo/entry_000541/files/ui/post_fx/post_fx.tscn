@@ -1,0 +1,32 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Shader" path="res://ui/post_fx/post_fx.gdshader" id="1_shader"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_fx"]
+shader = ExtResource("1_shader")
+shader_parameter/aberration = 1.5
+shader_parameter/saturation = 1.2
+shader_parameter/tint_wobble = 0.06
+shader_parameter/tint_speed = 0.35
+shader_parameter/grain = 0.06
+shader_parameter/vignette = 0.55
+shader_parameter/scanlines = 0.08
+shader_parameter/scanline_spacing = 3.0
+shader_parameter/glitch_chance = 0.04
+shader_parameter/glitch_strength = 0.025
+
+[node name="PostFX" type="CanvasLayer"]
+process_mode = 3
+layer = 4
+
+[node name="BackBufferCopy" type="BackBufferCopy" parent="."]
+copy_mode = 2
+
+[node name="Effect" type="ColorRect" parent="."]
+material = SubResource("ShaderMaterial_fx")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2

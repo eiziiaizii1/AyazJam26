@@ -54,6 +54,7 @@ func physics_update(delta: float) -> void:
 
 
 func _land() -> void:
+	VFX.leaper_land(enemy.global_position)
 	if enemy.telegraph:
 		enemy.telegraph.flash_circle(enemy.global_position, catch_radius, landing_color)
 	if catch_radius <= 0.0:

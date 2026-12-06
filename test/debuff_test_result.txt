@@ -19,8 +19,8 @@ PASS: extra pickup: no spin, no pause
 PASS: extra pickup: shows 'nothing left' message
 PASS: Sarhoş: right becomes left ((-1.0, 0.0))
 PASS: Sarhoş removed: back to normal, still out of pool
-PASS: Topal: pulls 35 deg to the left
-PASS: Topal: hint names the side (Hep sola çekiyorsun ve topallıyorsun.)
+PASS: Topal: pulls 35 deg to the right
+PASS: Topal: hint names the side (Hep sağa çekiyorsun ve topallıyorsun.)
 PASS: Topal: limps (speed dips to 36 of 80)
 PASS: Topal: staggers (tilt 14 deg, bob 1.5 px)
 PASS: Topal removed: no lean, normal speed
@@ -30,20 +30,20 @@ PASS: Kör: dark overlay on screen
 PASS: Parkinson: camera shakes while moving
 PASS: Parkinson: shake settles when standing still (0.00)
 PASS: re-applying a received debuff is refused
-PASS: Ayarsız: speed drifts 70..94 (base 80)
+PASS: Ayarsız: speed drifts 66..83 (base 80)
 PASS: Ayarsız: random extreme dash happened
 PASS: Ayarsız: sprite size glitched
-PASS: Ayarsız: push key throws you (moved 49.3 px)
+PASS: Ayarsız: push key throws you (moved 48.8 px)
 PASS: Ayarsız removed: speed and size back to normal
 PASS: Şizofren: screen darker (alpha 0.28)
-PASS: Şizofren: fake enemy spawned 123 px away
+PASS: Şizofren: fake enemy spawned 93 px away
 PASS: Şizofren: fake enemy can't catch (not in 'enemy' group)
-PASS: Şizofren: fake enemy chases (123 -> 96 px)
+PASS: Şizofren: fake enemy chases (93 -> 65 px)
 PASS: Şizofren: touching shows jumpscare
 PASS: Şizofren: touching does NOT catch
 PASS: Şizofren: fake enemy vanished after the scare
 PASS: Şizofren: push makes it vanish
-PASS: Şizofren: random types { "hallucination_chaser.tscn": 295, "hallucination_drone.tscn": 181, "hallucination_leaper.tscn": 124 }
+PASS: Şizofren: random types { "hallucination_leaper.tscn": 110, "hallucination_drone.tscn": 193, "hallucination_chaser.tscn": 297 }
 PASS: Şizofren: fake drone -> jumpscare (1), no catch
 PASS: Şizofren: fake leaper is not solid
 PASS: Şizofren: fake leaper landing -> jumpscare (2), no catch

@@ -3,6 +3,8 @@
 [ext_resource type="Script" uid="uid://bd51m2vocn61y" path="res://ui/intro/intro.gd" id="1_intro"]
 [ext_resource type="Texture2D" uid="uid://c6l62s60wr0wj" path="res://images/intro_img.png" id="2_img"]
 [ext_resource type="Script" uid="uid://cp46blugvinbw" path="res://ui/intro/blink.gd" id="3_blink"]
+[ext_resource type="AudioStream" uid="uid://bxm83pafdxktc" path="res://sfx/cursed_ses_1.mp3" id="4_70l5b"]
+[ext_resource type="AudioStream" uid="uid://s4knykm8g3o0" path="res://sfx/cursed_ses_2.mp3" id="5_5kowt"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_prompt"]
 font_size = 24
@@ -116,6 +118,8 @@ vertical_alignment = 1
 script = ExtResource("3_blink")
 
 [node name="StoryVoice" type="AudioStreamPlayer" parent="Pages/StoryPage" unique_id=1678654480]
+stream = ExtResource("4_70l5b")
+volume_db = 10.0
 
 [node name="StoryPage2" type="Control" parent="Pages" unique_id=938755591]
 layout_mode = 1
@@ -159,3 +163,5 @@ vertical_alignment = 1
 script = ExtResource("3_blink")
 
 [node name="StoryVoice" type="AudioStreamPlayer" parent="Pages/StoryPage2" unique_id=914453253]
+stream = ExtResource("5_5kowt")
+volume_db = 10.0

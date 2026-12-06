@@ -1,0 +1,13 @@
+{
+  "args_summary": "set_node_properties(scene_path=res://enemies/hallucination/hallucination_drone.tscn, node_path=StateMachine/Dash)",
+  "files": [
+    {
+      "backup": "res://addons/godot_mcp/cache/undo/entry_000587/files/enemies/hallucination/hallucination_drone.tscn",
+      "kind": "snapshot",
+      "path": "res://enemies/hallucination/hallucination_drone.tscn"
+    }
+  ],
+  "id": "000587",
+  "timestamp": 1796515036.0,
+  "tool": "set_node_properties"
+}

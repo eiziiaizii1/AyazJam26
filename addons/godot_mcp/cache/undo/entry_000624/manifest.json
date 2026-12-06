@@ -1,0 +1,12 @@
+{
+  "args_summary": "write_file(path=res://test/vfx_showcase.gd)",
+  "files": [
+    {
+      "kind": "created",
+      "path": "res://test/vfx_showcase.gd"
+    }
+  ],
+  "id": "000624",
+  "timestamp": 1796515648.0,
+  "tool": "write_file"
+}

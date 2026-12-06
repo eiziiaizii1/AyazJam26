@@ -6,6 +6,7 @@ extends Debuff
 @export var min_speed: float = 5.0
 
 var _camera: Camera2D
+var _ghost_left: float = 0.0
 
 
 func _process(_delta: float) -> void:
@@ -17,6 +18,10 @@ func _process(_delta: float) -> void:
 		return
 	if player.velocity.length() > min_speed:
 		_camera.offset = Vector2(randf_range(-1.0, 1.0), randf_range(-1.0, 1.0)) * strength
+		_ghost_left -= _delta
+		if _ghost_left <= 0.0:
+			_ghost_left = VFX.parkinson_ghost_every
+			VFX.parkinson_ghost(player.animation.sprite)
 	else:
 		_camera.offset = _camera.offset.lerp(Vector2.ZERO, 0.5)
 

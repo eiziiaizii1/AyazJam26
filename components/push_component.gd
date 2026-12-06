@@ -73,6 +73,7 @@ func try_push(fallback_direction: Vector2 = Vector2.DOWN) -> bool:
 			threat.apply_push(dir * push_force)
 		targets.append(threat)
 	cooldown_timer.start(cooldown)
+	VFX.player_push(global_position)
 	pushed.emit(targets)
 	return true
 

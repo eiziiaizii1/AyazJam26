@@ -32,6 +32,23 @@ const LEAVE_META := &"honey_left_ms"
 
 var _players: Array[Player] = []
 var _time: float = 0.0
+var _bubble_left: float = 0.0
+var _drip_left: float = 0.0
+
+
+## Bubbles now and then somewhere on the puddle (look is set on the VFX node).
+func _process(delta: float) -> void:
+	_bubble_left -= delta
+	if _bubble_left > 0.0:
+		return
+	_bubble_left = randf_range(0.5, 1.5) / maxf(VFX.honey_bubble_rate, 0.01)
+	var shape_node := get_node_or_null(^"CollisionShape2D") as CollisionShape2D
+	var rect := Rect2(-8, -8, 16, 16)
+	if shape_node and shape_node.shape:
+		rect = shape_node.shape.get_rect()
+		rect.position += shape_node.position
+	var p := rect.position + Vector2(randf(), randf()) * rect.size * 0.7 + rect.size * 0.15
+	VFX.honey_bubble(to_global(p))
 
 
 func _ready() -> void:
@@ -47,6 +64,10 @@ func _physics_process(delta: float) -> void:
 		var moving := player.velocity.length() > 5.0
 		var wobble := 1.0 + step_pull * sin(_time * step_rate * TAU) if moving else 1.0
 		player.movement.set_speed_multiplier(KEY, slow * wobble)
+		_drip_left -= delta
+		if moving and _drip_left <= 0.0:
+			_drip_left = 0.18
+			VFX.honey_drip(player.global_position + Vector2(randf_range(-3, 3), 5))
 
 
 func _on_body_entered(body: Node2D) -> void:

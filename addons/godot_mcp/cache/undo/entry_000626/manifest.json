@@ -1,0 +1,13 @@
+{
+  "args_summary": "write_file(path=res://test/vfx_showcase.gd)",
+  "files": [
+    {
+      "backup": "res://addons/godot_mcp/cache/undo/entry_000626/files/test/vfx_showcase.gd",
+      "kind": "snapshot",
+      "path": "res://test/vfx_showcase.gd"
+    }
+  ],
+  "id": "000626",
+  "timestamp": 1796515682.0,
+  "tool": "write_file"
+}

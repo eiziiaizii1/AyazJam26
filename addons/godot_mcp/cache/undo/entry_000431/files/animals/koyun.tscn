@@ -1,9 +1,0 @@
-[gd_scene format=3]
-
-[ext_resource type="PackedScene" path="res://animals/animal.tscn" id="1_base"]
-[ext_resource type="SpriteFrames" path="res://animals/koyun_frames.tres" id="2_frames"]
-
-[node name="Koyun" instance=ExtResource("1_base")]
-
-[node name="AnimatedSprite2D" parent="." index="0"]
-sprite_frames = ExtResource("2_frames")

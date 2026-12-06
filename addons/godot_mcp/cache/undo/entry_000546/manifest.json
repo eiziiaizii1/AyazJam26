@@ -1,0 +1,13 @@
+{
+  "args_summary": "write_file(path=res://ui/post_fx/post_fx.tscn)",
+  "files": [
+    {
+      "backup": "res://addons/godot_mcp/cache/undo/entry_000546/files/ui/post_fx/post_fx.tscn",
+      "kind": "snapshot",
+      "path": "res://ui/post_fx/post_fx.tscn"
+    }
+  ],
+  "id": "000546",
+  "timestamp": 1796511111.0,
+  "tool": "write_file"
+}

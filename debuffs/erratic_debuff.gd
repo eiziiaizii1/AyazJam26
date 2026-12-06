@@ -50,9 +50,11 @@ func _on_apply() -> void:
 	_speed_now = 1.0
 	_glitch_left = _rand(glitch_every)
 	_base_scale = player.animation.sprite.scale
+	_set_tv(true)
 
 
 func _on_remove() -> void:
+	_set_tv(false)
 	player.movement.remove_speed_multiplier(id)
 	if _glitch_tween:
 		_glitch_tween.kill()
@@ -112,6 +114,13 @@ func _size_glitch() -> void:
 	_glitch_tween.tween_property(sprite, "scale", _base_scale * odd, 0.08)
 	_glitch_tween.tween_interval(_rand(glitch_hold))
 	_glitch_tween.tween_property(sprite, "scale", _base_scale, 0.15)
+
+
+## Turns the old-TV screen look (PostFX autoload) on/off.
+func _set_tv(on: bool) -> void:
+	var fx := get_node_or_null(^"/root/PostFX")
+	if fx and fx.has_method(&"set_tv"):
+		fx.call(&"set_tv", on)
 
 
 func _random_direction() -> Vector2:

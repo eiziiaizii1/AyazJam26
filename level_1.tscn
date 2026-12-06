@@ -852,7 +852,7 @@ position = Vector2(1176, 629)
 scale = Vector2(3.6, 1)
 
 [node name="ElektronikKapi4" parent="kapılar" unique_id=852243599 instance=ExtResource("19_00ld1")]
-position = Vector2(1205, 400)
+position = Vector2(1210, 401)
 
 [node name="CitKapisi5" parent="kapılar" unique_id=1670571729 instance=ExtResource("12_3qmij")]
 position = Vector2(1352.0001, 776)

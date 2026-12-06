@@ -16,7 +16,7 @@ signal checkpoint_changed(position: Vector2)
 ## Come back at the last checkpoint after being caught.
 @export var auto_respawn: bool = true
 ## Seconds to wait after being caught before going back to the checkpoint.
-@export var respawn_delay: float = 2.0
+@export var respawn_delay: float = 4.0
 ## Played (2D, from the player) when caught. Empty = silent.
 @export var caught_sound: AudioStream = preload("res://sfx/yakalanma.mp3.mp3")
 @export var caught_sound_volume_db: float = 0.0
@@ -78,10 +78,12 @@ func respawn() -> void:
 	velocity = Vector2.ZERO
 	get_tree().call_group(&"enemies_all", &"reset_to_spawn")
 	revive()
+	VFX.player_respawn(self, animation.sprite)
 
 
 func _on_caught(by: Node2D) -> void:
 	state_machine.change_to(&"Caught")
+	VFX.player_caught(global_position)
 	if caught_sound:
 		_caught_player.play()
 	caught.emit(by)

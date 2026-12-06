@@ -1,0 +1,13 @@
+{
+  "args_summary": "edit_script",
+  "files": [
+    {
+      "backup": "res://addons/godot_mcp/cache/undo/entry_000611/files/animals/animal.gd",
+      "kind": "snapshot",
+      "path": "res://animals/animal.gd"
+    }
+  ],
+  "id": "000611",
+  "timestamp": 1796515602.0,
+  "tool": "edit_script"
+}
