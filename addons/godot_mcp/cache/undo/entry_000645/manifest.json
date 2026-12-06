@@ -1,0 +1,13 @@
+{
+  "args_summary": "delete_file(path=res://test/vertigo_preview.tscn)",
+  "files": [
+    {
+      "backup": "res://addons/godot_mcp/cache/undo/entry_000645/files/test/vertigo_preview.tscn",
+      "kind": "deleted",
+      "path": "res://test/vertigo_preview.tscn"
+    }
+  ],
+  "id": "000645",
+  "timestamp": 1796526783.0,
+  "tool": "delete_file"
+}

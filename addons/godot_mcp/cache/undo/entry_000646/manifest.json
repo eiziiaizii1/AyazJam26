@@ -1,0 +1,13 @@
+{
+  "args_summary": "delete_file(path=res://test/debuff_test_result.txt)",
+  "files": [
+    {
+      "backup": "res://addons/godot_mcp/cache/undo/entry_000646/files/test/debuff_test_result.txt",
+      "kind": "deleted",
+      "path": "res://test/debuff_test_result.txt"
+    }
+  ],
+  "id": "000646",
+  "timestamp": 1796526784.0,
+  "tool": "delete_file"
+}

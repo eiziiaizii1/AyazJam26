@@ -1,0 +1,13 @@
+{
+  "args_summary": "edit_script",
+  "files": [
+    {
+      "backup": "res://addons/godot_mcp/cache/undo/entry_000641/files/test/vertigo_test.gd",
+      "kind": "snapshot",
+      "path": "res://test/vertigo_test.gd"
+    }
+  ],
+  "id": "000641",
+  "timestamp": 1796526695.0,
+  "tool": "edit_script"
+}

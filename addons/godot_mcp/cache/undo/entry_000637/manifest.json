@@ -1,0 +1,13 @@
+{
+  "args_summary": "edit_script",
+  "files": [
+    {
+      "backup": "res://addons/godot_mcp/cache/undo/entry_000637/files/debuffs/vertigo_debuff.gd",
+      "kind": "snapshot",
+      "path": "res://debuffs/vertigo_debuff.gd"
+    }
+  ],
+  "id": "000637",
+  "timestamp": 1796526626.0,
+  "tool": "edit_script"
+}

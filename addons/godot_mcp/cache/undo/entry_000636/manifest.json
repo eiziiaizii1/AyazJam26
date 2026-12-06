@@ -1,0 +1,12 @@
+{
+  "args_summary": "write_file(path=res://debuffs/vertigo_debuff.gd)",
+  "files": [
+    {
+      "kind": "created",
+      "path": "res://debuffs/vertigo_debuff.gd"
+    }
+  ],
+  "id": "000636",
+  "timestamp": 1796526622.0,
+  "tool": "write_file"
+}

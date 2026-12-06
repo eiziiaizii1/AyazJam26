@@ -33,6 +33,7 @@
 [ext_resource type="Script" uid="uid://c8rbo0tkgusr1" path="res://debuffs/inheritance_roulette.gd" id="29_roulette"]
 [ext_resource type="Script" uid="uid://b0ubt45ryfise" path="res://feedback/dash_flash.gd" id="30_flash"]
 [ext_resource type="Script" uid="uid://804e5817gu3k" path="res://player/states/dance_state.gd" id="31_dance"]
+[ext_resource type="Script" path="res://debuffs/vertigo_debuff.gd" id="32_vertigo"]
 
 [node name="Player" type="CharacterBody2D" unique_id=1686079670 groups=["player"]]
 collision_layer = 2
@@ -152,6 +153,14 @@ display_name = "Şizofren"
 message = "BABAN HAYAL DUNYASINDA YASARDU, SIMDI SEN DE ORAYA ORTAK OLDUN..."
 hint = "Gördüğün her şey gerçek olmayabilir."
 color = Color(0.55, 0.4, 0.7, 1)
+
+[node name="Vertigo" type="Node" parent="Components/DebuffComponent"]
+script = ExtResource("32_vertigo")
+id = &"vertigo"
+display_name = "Vertigo"
+message = "BABANIN BASI HEP DONERDI, SIMDI DUNYA SENIN ETRAFINDA DA DONUYOR..."
+hint = "Kafan dönüyor, dünya bir sağa bir sola yatıyor."
+color = Color(0.9, 0.38, 0.38, 1)
 
 [node name="InheritanceRoulette" type="Node" parent="Components" unique_id=596447619]
 script = ExtResource("29_roulette")

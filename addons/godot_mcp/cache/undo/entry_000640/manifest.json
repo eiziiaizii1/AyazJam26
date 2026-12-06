@@ -1,0 +1,12 @@
+{
+  "args_summary": "write_file(path=res://test/vertigo_test.tscn)",
+  "files": [
+    {
+      "kind": "created",
+      "path": "res://test/vertigo_test.tscn"
+    }
+  ],
+  "id": "000640",
+  "timestamp": 1796526674.0,
+  "tool": "write_file"
+}
